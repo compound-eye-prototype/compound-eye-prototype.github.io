@@ -13,7 +13,7 @@ const serve=folder=>new Promise(ok=>{const s=http.createServer((req,res)=>{
  try{res.setHeader('Content-Type',f.endsWith('.json')?'application/json':f.endsWith('.js')?'application/javascript':'text/html;charset=utf-8');res.end(fs.readFileSync(f));}catch(e){res.writeHead(404).end('Not found');}
  });s.listen(0,'127.0.0.1',()=>{servers.push(s);ok('http://127.0.0.1:'+s.address().port)});});
 async function check(name,fn){try{const details=await fn();report.tests.push({name,status:'PASS',details});console.log('PASS',name);}catch(e){report.tests.push({name,status:'FAIL',error:String(e),stack:e.stack});console.error('FAIL',name,e.message);}}
-async function boot(url){const p=await browser.newPage();await p.setViewport({width:1250,height:860});p.on('pageerror',e=>report.page_errors.push(String(e)));await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__compoundTest?.state?._modelFit&&window.ASSETS?.aegisEmber instanceof ArrayBuffer,{timeout:35000});return p;}
+async function boot(url){const p=await browser.newPage();await p.setViewport({width:1250,height:860});p.on('pageerror',e=>report.page_errors.push(String(e)));await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__compoundTest?.state?._modelFit&&window.ASSETS?.aegisEmber instanceof ArrayBuffer,{timeout:35000});await require('./helpers/research-ui.cjs')(p);return p;}
 async function setMotion(p,model,motion){await p.evaluate(({model,motion})=>{const t=window.__compoundTest;t.changeModel(model);t.setMotion(motion);Object.assign(t.state,{gameMode:false,vr:false,paused:true,pauseTime:0,punchPlayback:1,autoEye10:false,gyro:false,dragYaw:0,viewYaw:0,dragPitch:0,viewPitch:0});t.forceDraw();},{model,motion});}
 async function captureOutput(p,id){return p.evaluate(async id=>{const original=URL.createObjectURL;let blob;URL.createObjectURL=function(b){blob=b;return original.call(this,b)};try{document.getElementById(id).click();if(!blob)throw Error('No download from '+id);return await blob.text();}finally{URL.createObjectURL=original;}},id);}
 (async()=>{
@@ -27,7 +27,7 @@ async function captureOutput(p,id){return p.evaluate(async id=>{const original=U
   assert.ok(Math.abs(Number(row('RightHand',.2).linear_speed_change_rate_model_units_per_s2)-19.391639)<.003);
   assert.ok(Math.abs(Number(row('Hips',.2).angular_speed_change_rate_rad_per_s2)+36.212747)<.003);
   assert.ok(Math.abs(Number(row('RightHand',.266667).linear_speed_change_rate_model_units_per_s2)+20.929140)<.003);
-  for(const r of data.records){assert.equal(r.app_version,'v69');assert.equal(r.source_asset_sha256.length,64);assert.ok(Math.abs(Math.hypot(...['x','y','z','w'].map(k=>Number(r['quaternion_'+k])))-1)<1e-8);}
+  for(const r of data.records){assert.equal(r.app_version,'v70');assert.equal(r.source_asset_sha256.length,64);assert.ok(Math.abs(Math.hypot(...['x','y','z','w'].map(k=>Number(r['quaternion_'+k])))-1)<1e-8);}
   return {columns:data.header.length,rows:data.records.length,joints:32,trial:data.records[0].trial_id};
  });
  if(process.env.V53_BASELINE_DIR)await check('preserve all v53 X Bot numeric fields and raw positions',async()=>{
