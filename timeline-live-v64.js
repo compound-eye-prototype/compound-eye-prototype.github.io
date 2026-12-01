@@ -289,7 +289,7 @@ function v64PrepareComparisonPose(time){
  const xAvatar=timeline62.sourceX.avatar,yAvatar=timeline62.sourceY.avatar,xMotion=timeline62.sourceX.motion,yMotion=timeline62.sourceY.motion;
  if(state.model!==xAvatar||state.motion!==xMotion){v64Live.frame=null;const status=v64$('tl64Status');if(status)status.textContent='表示中のモデル／動作がX設定と異なるため、3D差分を一時停止しました。';return;}
  const now=performance.now();if(now-v64Live.lastPoseAt<28&&v64Live.frame)return;v64Live.lastPoseAt=now;
- const ym=getModel(yAvatar),xDuration=timeline62.sourceX.data.duration||1,yDuration=timeline62.sourceY.data.duration||1;
+ const ym=window.__UsabilityV70?.comparisonModel?.(yAvatar,xAvatar)||getModel(yAvatar),xDuration=timeline62.sourceX.data.duration||1,yDuration=timeline62.sourceY.data.duration||1;
  const phase=tl62$('tl62Alignment')?.value==='phase',xTime=((time%xDuration)+xDuration)%xDuration,yTime=phase?(xTime/xDuration)*yDuration:(window.__TimelineLiveV66?.mapYTime?.(xTime,timeline62.analysis)??xTime);
  const previousModel=state.model,previousGame=state.gameMode;state.model=yAvatar;state.gameMode=false;
  try{animateModel(ym,yMotion,yTime);ym.currentMotion=yMotion;}finally{state.model=previousModel;state.gameMode=previousGame;}
