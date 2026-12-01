@@ -98,6 +98,22 @@
         "passed": 16,
         "failed": 0
       }
+    },
+    "public-ui-regression": {
+      "path": "docs/evidence/v70/public-regression.json",
+      "sha256": "6ff9362e4f99507f151616f2aab970fbf191ae4aba1685a191325eff4b6ff558",
+      "summary": {
+        "passed": 16,
+        "failed": 0
+      }
+    },
+    "public-source-verification": {
+      "path": "docs/evidence/v70/public-verification.json",
+      "sha256": "686dc8fbb043d863bc2be4dde2c96c04f69952bac30f90f40a74af0e57b48782",
+      "summary": {
+        "passed": 16,
+        "failed": 0
+      }
     }
   },
   "unit_tests": {
@@ -119,13 +135,13 @@
     "human motor-learning efficacy"
   ],
   "note": "B usability layout: zero peripheral views / Punch A / comparison OFF on load, primary observation/comparison/motion actions, inline guidance and collapsed advanced settings. Existing joint-pose difference mask is intersected with the selected body-part mask for peripheral rendering. Geometry, motion clips, published camera/layout and appearance data are preserved.",
-  "generated_at_utc": "2026-12-01T17:19:48.928Z",
+  "generated_at_utc": "2026-12-01T17:25:35.339717+00:00",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",
     "unit_tests": "49 passed, 0 failed",
     "browser_tests": "77 passed, 0 failed",
-    "public_site": "pending post-deploy verification"
+    "public_site": "passed: source hashes, 16 public E2E checks, native Edge and original site preservation"
   },
   "test_reports_scope": "Current Windows Edge WebGL2 regression and mobile viewport emulation. Physical HMD/GameSir and Safari were not tested.",
   "aegis_motion_revision": "aegis-punchC-as-new-B-and-alternating-AB-1.1x-v69-001",
@@ -143,5 +159,18 @@
     "translation_threshold_model_units": 0.025,
     "thresholds_changed": false,
     "same_avatar_pose_sampling": "independent runtime pose, shared original mesh and motion assets"
+  },
+  "manual_browser_verification": {
+    "browser": "connected native Microsoft Edge",
+    "url": "https://compound-eye-prototype.github.io/",
+    "checks": [
+      "zero facets / Punch A / comparison OFF on load",
+      "facet comparison auto-opens five facets",
+      "peripheral arm difference tint visible; center remains original",
+      "central / facet targets exclusive",
+      "browser console error log empty"
+    ],
+    "screenshot": "docs/evidence/v70/public-native-edge-facets.jpg",
+    "screenshot_sha256": "ce0fad8435c4ee98bf08c69c12e1d4b9d19ff941371b96508cbb8d8506e3256c"
   }
 }

@@ -36,3 +36,5 @@ X Bot / Y BotをA・Bそれぞれに選べ、既存の9動作を選択できま�
 ## 更新・公開
 
 このOrganizationのリポジトリを更新します。独立ブランチで変更し、上記テストと`npm run check`を通してPRからmainへマージします。Pagesはmainのルートを配信します。公開後は`npm run verify:public`で公開ファイルのハッシュと公開サイトのE2E、従来サイトの不変性を確認します。旧個人リポジトリへはpushしません。
+
+公開版でもE2E16件に合格。ローカルの数値・形状等49件、ブラウザ77件に合格しています。公開ソースのハッシュ一致と旧サイトの不変性を確認しました。[公開版の検証](evidence/v70/public-verification.json) / [Edge実画面](evidence/v70/public-native-edge-facets.jpg)。
