@@ -160,6 +160,15 @@
       },
       "exit_code": 0,
       "sha256": "c8e68d682c04d3b7ec116af77439d69d926536201e5194511418a59592548241"
+    },
+    "public-repair-regression": {
+      "path": "docs/evidence/v73/public-repair-regression.json",
+      "sha256": "31db5f3e55dc5e32e1f658bedbf6cf1af3165a958ffdfc538b8241d222b70bd2",
+      "summary": {
+        "passed": 19,
+        "failed": 0
+      },
+      "tested_at": "2026-12-02T05:25:51.997Z"
     }
   },
   "unit_tests": {
@@ -181,13 +190,13 @@
     "human motor-learning efficacy"
   ],
   "note": "v73 restores Punch A and 3D-dot controls and repairs missing torso coverage in two peripheral views. v72 exposes same-name XBot/YBot Punch B/C/D comparison buttons and pauses at a real difference. A permanent waveform/event switch restores X/Y curves on shared axes, body-part and linear/angular metric selection, signed-change mode and numeric difference readout. All v71 motion data, geometry, cameras and pose-difference thresholds are preserved.",
-  "generated_at_utc": "2026-12-02T05:24:54.650Z",
+  "generated_at_utc": "2026-12-02T05:31:03.847839+00:00",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",
     "unit_tests": "51 passed, 0 failed",
     "browser_tests": "136 passed, 0 failed",
-    "public_site": "pending post-deploy verification"
+    "public_site": "passed: source hashes, 19 public browser checks, native Edge two-facet C/D coloring and restored A/dots, original site unchanged"
   },
   "test_reports_scope": "Windows Edge WebGL2, desktop viewport matrix and mobile emulation. Physical HMD/GameSir and Safari were not tested.",
   "aegis_motion_revision": "aegis-punchC-as-new-B-and-alternating-AB-1.1x-v69-001",
@@ -252,5 +261,40 @@
     "source": "existing Timeline62 series and exported kinematics",
     "pose_thresholds_changed": false,
     "motions_changed_since_v71": false
+  },
+  "public_verification": {
+    "path": "docs/evidence/v73/public-verification.json",
+    "sha256": "89488a60a2095af05142d03a73a9f3dcf3ae0cff40ae137a25932a2fe26afb5a",
+    "status": "PASS",
+    "public_browser_checks": 19,
+    "original_site": "unchanged"
+  },
+  "manual_browser_verification": {
+    "browser": "connected Microsoft Edge",
+    "url": "https://compound-eye-prototype.github.io/",
+    "checked_at": "2026-12-02T05:31:03.847839+00:00",
+    "confirmed": [
+      "two-facet C chest coloring visible in the actual user tab",
+      "two-facet D shin coloring",
+      "same-name Punch A directly selectable",
+      "3D dots visible and can be toggled beside playback",
+      "waveforms remain the primary view",
+      "new plain timing-dot caption",
+      "no browser console errors"
+    ],
+    "screenshots": [
+      {
+        "path": "docs/evidence/v73/public-native-edge-two-C.jpg",
+        "sha256": "3574694dd4d99897449d5ad757cab4936fdfa8c87c4743dc2b88aa7bd7593b8b"
+      },
+      {
+        "path": "docs/evidence/v73/public-native-edge-two-D.jpg",
+        "sha256": "2b14fe891ef3b93d102b1c60a07748b0bb3e68901347a9fae2efd98217147042"
+      },
+      {
+        "path": "docs/evidence/v73/public-native-edge-punch-A.jpg",
+        "sha256": "0cb174752fcf94219fe0981a1b1d25653586e393d47b852632ec265f164e8dbf"
+      }
+    ]
   }
 }
