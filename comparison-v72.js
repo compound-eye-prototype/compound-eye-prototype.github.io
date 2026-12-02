@@ -1,7 +1,7 @@
 /* v72: explicit same-punch pose comparison and accessible X/Y waveform overlay. */
 const comparison72={ready:false,view:'wave',joint:8,metric:'angular',wave:null,lastAnalysis:null};
 const cmp72$=id=>document.getElementById(id);
-const CMP72_PUNCHES={xbot_punch:{letter:'A',joint:7,part:'上腕'},xbot_punch1:{letter:'B',joint:8,part:'前腕'},xbot_punch2:{letter:'C',joint:3,part:'胸・体幹'},xbot_hook:{letter:'D',joint:15,part:'すね'}};
+const CMP72_PUNCHES={xbot_punch:{letter:'A',joint:7,part:'上腕'},xbot_punch1:{letter:'B',joint:7,part:'右上腕・左前腕・胸部'},xbot_punch2:{letter:'C',joint:0,part:'骨盤・左右すね'},xbot_hook:{letter:'D',joint:3,part:'胸部・右前腕・左すね'}};
 function cmp72View(view){
  comparison72.view=view==='events'?'events':'wave';
  cmp72$('cmp72WavePanel').hidden=comparison72.view!=='wave';

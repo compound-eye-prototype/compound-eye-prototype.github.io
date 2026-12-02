@@ -1,3 +1,7 @@
+## v74: 3部位で分かる動作差と連続した運動ダイナミクス
+
+[今回の変更・グラフの読み方・検証](docs/V74_CONTINUOUS_DYNAMICS.md)。YBot B〜Dを各3部位で比較し、日英併記・差分部位の色分け・表示先の選択状態を明示。点のイベント図を連続したX/Y波形と増減帯へ変更しました。以下は過去版の記録です。
+
 ## v73: Restore missing comparison controls and two-view torso coloring
 
 See [confirmed defects and fixes](docs/V73_VISIBILITY_REPAIR.md).

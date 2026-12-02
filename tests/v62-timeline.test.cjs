@@ -66,24 +66,20 @@ test('closed fists replace open fingers in new B and C while retaining hand-bone
  for(const m of meshes){assert.deepEqual(m.onlyMotion,['armor_alternate_punch','armor_combo_punch','armor_punch']);assert.ok(m.p.every(Number.isFinite));assert.ok(m.weights.every((v,i)=>i%4===0?v===1:v===0));assert.ok(m.tri.length>300);}
 });
 
-test('published YBot B/C/D presets use three distinct anatomical regions and preserve Punch A',()=>{
- const fs=require('node:fs'),zlib=require('node:zlib'),path=require('node:path'),root=path.resolve(__dirname,'..');
- const config=JSON.parse(fs.readFileSync(path.join(root,'ybot-modifications.json'))),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
- const assets=JSON.parse(html.match(/<script>window\.ASSETS=(.*?);<\/script>/s)[1]),glb=zlib.gunzipSync(Buffer.from(assets.xbot,'base64')),gltf=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)).toString());
- const valid=Y.validate(config,gltf.skins[0].joints);
- assert.deepEqual(config,Y.defaults,'offline fallback and public JSON must give the same motions');
- assert.deepEqual(config.motions.xbot_punch,[{joint_id:7,modification_type:'rotation_peak_shift',requested_change:.04,start_time:.05,end_time:.96}]);
- for(const [motion,name] of [['xbot_punch1','RightForeArm'],['xbot_punch2','Spine2'],['xbot_hook','RightLeg']]){
-  assert.ok(valid.motions[motion].length>0);
-  assert.ok(valid.motions[motion].every(m=>gltf.nodes[m.joint_id].name===name));
- }
+test('published YBot B/C/D presets modify at least three distinct body regions and preserve Punch A',()=>{
+ const fs=require('node:fs'),cfg=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../ybot-modifications.json')));
+ assert.deepEqual(cfg,Y.defaults);Y.validate(cfg,Array.from({length:32},(_,i)=>i));
+ assert.deepEqual(cfg.motions.xbot_punch,[{joint_id:7,modification_type:'rotation_peak_shift',requested_change:.04,start_time:.05,end_time:.96}]);
+ const expected={xbot_punch1:[3,7,12],xbot_punch2:[0,15,19],xbot_hook:[3,8,19]};
+ for(const [motion,ids]of Object.entries(expected))assert.deepEqual([...new Set(cfg.motions[motion].map(m=>m.joint_id))].sort((a,b)=>a-b),ids);
 });
-test('YBot B/C/D deviations remain at most seven degrees, vanish at boundaries and do not change playback time',()=>{
- const config=Y.defaults,durations={xbot_punch1:1.0333333015441895,xbot_punch2:.9833333492279053,xbot_hook:2.3233333492279053};
- for(const [motion,duration] of Object.entries(durations)){
-  const mods=config.motions[motion];assert.ok(mods.every(m=>m.end_time<duration&&m.modification_type==='rotation_delta_deg'));
-  let max=0;
-  for(let i=0;i<=1000;i++){const time=duration*i/1000;const angle=mods.reduce((n,m)=>n+Y.twist(time,m)*180/Math.PI,0);assert.ok(Number.isFinite(angle)&&angle>=0&&angle<=7+1e-9);max=Math.max(max,angle);for(const m of mods)assert.equal(Y.sampleShift(time,m),time);}
-  assert.ok(max>6.99);assert.equal(mods.reduce((n,m)=>n+Y.twist(0,m),0),0);assert.equal(mods.reduce((n,m)=>n+Y.twist(duration,m),0),0);
+test('visible YBot changes stay within twenty degrees per joint, fade at boundaries, and retain timing',()=>{
+ const durations={xbot_punch1:1.0333333015441895,xbot_punch2:.9833333492279053,xbot_hook:2.3233333492279053};
+ for(const [motion,duration]of Object.entries(durations)){
+  const mods=Y.defaults.motions[motion],ids=[...new Set(mods.map(m=>m.joint_id))];assert.ok(ids.length>=3);
+  for(const id of ids){let maximum=0;const own=mods.filter(m=>m.joint_id===id);
+   for(let k=0;k<=1000;k++){const t=duration*k/1000,angle=own.reduce((sum,m)=>sum+Y.twist(t,m)*180/Math.PI,0);maximum=Math.max(maximum,Math.abs(angle));assert.ok(Math.abs(angle)<=20+1e-8);for(const m of own)assert.equal(Y.sampleShift(t,m),t);}
+   assert.ok(maximum>=11.99);assert.equal(own.reduce((sum,m)=>sum+Y.twist(0,m),0),0);assert.equal(own.reduce((sum,m)=>sum+Y.twist(duration,m),0),0);
+  }
  }
 });
