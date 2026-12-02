@@ -1,14 +1,14 @@
 {
-  "app_version": "v73",
-  "source_commit": "3420f359841ef818fb13aaf2d0831e57daadf565",
+  "app_version": "v74",
+  "source_commit": "5a4bf172434ee23a53bb5fa06bdf4ba8856ba0f2",
   "source_branch": "main",
   "public_title": "人工複眼シミュレーションシステム",
   "unified_csv_columns": 86,
-  "kinematic_timeline_schema": "compound-eye-kinematic-chain-v69-aegis-punch-remap-paused-overlay-scrub-wave-dock",
-  "motion_revision": "xbot-original-ybot-bcd-localized-7deg-v71-001",
+  "kinematic_timeline_schema": "compound-eye-kinematics-v74-continuous-xy-rate-bands",
+  "motion_revision": "ybot-bcd-three-regions-visible-20261202-002",
   "model_geometry_revision": "aegis-closed-fist-wrist-attach-v63-002",
   "source_files_sha256": {
-    "index.html": "4399b8b9ed4add0a95aaa68f28a88a58cb1ed1b2cd306cb6a1998d109bf0aad9",
+    "index.html": "bfb58d4e4808a3aef80c57ef34073d444198998854673f92a8a595d8952f32f8",
     "kinematics-v54.js": "557738e336eda6a73c21b117bc0f4a36b2152190638986633fcb1cbf9dec60b3",
     "motion-csv-v54.js": "eab59be6d11166ba28e39e38d3c3f5cd4cb8ec90a301d4bd274c484e3be889b4",
     "kinematic-view-v54.js": "4fa28f9937b2e0d156b00fe3edf49e3b06e2dd398e8f0e28a11f45bb66796358",
@@ -21,7 +21,7 @@
     "appearance-ui-v58.js": "29f362aa197cce754d2f4c08cc1de894ef0ea2d2194640aae3a725481cbd7397",
     "aegis-visor-v60.js": "13a1452c9797cf0c0823c6171e9b3ee53e202155419cbbf8f2f980e6521bd7bc",
     "punch-sequences-v61.js": "ed56601230e2a1ae2df8941a60a1b300567769aaa3325e737a16d939e9f621a9",
-    "ybot-v62.js": "69d3437383aab7150fe0d7d71b4fd6d01fbbe06267359801b85081264a49ca3f",
+    "ybot-v62.js": "ac31916edc2c6968b3ce90a3fddb6c2faa124dd95df5098da7675a7128992db7",
     "ybot-runtime-v62.js": "1233d9227f085b5abd820553f42ed61316c895e992b1b126996c09103adde5e1",
     "motion-timeline-v62.js": "e7bd92170011add5e03a3f2ae0bd4bdf676716dc1401225cdcec07d61bec6903",
     "timeline-ui-v62.js": "d66942af27a64ff3fb622716c765b52952bf6048e5c68ce90a06118ca7639f07",
@@ -30,9 +30,11 @@
     "timeline-live-v64.js": "94e87e65a37962094d7034a5b195d89eddbc136d4b32e895d5c3c52a086f2c6d",
     "timeline-live-v65.js": "46dfa5e981ee5c65793edc09acebcee55f8a9ffe84297eb95d696c1ee07c3d22",
     "timeline-live-v66.js": "8886764d7ff691d09d16f27d1b549b652ddcdbce4bf8d8a76bf904d481f8e674",
-    "usability-v70.js": "cac52f8a7f9c847e76a86f2f6414c7081123afa856371184c4a6e5786063a22a",
+    "usability-v70.js": "249eff693925d0d58c896275ca456c51290c8f0d97c049bf0f779ab67fe28049",
     "usability-layout-v71.js": "b8e1dc71ddbc552cf5169abd7e3efe3ba0d3bffb617568301ad4041fdf9cf990",
-    "comparison-v72.js": "fb12b1b3f8964a6a3e5a032ce49ef734cdd40f80373d5f93b88c973fb7f33a4f"
+    "comparison-v72.js": "ab5691c474095c26508e186a1e4cdf965b407b166d5f63132788b99358150674",
+    "dynamics-v74.js": "8b77bc6e4f2b408fe86d0202546b109f0eba47f98a5d9969a5ced0b8c6f5f06b",
+    "dynamics-ui-v74.js": "f92beed13e83138324733bdc98897b42e44a0f78545ddb367400c60c82b578f5"
   },
   "public_appearance": {
     "path": "public-appearance.json",
@@ -42,143 +44,246 @@
   },
   "ybot_config": {
     "path": "ybot-modifications.json",
-    "revision": "ybot-bcd-distinct-parts-20261202-001",
-    "sha256": "4dc8832972567c4fba758e289f20a78981afec6c470527349bb1cd7761345ef9",
+    "sha256": "6833cb0eefb756592b12e7a3cd3898afeed06cf367ffee391697febac049389f",
+    "revision": "ybot-bcd-three-regions-visible-20261202-002",
     "motion_data_unchanged": false,
     "punch_a_unchanged": true,
     "changes": {
-      "xbot_punch1": {
-        "region": "RightForeArm",
-        "max_local_rotation_deg": 7
-      },
-      "xbot_punch2": {
-        "region": "Spine2",
-        "max_local_rotation_deg": 7
-      },
-      "xbot_hook": {
-        "region": "RightLeg",
-        "max_local_rotation_deg": 7
-      }
+      "xbot_punch1": [
+        {
+          "joint_id": 7,
+          "axis": "y",
+          "amplitude_deg": 16,
+          "time_window": [
+            0.06,
+            0.96
+          ]
+        },
+        {
+          "joint_id": 12,
+          "axis": "z",
+          "amplitude_deg": -18,
+          "time_window": [
+            0.06,
+            0.96
+          ]
+        },
+        {
+          "joint_id": 3,
+          "axis": "z",
+          "amplitude_deg": 12,
+          "time_window": [
+            0.06,
+            0.96
+          ]
+        }
+      ],
+      "xbot_punch2": [
+        {
+          "joint_id": 0,
+          "axis": "y",
+          "amplitude_deg": 12,
+          "time_window": [
+            0.04,
+            0.94
+          ]
+        },
+        {
+          "joint_id": 15,
+          "axis": "x",
+          "amplitude_deg": 18,
+          "time_window": [
+            0.04,
+            0.94
+          ]
+        },
+        {
+          "joint_id": 19,
+          "axis": "x",
+          "amplitude_deg": -16,
+          "time_window": [
+            0.04,
+            0.94
+          ]
+        }
+      ],
+      "xbot_hook": [
+        {
+          "joint_id": 3,
+          "axis": "y",
+          "amplitude_deg": 14,
+          "time_window": [
+            0.06,
+            1.08
+          ]
+        },
+        {
+          "joint_id": 8,
+          "axis": "z",
+          "amplitude_deg": 20,
+          "time_window": [
+            0.06,
+            1.08
+          ]
+        },
+        {
+          "joint_id": 19,
+          "axis": "x",
+          "amplitude_deg": -18,
+          "time_window": [
+            0.06,
+            1.08
+          ]
+        },
+        {
+          "joint_id": 3,
+          "axis": "y",
+          "amplitude_deg": 14,
+          "time_window": [
+            1.26,
+            2.24
+          ]
+        },
+        {
+          "joint_id": 8,
+          "axis": "z",
+          "amplitude_deg": 20,
+          "time_window": [
+            1.26,
+            2.24
+          ]
+        },
+        {
+          "joint_id": 19,
+          "axis": "x",
+          "amplitude_deg": -18,
+          "time_window": [
+            1.26,
+            2.24
+          ]
+        }
+      ]
     }
   },
   "test_reports": {
     "research-core": {
-      "path": "docs/evidence/v73/research-core.json",
+      "path": "docs/evidence/v74/research-core.json",
       "summary": {
         "passed": 13,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "24c333a443958afa48c9627fc513e461ee98e760eee6eb78ebebb0847f64827c"
+      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "sha256": "1c838d4a3b8d2772d67622c410d1e10cdc726fc8ab2abfe53b89d2eab9d496ec"
     },
     "research-ui": {
-      "path": "docs/evidence/v73/research-ui.json",
+      "path": "docs/evidence/v74/research-ui.json",
       "summary": {
         "passed": 8,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "bdc85374ba78fccb5b8ba7983b0689c253247f588b597d173b97238c569b9c38"
+      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "sha256": "da5457e338f5846c8a267bda5ff2e87878477b6297e53f21d749b3d8431f9269"
     },
     "appearance": {
-      "path": "docs/evidence/v73/appearance.json",
+      "path": "docs/evidence/v74/appearance.json",
       "summary": {
         "passed": 12,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "9a9e9dd643e1e7748269d4c6cbe7b85b9d95e91133191901933dc266e75a5f51"
+      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "sha256": "d7265746b66d3c98c1bd263d2261a227bb5231bddb2464c9c14daf9121ab752f"
     },
     "visor": {
-      "path": "docs/evidence/v73/visor.json",
+      "path": "docs/evidence/v74/visor.json",
       "summary": {
         "passed": 12,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "bf26ce1781a040f947fd018a5c58671e2e627d101cdf875981cf022bd6da32ba"
+      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "sha256": "3805701cc60b5a6d3293e21f7f30c0cee5a750e6ffef6212d75e7bfc8abc35aa"
     },
     "timeline": {
-      "path": "docs/evidence/v73/timeline.json",
+      "path": "docs/evidence/v74/timeline.json",
       "summary": {
         "passed": 16,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "b98764e825913c401dd8828d1a404e39e82d8128af11ed898b5cb08ff12ce11c"
+      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "sha256": "ba225941c5a77edecb8c69095a73b57888ba2fc129a78254fa7c295d38b14838"
     },
     "primary-ui": {
-      "path": "docs/evidence/v73/primary-ui.json",
+      "path": "docs/evidence/v74/primary-ui.json",
       "summary": {
         "passed": 16,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "7af2d94b8575ddda78edc659f0160cd1927ea3e29ccbd5f040ec166733dd7c43"
+      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "sha256": "c90216cae808a4653071b835424279f21855204b2f6fb815f815969ae1320acb"
     },
     "workspace": {
-      "path": "docs/evidence/v73/workspace.json",
+      "path": "docs/evidence/v74/workspace.json",
       "summary": {
         "passed": 8,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "e63c58c91d12ea40895d2dbf7b599a3a8e8f40e2269638df890386685ba28288"
+      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "sha256": "39c31038b0be5364bf1bf2f47804dddad671e25fb581d1436319705c2555a07b"
     },
     "motions": {
-      "path": "docs/evidence/v73/motions.json",
+      "path": "docs/evidence/v74/motions.json",
       "summary": {
         "passed": 15,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "934191f42ca70c0285d5ff5b57dd6b14a95fb84c05166f7a7453c7416a06e696"
+      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "sha256": "58b6dbf64231368f6971b5796ac5866dc6bb97ad1961f15df33ade4fa0c8dfd6"
     },
     "comparison-regression": {
-      "path": "docs/evidence/v73/comparison-regression.json",
+      "path": "docs/evidence/v74/comparison-regression.json",
       "summary": {
         "passed": 17,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "7227e4947daa36d2eb7401b634b38478d214cbb3530fbf099dd46bb36103970f"
+      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "sha256": "0a34c68f05f73604362a46b95e7dc5e68014603abe4a69181878703cb2c0d2a9"
     },
     "repair-regression": {
-      "path": "docs/evidence/v73/repair-regression.json",
+      "path": "docs/evidence/v74/repair-regression.json",
       "summary": {
         "passed": 19,
         "failed": 0
       },
       "exit_code": 0,
-      "sha256": "c8e68d682c04d3b7ec116af77439d69d926536201e5194511418a59592548241"
+      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "sha256": "4bacf9426c61707fad0b2c50ca807b4ecd1ce5fa5035635b0f59737cce0d1355"
     },
-    "public-repair-regression": {
-      "path": "docs/evidence/v73/public-repair-regression.json",
-      "sha256": "31db5f3e55dc5e32e1f658bedbf6cf1af3165a958ffdfc538b8241d222b70bd2",
+    "dynamics-regression": {
+      "path": "docs/evidence/v74/dynamics-regression.json",
       "summary": {
-        "passed": 19,
+        "passed": 21,
         "failed": 0
       },
-      "tested_at": "2026-12-02T05:25:51.997Z"
+      "exit_code": 0,
+      "sha256": "ed09180f965eeb997343706951602a56df615af7dcadef8ded9deedbb2c586a7"
     }
   },
   "unit_tests": {
-    "tested_at": "2026-12-02T05:09:31.976Z",
-    "passed": 51,
+    "tested_at": "2026-12-02T06:12:40.896Z",
+    "passed": 60,
     "failed": 0,
     "exit_code": 0
   },
   "browser_tests": {
-    "passed": 136,
+    "passed": 157,
     "failed": 0
   },
   "backup_tag": "backup-v65-before-v66-timeline-and-motion-20261112",
@@ -189,18 +294,18 @@
     "physical joint contact/collision",
     "human motor-learning efficacy"
   ],
-  "note": "v73 restores Punch A and 3D-dot controls and repairs missing torso coverage in two peripheral views. v72 exposes same-name XBot/YBot Punch B/C/D comparison buttons and pauses at a real difference. A permanent waveform/event switch restores X/Y curves on shared axes, body-part and linear/angular metric selection, signed-change mode and numeric difference readout. All v71 motion data, geometry, cameras and pose-difference thresholds are preserved.",
-  "generated_at_utc": "2026-12-02T05:31:03.847839+00:00",
+  "note": "v74 makes three separate body regions visibly different in each YBot B/C/D, labels all 32 joints in Japanese/English, colors and groups measured pose/curve difference parts, and labels/highlights exclusive marker destinations. The main motion dynamics view replaces isolated events with continuous X/Y curves and increase/decrease bands, with angular speed, linear speed and true vector acceleration magnitude. Selected-part waveform also offers signed speed changes. XBot, YBot A, source assets, camera/lens defaults, pose thresholds and existing numerical algorithms stay unchanged. No force or energy transfer is inferred.",
+  "generated_at_utc": "2026-12-02T06:25:49.987Z",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",
-    "unit_tests": "51 passed, 0 failed",
-    "browser_tests": "136 passed, 0 failed",
-    "public_site": "passed: source hashes, 19 public browser checks, native Edge two-facet C/D coloring and restored A/dots, original site unchanged"
+    "unit_tests": "60 passed, 0 failed",
+    "browser_tests": "157 passed, 0 failed",
+    "public_site": "pending post-deploy verification"
   },
   "test_reports_scope": "Windows Edge WebGL2, desktop viewport matrix and mobile emulation. Physical HMD/GameSir and Safari were not tested.",
   "aegis_motion_revision": "aegis-punchC-as-new-B-and-alternating-AB-1.1x-v69-001",
-  "ui_version": "v73",
+  "ui_version": "v74",
   "engine_version": "69",
   "difference_display": {
     "destinations": [
@@ -220,7 +325,7 @@
     "viewer": "left",
     "controls": "compact right sidebar with internal scrolling for advanced settings",
     "timeline": "always beside the viewer, including peripheral-view modes",
-    "timeline_row_height": 20,
+    "timeline_row_height": "adaptive continuous rows; no page scroll in four tested desktop sizes",
     "tested_viewports": [
       [
         1257,
@@ -250,51 +355,27 @@
     "default_chart": "X/Y waveform",
     "chart_modes": [
       "wave",
-      "onset-peak-events"
+      "continuous-dynamics-with-rate-bands"
     ],
     "waveform_metrics": [
       "linear speed",
       "angular speed",
-      "signed speed change"
+      "signed linear speed change",
+      "signed angular speed change",
+      "vector acceleration magnitude"
     ],
-    "shared_axes": true,
-    "source": "existing Timeline62 series and exported kinematics",
+    "shared_xy_axes": true,
+    "source": "existing exported kinematics and local poses",
+    "part_flags": {
+      "pose": "local rotation >=5 degrees or translation >=0.025 model units during selected interval",
+      "curve": "selected observable relative max difference >= existing threshold, excluding exact equality"
+    },
     "pose_thresholds_changed": false,
-    "motions_changed_since_v71": false
-  },
-  "public_verification": {
-    "path": "docs/evidence/v73/public-verification.json",
-    "sha256": "89488a60a2095af05142d03a73a9f3dcf3ae0cff40ae137a25932a2fe26afb5a",
-    "status": "PASS",
-    "public_browser_checks": 19,
-    "original_site": "unchanged"
-  },
-  "manual_browser_verification": {
-    "browser": "connected Microsoft Edge",
-    "url": "https://compound-eye-prototype.github.io/",
-    "checked_at": "2026-12-02T05:31:03.847839+00:00",
-    "confirmed": [
-      "two-facet C chest coloring visible in the actual user tab",
-      "two-facet D shin coloring",
-      "same-name Punch A directly selectable",
-      "3D dots visible and can be toggled beside playback",
-      "waveforms remain the primary view",
-      "new plain timing-dot caption",
-      "no browser console errors"
+    "motions_changed": [
+      "YBot B",
+      "YBot C",
+      "YBot D"
     ],
-    "screenshots": [
-      {
-        "path": "docs/evidence/v73/public-native-edge-two-C.jpg",
-        "sha256": "3574694dd4d99897449d5ad757cab4936fdfa8c87c4743dc2b88aa7bd7593b8b"
-      },
-      {
-        "path": "docs/evidence/v73/public-native-edge-two-D.jpg",
-        "sha256": "2b14fe891ef3b93d102b1c60a07748b0bb3e68901347a9fae2efd98217147042"
-      },
-      {
-        "path": "docs/evidence/v73/public-native-edge-punch-A.jpg",
-        "sha256": "0cb174752fcf94219fe0981a1b1d25653586e393d47b852632ec265f164e8dbf"
-      }
-    ]
+    "force_estimation": false
   }
 }

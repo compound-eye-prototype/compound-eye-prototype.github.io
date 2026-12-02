@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-02T06:15:56.327Z",
+  "environment": "Edge WebGL2 headless; no physical HMD",
+  "checks": [
+    {
+      "name": "viewer and full timeline stay side by side; detailed analysis remains in the sidebar",
+      "status": "PASS",
+      "details": {
+        "side": true,
+        "visible": true,
+        "viewerWidth": 1030,
+        "timelineWidth": 370,
+        "resizeGrip": true,
+        "viewerHeightGrip": true,
+        "detailInSidebar": true,
+        "detailOpen": true,
+        "title": "運動ダイナミクスタイムライン — 詳細解析",
+        "duplicateGraphicHidden": true,
+        "duplicateOrderHidden": true
+      }
+    },
+    {
+      "name": "foldable settings group contains eye count and AEGIS appearance controls",
+      "status": "PASS",
+      "details": {
+        "panel": "DETAILS",
+        "initiallyFolded": true,
+        "eyeCountBesideControls": true,
+        "appearanceBesideEyes": true,
+        "visorBesideEyes": true,
+        "aegisSettingsNested": true
+      }
+    },
+    {
+      "name": "continuous dynamics shows sampled curves and rate bands instead of isolated event dots",
+      "status": "PASS",
+      "details": {
+        "design": "continuous-xy-curves-with-rate-bands",
+        "curves": [
+          33,
+          33,
+          33,
+          33,
+          33,
+          33,
+          33
+        ],
+        "bands": 238,
+        "events": 0,
+        "playheads": 1
+      }
+    },
+    {
+      "name": "XBot↔YBot timeline keeps shared elapsed time, two restrained series colors, and editable YBot difference tint",
+      "status": "PASS",
+      "details": {
+        "compatible": true,
+        "source": [
+          "xbot",
+          "ybot"
+        ],
+        "hasY": true,
+        "colors": [
+          "#55d6be",
+          "#ff5db7"
+        ],
+        "customColor": "color",
+        "variantVisible": true,
+        "strictAegis": false
+      }
+    },
+    {
+      "name": "YBot offers trajectory-only and timing-plus-trajectory punch variants",
+      "status": "PASS",
+      "details": {
+        "opts": [
+          "軌道のみ",
+          "タイミング＋軌道",
+          "現行設定JSON"
+        ],
+        "before": [
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg"
+        ],
+        "trajectory": [
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg"
+        ],
+        "timing": [
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "rotation_delta_deg",
+          "local_time_shift"
+        ],
+        "revision": "ybot-xbot_punch-5bb638d9-ybot-bcd-three-regions-visible-20261202-002-v66-timingTrajectory",
+        "alignment": "raw",
+        "maxPeakDelta": 0.3333333333333333,
+        "peakDeltas": [
+          0,
+          0,
+          0,
+          -0.033333333333333354,
+          0.3333333333333333,
+          0
+        ]
+      }
+    },
+    {
+      "name": "difference intervals show sustained X/Y speed gaps; start sync applies the same Y rate to timeline and 3D",
+      "status": "PASS",
+      "details": {
+        "compatible": true,
+        "startChecked": true,
+        "rateEnabled": true,
+        "beforeRate": 1,
+        "beforeTime": 0.19999999999999996,
+        "overlayStart": 0.19999999999999996,
+        "rate": 1.5,
+        "mappedY": 0.30000000000000004,
+        "mappedDisplay": 0.19999999999999998,
+        "overlayTimeY": 0.2999999999999998,
+        "bandsBefore": 227,
+        "bandsAfter": 498,
+        "beforePeak": "M123.90,53.91 L130.66,53.20 L137.42,46.33 L144.18,32.58 L150.94,19.00 L157.70,22.15 L164.46,34.66 L171.22,43.87 L177.98,42.11 L184.75,40.15 L191.51,44.11 L198.27,48.08 L205.03,49.85 L211.79,50.79 L218.55,50.44 L225.31,48.81 L232.07,46.36 L238.83,44.85 L245.59,45.36 L252.35,48.44 L259.11,46.74 L265.87,43.77 L272.63,37.36 L279.39,36.85 L286.15,40.02 L292.92,46.52 L299.68,54.19 L306.44,58.67 L313.20,60.22 L319.96,60.22 L326.72,60.22 L333.48,60.22 L340.24,60.22 L347.00,60.22",
+        "afterPeak": "M123.90,30.98 L128.41,30.74 L132.91,28.38 L137.42,23.66 L141.93,19.00 L146.44,20.08 L150.94,24.37 L155.45,27.54 L159.96,26.93 L164.46,26.26 L168.97,27.62 L173.48,28.98 L177.98,29.59 L182.49,29.91 L187.00,29.79 L191.51,29.23 L196.01,28.39 L200.52,27.87 L205.03,28.05 L209.53,29.11 L214.04,28.52 L218.55,27.50 L223.06,25.30 L227.56,25.13 L232.07,26.21 L236.58,28.45 L241.08,31.08 L245.59,32.62 L250.10,33.15 L254.61,33.15 L259.11,33.15 L263.62,33.15 L268.13,33.15 L272.63,33.15",
+        "curveMoved": true,
+        "alignment": "raw"
+      }
+    },
+    {
+      "name": "pause keeps the X/Y ghost and motion markers visible; the dynamics timeline scrubs in time",
+      "status": "PASS",
+      "details": {
+        "before": {
+          "markers": 32,
+          "visibleMarkers": 32,
+          "score": 271.45050894357195,
+          "overlay": true,
+          "joints": 6
+        },
+        "paused": {
+          "paused": true,
+          "markers": 32,
+          "visibleMarkers": 32,
+          "score": 823.402841790723,
+          "overlay": true,
+          "time": 0.25939999995231267,
+          "rendered": 1.3593999999523128
+        },
+        "scrub": {
+          "paused": true,
+          "time": 0.79,
+          "frame": 0.79,
+          "markers": 32,
+          "svgScrubbable": "true"
+        },
+        "expected": 0.792
+      }
+    },
+    {
+      "name": "the bottom waveform dock switches between selected-part X/Y and experiment comparison charts",
+      "status": "PASS",
+      "details": {
+        "compare": {
+          "active": "true",
+          "chart": "tl66WaveCompare",
+          "timeline": "tl66WaveCompare",
+          "svg": true,
+          "timelineSvg": true,
+          "versionText": "時刻同期・2動作比較・運動差分",
+          "settingsOpen": true
+        },
+        "xy": {
+          "active": "true",
+          "waveParent": "cmp72WavePanel",
+          "paths": 3,
+          "mode": "xy"
+        }
+      }
+    },
+    {
+      "name": "YBot full-body color editor changes the rendered model and persists its color",
+      "status": "PASS",
+      "details": {
+        "value": "#ff16a8",
+        "stored": "#ff16a8",
+        "rgb": [
+          1,
+          0.08627450980392157,
+          0.6588235294117647
+        ],
+        "label": "YBot全身色"
+      }
+    },
+    {
+      "name": "drag handles change and persist viewer/timeline dimensions",
+      "status": "PASS",
+      "details": {
+        "before": 1190,
+        "after": 1134,
+        "saved": "426",
+        "beforeHeight": 711,
+        "afterHeight": 666,
+        "savedHeight": "715"
+      }
+    },
+    {
+      "name": "compound-eye mode keeps the complete timeline on the right with resize controls",
+      "status": "PASS",
+      "details": {
+        "mode": "true",
+        "side": true,
+        "visible": true,
+        "dividerVisible": true,
+        "controlsParent": "viewerControlShelf",
+        "rows": 1,
+        "gl": 0
+      }
+    },
+    {
+      "name": "detailed analysis includes A-D summaries, signed speed-change waveform, and raw X/Y export",
+      "status": "PASS",
+      "details": {
+        "tableRows": 7,
+        "waveMode": "change",
+        "wavePaths": 3,
+        "smoothness": true,
+        "quality": "同一骨格・同一関節IDを検証済み／運動特徴のピーク時刻順"
+      }
+    },
+    {
+      "name": "both AEGIS motion menus replace the old B with new B and C",
+      "status": "PASS",
+      "details": [
+        {
+          "avatar": "aegisEmber",
+          "options": [
+            {
+              "value": "armor_breathe",
+              "label": "静止・呼吸"
+            },
+            {
+              "value": "armor_walk",
+              "label": "歩行"
+            },
+            {
+              "value": "armor_run",
+              "label": "走行"
+            },
+            {
+              "value": "armor_power_punch",
+              "label": "パンチA"
+            },
+            {
+              "value": "armor_alternate_punch",
+              "label": "パンチB"
+            },
+            {
+              "value": "armor_combo_punch",
+              "label": "パンチC"
+            }
+          ]
+        },
+        {
+          "avatar": "aegisSoldier",
+          "options": [
+            {
+              "value": "armor_breathe",
+              "label": "静止・呼吸"
+            },
+            {
+              "value": "armor_walk",
+              "label": "歩行"
+            },
+            {
+              "value": "armor_run",
+              "label": "走行"
+            },
+            {
+              "value": "armor_power_punch",
+              "label": "パンチA"
+            },
+            {
+              "value": "armor_alternate_punch",
+              "label": "パンチB"
+            },
+            {
+              "value": "armor_combo_punch",
+              "label": "パンチC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AEGIS exposes A, new B, and alternating 1.1x C with finite joint chains",
+      "status": "PASS",
+      "details": [
+        {
+          "model": "aegisEmber",
+          "motion": "armor_alternate_punch",
+          "duration": 1.5,
+          "finite": true,
+          "maxBoneError": 4.916205168514765e-7,
+          "columns": 86,
+          "revision": "aegis-punchC-as-new-B-v69-001"
+        },
+        {
+          "model": "aegisEmber",
+          "motion": "armor_combo_punch",
+          "duration": 3.081818181818181,
+          "finite": true,
+          "maxBoneError": 4.814833496347148e-7,
+          "columns": 86,
+          "revision": "aegis-punchA-and-newB-alternating-1.1x-v69-001"
+        },
+        {
+          "model": "aegisEmber",
+          "motion": "armor_power_punch",
+          "duration": 1.65,
+          "finite": true,
+          "maxBoneError": 4.916205168514765e-7,
+          "columns": 86,
+          "revision": "aegis-punchA-ik-skin-v56-001"
+        },
+        {
+          "model": "aegisEmber",
+          "motion": "armor_walk",
+          "duration": 1.0166666507720947,
+          "finite": true,
+          "maxBoneError": 4.969001468069223e-7,
+          "columns": 86,
+          "revision": "aegis-gait-periodic-v56-001"
+        },
+        {
+          "model": "aegisEmber",
+          "motion": "armor_run",
+          "duration": 0.6333333253860474,
+          "finite": true,
+          "maxBoneError": 4.784115419376178e-7,
+          "columns": 86,
+          "revision": "aegis-gait-periodic-v56-001"
+        },
+        {
+          "model": "aegisSoldier",
+          "motion": "armor_alternate_punch",
+          "duration": 1.5,
+          "finite": true,
+          "maxBoneError": 4.916205168514765e-7,
+          "columns": 86,
+          "revision": "aegis-punchC-as-new-B-v69-001"
+        },
+        {
+          "model": "aegisSoldier",
+          "motion": "armor_combo_punch",
+          "duration": 3.081818181818181,
+          "finite": true,
+          "maxBoneError": 4.814833496347148e-7,
+          "columns": 86,
+          "revision": "aegis-punchA-and-newB-alternating-1.1x-v69-001"
+        },
+        {
+          "model": "aegisSoldier",
+          "motion": "armor_power_punch",
+          "duration": 1.65,
+          "finite": true,
+          "maxBoneError": 4.916205168514765e-7,
+          "columns": 86,
+          "revision": "aegis-punchA-ik-skin-v56-001"
+        },
+        {
+          "model": "aegisSoldier",
+          "motion": "armor_walk",
+          "duration": 1.0166666507720947,
+          "finite": true,
+          "maxBoneError": 4.969001468069223e-7,
+          "columns": 86,
+          "revision": "aegis-gait-periodic-v56-001"
+        },
+        {
+          "model": "aegisSoldier",
+          "motion": "armor_run",
+          "duration": 0.6333333253860474,
+          "finite": true,
+          "maxBoneError": 4.784115419376178e-7,
+          "columns": 86,
+          "revision": "aegis-gait-periodic-v56-001"
+        }
+      ]
+    },
+    {
+      "name": "mobile layout stays within viewport and retains detail access",
+      "status": "PASS",
+      "details": {
+        "width": 390,
+        "scrollWidth": 390,
+        "timelineAbove": true,
+        "detailOpen": true,
+        "gl": 0
+      }
+    },
+    {
+      "name": "no JavaScript runtime failures",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "passed": 16,
+    "failed": 0
+  }
+}

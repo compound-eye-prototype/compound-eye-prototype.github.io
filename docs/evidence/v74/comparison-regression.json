@@ -1,0 +1,278 @@
+{
+  "tested_at": "2026-12-02T06:21:42.307Z",
+  "checks": [
+    {
+      "name": "waveform switch is visible beside the model with advanced settings folded; initial A and zero views are preserved",
+      "status": "PASS",
+      "details": {
+        "ready": true,
+        "view": "wave",
+        "motion": "xbot_punch",
+        "eyes": 0,
+        "advanced": false,
+        "insideAdvanced": false,
+        "visible": 89.734375,
+        "compare": false
+      }
+    },
+    {
+      "name": "Punch B: one click compares XBot and YBot on the same clip and exposes the actual changed joint",
+      "status": "PASS",
+      "details": {
+        "models": [
+          "xbot",
+          "ybot"
+        ],
+        "motions": [
+          "xbot_punch1",
+          "xbot_punch1"
+        ],
+        "changed": [
+          3,
+          7,
+          12
+        ],
+        "target": "central",
+        "paused": true,
+        "time": 0.51,
+        "waveJoint": 7,
+        "metric": "angular"
+      }
+    },
+    {
+      "name": "Punch B: central and facet color both come from real pose differences and remain exclusive",
+      "status": "PASS",
+      "details": {
+        "central": [
+          0,
+          828,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "facets": [
+          0,
+          0,
+          295,
+          337,
+          0,
+          245,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "Punch B: X and Y angular-speed curves genuinely differ and share both axes",
+      "status": "PASS",
+      "details": {
+        "joint": 7,
+        "unit": "rad/s",
+        "maxSpeedDelta": 0.8733897559320158,
+        "sharedScale": "2.8112438901603682"
+      }
+    },
+    {
+      "name": "Punch C: one click compares XBot and YBot on the same clip and exposes the actual changed joint",
+      "status": "PASS",
+      "details": {
+        "models": [
+          "xbot",
+          "ybot"
+        ],
+        "motions": [
+          "xbot_punch2",
+          "xbot_punch2"
+        ],
+        "changed": [
+          0,
+          15,
+          19
+        ],
+        "target": "central",
+        "paused": true,
+        "time": 0.48999999999999994,
+        "waveJoint": 0,
+        "metric": "angular"
+      }
+    },
+    {
+      "name": "Punch C: central and facet color both come from real pose differences and remain exclusive",
+      "status": "PASS",
+      "details": {
+        "central": [
+          0,
+          2090,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "facets": [
+          0,
+          0,
+          830,
+          0,
+          638,
+          0,
+          622
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "Punch C: X and Y angular-speed curves genuinely differ and share both axes",
+      "status": "PASS",
+      "details": {
+        "joint": 0,
+        "unit": "rad/s",
+        "maxSpeedDelta": 0.7113728914136619,
+        "sharedScale": "8.865195828307908"
+      }
+    },
+    {
+      "name": "Punch D: one click compares XBot and YBot on the same clip and exposes the actual changed joint",
+      "status": "PASS",
+      "details": {
+        "models": [
+          "xbot",
+          "ybot"
+        ],
+        "motions": [
+          "xbot_hook",
+          "xbot_hook"
+        ],
+        "changed": [
+          3,
+          8,
+          19
+        ],
+        "target": "central",
+        "paused": true,
+        "time": 0.57,
+        "waveJoint": 3,
+        "metric": "angular"
+      }
+    },
+    {
+      "name": "Punch D: central and facet color both come from real pose differences and remain exclusive",
+      "status": "PASS",
+      "details": {
+        "central": [
+          0,
+          1091,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "facets": [
+          0,
+          0,
+          360,
+          241,
+          0,
+          0,
+          490
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "Punch D: X and Y angular-speed curves genuinely differ and share both axes",
+      "status": "PASS",
+      "details": {
+        "joint": 3,
+        "unit": "rad/s",
+        "maxSpeedDelta": 0.7454232334325713,
+        "sharedScale": "1.3881640365650911"
+      }
+    },
+    {
+      "name": "identical XBot motions overlap exactly without pose tint or fake waveform differences",
+      "status": "PASS",
+      "details": {
+        "changedJoints": 0,
+        "identicalPaths": true
+      }
+    },
+    {
+      "name": "waveform and continuous-dynamics views switch without changing selected pair, playback or pose-tint destination",
+      "status": "PASS",
+      "details": {
+        "motion": "xbot_punch1",
+        "time": 0.51,
+        "target": "central"
+      }
+    },
+    {
+      "name": "all 32 joints and linear/angular/signed-change observables are accessible outside advanced settings",
+      "status": "PASS",
+      "details": {
+        "joints": 32,
+        "metrics": [
+          "linear",
+          "angular"
+        ],
+        "signedChange": true
+      }
+    },
+    {
+      "name": "clicking the waveform seeks and pauses the same X/Y comparison",
+      "status": "PASS",
+      "details": {
+        "paused": true,
+        "motion": "xbot_punch1",
+        "time": 0.53,
+        "hasCursor": true
+      }
+    },
+    {
+      "name": "short desktops retain viewer and the entire active chart, including with advanced settings open",
+      "status": "PASS",
+      "details": [
+        [
+          1257,
+          579
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1024,
+          700
+        ],
+        [
+          1440,
+          900
+        ]
+      ]
+    },
+    {
+      "name": "reset retains the required initial state and waveform access",
+      "status": "PASS",
+      "details": {
+        "motion": "xbot_punch",
+        "eyes": 0,
+        "compare": false,
+        "view": "wave",
+        "advanced": false
+      }
+    },
+    {
+      "name": "no JavaScript or WebGL errors",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "passed": 17,
+    "failed": 0
+  }
+}
