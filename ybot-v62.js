@@ -2,9 +2,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;root.__YBot62=api;})(typeof globalThis==='object'?globalThis:this,function(){
 'use strict';
 const schema='compound-eye-ybot-modifications-v1',clone=x=>JSON.parse(JSON.stringify(x));
-const defaults={schema,revision:'ybot-known-shifts-v62-001',motions:{
- xbot_punch:[{joint_id:7,modification_type:'rotation_peak_shift',requested_change:.04,start_time:.05,end_time:.96}],
- xbot_punch1:[],xbot_punch2:[],xbot_hook:[]}};
+const defaults={"schema":"compound-eye-ybot-modifications-v1","revision":"ybot-bcd-distinct-parts-20261202-001","motions":{"xbot_punch":[{"joint_id":7,"modification_type":"rotation_peak_shift","requested_change":0.04,"start_time":0.05,"end_time":0.96}],"xbot_punch1":[{"joint_id":8,"modification_type":"rotation_delta_deg","requested_change":7,"start_time":0.08,"end_time":0.94,"axis":"z"}],"xbot_punch2":[{"joint_id":3,"modification_type":"rotation_delta_deg","requested_change":7,"start_time":0.06,"end_time":0.9,"axis":"y"}],"xbot_hook":[{"joint_id":15,"modification_type":"rotation_delta_deg","requested_change":7,"start_time":0.08,"end_time":1.06,"axis":"x"},{"joint_id":15,"modification_type":"rotation_delta_deg","requested_change":7,"start_time":1.28,"end_time":2.2,"axis":"x"}]}};
 function validate(raw,validIds,motions=['xbot_punch','xbot_punch1','xbot_punch2','xbot_hook']){
  if(!raw||raw.schema!==schema||!raw.motions||typeof raw.motions!=='object')throw Error('invalid_ybot_schema');
  if(Object.keys(raw).some(k=>!['schema','revision','motions'].includes(k)))throw Error('unknown_ybot_key');

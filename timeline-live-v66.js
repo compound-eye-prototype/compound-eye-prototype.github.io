@@ -245,7 +245,7 @@ function v66AddEvent(svg,ns,row,side,type,time,value,scaleX,y,unit){
  if(type==='peak'){
   const related=timeline62.analysis?.rows.find(r=>r.jointId===row.jointId),xSpeeds=related?.X?.speed||row.speed,ySpeeds=(related?.Y?.speed||[]).map(v=>v*v66Rate());
   const max=Math.max(.000001,...xSpeeds.filter(Number.isFinite).map(Math.abs),...ySpeeds.filter(Number.isFinite).map(Math.abs));
-  const effective=Math.abs(value)*(side==='Y'&&v66StartSynced()?v66Rate():1),ratio=v66Clamp(effective/max,0,1),radius=3.2+3.2*ratio;
+  const effective=Math.abs(value)*(side==='Y'&&v66StartSynced()?v66Rate():1),ratio=v66Clamp(effective/max,0,1),compact=window.__Workspace71?.isCompact?.(),radius=compact?2.2+2.3*ratio:3.2+3.2*ratio;
   marker=document.createElementNS(ns,'circle');marker.setAttribute('cx',x);marker.setAttribute('cy',y);marker.setAttribute('r',radius);marker.setAttribute('fill',color);marker.setAttribute('stroke','#071b27');marker.setAttribute('stroke-width','1');
  }else{
   marker=document.createElementNS(ns,'path');marker.setAttribute('d','M '+x+' '+(y-3.4)+' l 3.4 3.4 -3.4 3.4 -3.4 -3.4 Z');marker.setAttribute('fill',color);
@@ -279,14 +279,14 @@ function v66DifferenceRuns(entry,analysis){
 }
 function v66Render(){
  const analysis=timeline62?.analysis,plot=v66$('tl64Plot');if(!plot)return;v66UpdatePlaybackControls();if(!analysis){plot.replaceChildren();return;}
- const compatible=!!(analysis.source_y&&analysis.compatibility?.ok),rows=analysis.rows.filter(r=>r.X),width=Math.max(300,Math.floor(plot.clientWidth||340)),left=58,right=9,top=23,rowH=31,height=top+Math.max(1,rows.length)*rowH+8;
+ const compact=window.__Workspace71?.isCompact?.(),compatible=!!(analysis.source_y&&analysis.compatibility?.ok),rows=analysis.rows.filter(r=>r.X),width=Math.max(300,Math.floor(plot.clientWidth||340)),left=compact?51:58,right=9,top=compact?16:23,rowH=compact?20:31,height=top+Math.max(1,rows.length)*rowH+(compact?5:8);
  const [from,to]=v64AxisRange(analysis,'X'),span=Math.max(.001,to-from),plotWidth=Math.max(150,width-left-right),scaleX=t=>left+(t-from)/span*plotWidth;
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('width',width);svg.setAttribute('height',height);svg.setAttribute('role','img');svg.setAttribute('aria-label','部位ごとの動き始めと速度ピークを実時間上に比較するタイムライン');svg.setAttribute('data-row-count',rows.length);
  const add=(tag,attrs,text)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs||{}))el.setAttribute(k,String(v));if(text!==undefined)el.textContent=text;svg.append(el);return el;};
  for(let k=0;k<=4;k++){const t=from+span*k/4,x=scaleX(t);add('line',{x1:x,x2:x,y1:top-7,y2:height-4,stroke:'#385566','stroke-width':.7,opacity:.65});add('text',{x,y:12,fill:'#a9c5d1','font-size':9,'text-anchor':'middle'},v64TickLabel(t,analysis));}
  rows.forEach((entry,index)=>{
-  const y=top+index*rowH,xY=y+21,xX=y+10,label=tl63Name(entry.X.joint);
-  add('text',{x:3,y:y+16,fill:'#e4f0f5','font-size':10},label.length>10?label.slice(0,9)+'…':label);
+  const y=top+index*rowH,xY=y+(compact?17:21),xX=y+(compact?7:10),label=tl63Name(entry.X.joint);
+  add('text',{x:3,y:y+(compact?13:16),fill:'#e4f0f5','font-size':compact?9:10},label.length>10?label.slice(0,9)+'…':label);
   add('text',{x:left-21,y:xX+3,fill:'#8fcfc5','font-size':8,'text-anchor':'middle'},'X');
   add('text',{x:left-21,y:xY+3,fill:'#d6a6c4','font-size':8,'text-anchor':'middle'},compatible?'Y':'');
   add('line',{x1:left,x2:width-right,y1:xX,y2:xX,stroke:'#425b68','stroke-width':1});

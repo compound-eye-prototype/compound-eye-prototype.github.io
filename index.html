@@ -1626,9 +1626,7 @@ function v61MotionMetadata(motion){if(motion==='xbot_hook')return{source:['xbot_
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;root.__YBot62=api;})(typeof globalThis==='object'?globalThis:this,function(){
 'use strict';
 const schema='compound-eye-ybot-modifications-v1',clone=x=>JSON.parse(JSON.stringify(x));
-const defaults={schema,revision:'ybot-known-shifts-v62-001',motions:{
- xbot_punch:[{joint_id:7,modification_type:'rotation_peak_shift',requested_change:.04,start_time:.05,end_time:.96}],
- xbot_punch1:[],xbot_punch2:[],xbot_hook:[]}};
+const defaults={"schema":"compound-eye-ybot-modifications-v1","revision":"ybot-bcd-distinct-parts-20261202-001","motions":{"xbot_punch":[{"joint_id":7,"modification_type":"rotation_peak_shift","requested_change":0.04,"start_time":0.05,"end_time":0.96}],"xbot_punch1":[{"joint_id":8,"modification_type":"rotation_delta_deg","requested_change":7,"start_time":0.08,"end_time":0.94,"axis":"z"}],"xbot_punch2":[{"joint_id":3,"modification_type":"rotation_delta_deg","requested_change":7,"start_time":0.06,"end_time":0.9,"axis":"y"}],"xbot_hook":[{"joint_id":15,"modification_type":"rotation_delta_deg","requested_change":7,"start_time":0.08,"end_time":1.06,"axis":"x"},{"joint_id":15,"modification_type":"rotation_delta_deg","requested_change":7,"start_time":1.28,"end_time":2.2,"axis":"x"}]}};
 function validate(raw,validIds,motions=['xbot_punch','xbot_punch1','xbot_punch2','xbot_hook']){
  if(!raw||raw.schema!==schema||!raw.motions||typeof raw.motions!=='object')throw Error('invalid_ybot_schema');
  if(Object.keys(raw).some(k=>!['schema','revision','motions'].includes(k)))throw Error('unknown_ybot_key');
@@ -1694,10 +1692,11 @@ function v62SourcePose(motion,time){
 }
 function v62ApplyYMotion(md,motion,time,T,R,S){
  const configured=v62YConfig.motions[motion]||[],config=window.__TimelineLiveV65?.getModifiers(motion,configured)||configured;if(!config.length)return;
+ const localTime=['xbot_punch1','xbot_punch2','xbot_hook'].includes(motion)?window.__Punch61.cycle(time,analysisSourceDuration(md,motion)):time;
  for(const mod of config){
-  const i=mod.joint_id,t=window.__YBot62.sampleShift(time,mod);
-  if(t!==time){const source=v62SourcePose(motion,Math.max(0,t));T[i]=source.T[i].slice();R[i]=source.R[i].slice();S[i]=source.S[i].slice();}
-  const a=window.__YBot62.twist(time,mod);
+  const i=mod.joint_id,t=window.__YBot62.sampleShift(localTime,mod);
+  if(t!==localTime){const source=v62SourcePose(motion,Math.max(0,t));T[i]=source.T[i].slice();R[i]=source.R[i].slice();S[i]=source.S[i].slice();}
+  const a=window.__YBot62.twist(localTime,mod);
   if(a){const axis=mod.axis==='x'?[1,0,0]:mod.axis==='y'?[0,1,0]:[0,0,1];R[i]=qmul(R[i],window.__AegisMotion56.axisQuaternion(axis,a));}
  }
 }
@@ -2899,7 +2898,7 @@ function v66AddEvent(svg,ns,row,side,type,time,value,scaleX,y,unit){
  if(type==='peak'){
   const related=timeline62.analysis?.rows.find(r=>r.jointId===row.jointId),xSpeeds=related?.X?.speed||row.speed,ySpeeds=(related?.Y?.speed||[]).map(v=>v*v66Rate());
   const max=Math.max(.000001,...xSpeeds.filter(Number.isFinite).map(Math.abs),...ySpeeds.filter(Number.isFinite).map(Math.abs));
-  const effective=Math.abs(value)*(side==='Y'&&v66StartSynced()?v66Rate():1),ratio=v66Clamp(effective/max,0,1),radius=3.2+3.2*ratio;
+  const effective=Math.abs(value)*(side==='Y'&&v66StartSynced()?v66Rate():1),ratio=v66Clamp(effective/max,0,1),compact=window.__Workspace71?.isCompact?.(),radius=compact?2.2+2.3*ratio:3.2+3.2*ratio;
   marker=document.createElementNS(ns,'circle');marker.setAttribute('cx',x);marker.setAttribute('cy',y);marker.setAttribute('r',radius);marker.setAttribute('fill',color);marker.setAttribute('stroke','#071b27');marker.setAttribute('stroke-width','1');
  }else{
   marker=document.createElementNS(ns,'path');marker.setAttribute('d','M '+x+' '+(y-3.4)+' l 3.4 3.4 -3.4 3.4 -3.4 -3.4 Z');marker.setAttribute('fill',color);
@@ -2933,14 +2932,14 @@ function v66DifferenceRuns(entry,analysis){
 }
 function v66Render(){
  const analysis=timeline62?.analysis,plot=v66$('tl64Plot');if(!plot)return;v66UpdatePlaybackControls();if(!analysis){plot.replaceChildren();return;}
- const compatible=!!(analysis.source_y&&analysis.compatibility?.ok),rows=analysis.rows.filter(r=>r.X),width=Math.max(300,Math.floor(plot.clientWidth||340)),left=58,right=9,top=23,rowH=31,height=top+Math.max(1,rows.length)*rowH+8;
+ const compact=window.__Workspace71?.isCompact?.(),compatible=!!(analysis.source_y&&analysis.compatibility?.ok),rows=analysis.rows.filter(r=>r.X),width=Math.max(300,Math.floor(plot.clientWidth||340)),left=compact?51:58,right=9,top=compact?16:23,rowH=compact?20:31,height=top+Math.max(1,rows.length)*rowH+(compact?5:8);
  const [from,to]=v64AxisRange(analysis,'X'),span=Math.max(.001,to-from),plotWidth=Math.max(150,width-left-right),scaleX=t=>left+(t-from)/span*plotWidth;
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('width',width);svg.setAttribute('height',height);svg.setAttribute('role','img');svg.setAttribute('aria-label','部位ごとの動き始めと速度ピークを実時間上に比較するタイムライン');svg.setAttribute('data-row-count',rows.length);
  const add=(tag,attrs,text)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs||{}))el.setAttribute(k,String(v));if(text!==undefined)el.textContent=text;svg.append(el);return el;};
  for(let k=0;k<=4;k++){const t=from+span*k/4,x=scaleX(t);add('line',{x1:x,x2:x,y1:top-7,y2:height-4,stroke:'#385566','stroke-width':.7,opacity:.65});add('text',{x,y:12,fill:'#a9c5d1','font-size':9,'text-anchor':'middle'},v64TickLabel(t,analysis));}
  rows.forEach((entry,index)=>{
-  const y=top+index*rowH,xY=y+21,xX=y+10,label=tl63Name(entry.X.joint);
-  add('text',{x:3,y:y+16,fill:'#e4f0f5','font-size':10},label.length>10?label.slice(0,9)+'…':label);
+  const y=top+index*rowH,xY=y+(compact?17:21),xX=y+(compact?7:10),label=tl63Name(entry.X.joint);
+  add('text',{x:3,y:y+(compact?13:16),fill:'#e4f0f5','font-size':compact?9:10},label.length>10?label.slice(0,9)+'…':label);
   add('text',{x:left-21,y:xX+3,fill:'#8fcfc5','font-size':8,'text-anchor':'middle'},'X');
   add('text',{x:left-21,y:xY+3,fill:'#d6a6c4','font-size':8,'text-anchor':'middle'},compatible?'Y':'');
   add('line',{x1:left,x2:width-right,y1:xX,y2:xX,stroke:'#425b68','stroke-width':1});
@@ -3162,8 +3161,9 @@ function ux70Update(){
   const candidates=[...ux70$('tl62Motion'+side).options].map(o=>[o.value,o.textContent]);
   ux70SetOptions(ux70$('ux70Motion'+letter),candidates,motion);
   const ownAvatar=ux70$('ux70Avatar'+letter);ownAvatar.value=['xbot','ybot'].includes(avatar)?avatar:'';
-  ux70$('ux70Description'+letter).textContent=UX70_DESCRIPTIONS[motion]||'この動作は詳細設定で選択されています。';
-  parts.push(letter+'：'+(MODEL_NAMES[avatar]||avatar)+' / '+(MOTION_NAMES[motion]||motion));
+  const ybotDescription={xbot_punch1:'標準差分：右前腕の角度を最大7°変更。',xbot_punch2:'標準差分：胸・体幹の向きを最大7°変更。',xbot_hook:'標準差分：右すねの角度を最大7°変更。'};
+  ux70$('ux70Description'+letter).textContent=(avatar==='ybot'&&ybotDescription[motion])||UX70_DESCRIPTIONS[motion]||'この動作は詳細設定で選択されています。';
+  parts.push(letter+'：'+({xbot:'X Bot',ybot:'Y Bot',aegisEmber:'AEGIS NAVY',aegisSoldier:'AEGIS SOLDIER',csv:'CSV'}[avatar]||avatar)+' / '+(MOTION_NAMES[motion]||motion));
  }
  const variant=ux70$('tl65YVariant');ux70$('ux70Variant').value=variant.value;
  ux70$('ux70Pair').textContent=parts.join('　｜　')+(ux70$('tl62Y').value==='ybot'&&ux70$('tl62MotionY').value==='xbot_punch'?' / '+variant.selectedOptions[0].textContent:'');
@@ -3244,10 +3244,10 @@ function ux70Install(){
  #ux70Legend{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:8px 11px;border:1px solid #3e6174;border-radius:8px;background:#102c3e;font-size:12px}#ux70Legend[hidden]{display:none!important}.ux70-swatch{width:15px;height:10px;background:var(--ux70-diff,#ff5db7);border-radius:3px}
  #ux70Advanced{margin-top:8px}#ux70Advanced>summary{font-weight:700;font-size:15px;cursor:pointer;padding:4px 0}#ux70Advanced>summary span{font-size:12px;font-weight:400;color:#b5cedb;margin-left:12px}#ux70AdvancedContent{padding-top:14px;display:flex;flex-direction:column;gap:12px}#ux70AdvancedContent>h3,#ux70DeviceTools h3{font-size:14px;margin:0}#ux70DeviceTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#ux70DeviceTools h3{width:100%}#ux70DeviceTools #viewerMotionLabel,#ux70DeviceTools #viewerZoomLabel{position:static;display:inline-flex;margin:0}#ux70Advanced #viewerControlShelf{width:100%;display:flex;flex-wrap:wrap}#ux70Advanced #viewOptionsPanel{margin:0}#ux70Advanced #tl62Panel{margin:0}
  body.ux70-basic:not(.ux70-expert) #tl66WaveDock{display:none!important}body.ux70-basic:not(.ux70-expert) #tl64PlotWrap{flex:1 1 auto!important;height:auto!important;max-height:none!important}body.ux70-basic:not(.ux70-expert) #tl66PlaybackControls{font-size:11px}
- #ux70TimelineToggle{font-size:12px;padding:5px 8px;min-height:30px}body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-multiview=true][data-ux70-timeline-open=false]{grid-template-rows:52px minmax(360px,var(--v66ViewerHeight,610px)) 8px auto!important}
- body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-multiview=true][data-ux70-timeline-open=false]>#liveDynamicsDock{height:52px!important;min-height:52px!important;max-height:52px!important}body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-multiview=true][data-ux70-timeline-open=false] #liveDynamicsDock>:not(.v66DockHead):not(.v64DockHead){display:none!important}
+ #ux70TimelineToggle{font-size:12px;padding:5px 8px;min-height:30px}
+
  body.vr #ux70Root,body.vr #ux70Transport,body.vr #ux70Legend,body.vr #ux70Advanced,body.compact-layout #ux70Root,body.compact-layout #ux70Transport,body.compact-layout #ux70Legend,body.compact-layout #ux70Advanced{display:none!important}
- @media(max-width:900px){#ux70Primary{grid-template-columns:1fr}#ux70Primary button{min-height:46px;padding:10px 12px}#ux70Utility{gap:5px}.ux70-motion-grid,.ux70-guide-grid{grid-template-columns:1fr}.ux70-guide-grid>div{border-right:0;border-bottom:1px solid #365b6b;padding:0 0 10px}.ux70-guide-grid>div:last-child{border:0}body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-ux70-timeline-open=false]{grid-template-rows:52px minmax(320px,var(--v66ViewerHeight,500px)) 8px auto!important}body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-ux70-timeline-open=false]>#liveDynamicsDock{height:52px!important;min-height:52px!important;max-height:52px!important}body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-ux70-timeline-open=false] #liveDynamicsDock>:not(.v66DockHead):not(.v64DockHead){display:none!important}#ux70Advanced>summary span{display:block;margin-left:0}#ux70Seek{order:3;flex-basis:55%}#ux70Time{order:4}#ux70Transport label{margin-left:auto}}
+ @media(max-width:900px){#ux70Primary{grid-template-columns:1fr}#ux70Primary button{min-height:46px;padding:10px 12px}#ux70Utility{gap:5px}.ux70-motion-grid,.ux70-guide-grid{grid-template-columns:1fr}.ux70-guide-grid>div{border-right:0;border-bottom:1px solid #365b6b;padding:0 0 10px}.ux70-guide-grid>div:last-child{border:0}#ux70Advanced>summary span{display:block;margin-left:0}#ux70Seek{order:3;flex-basis:55%}#ux70Time{order:4}#ux70Transport label{margin-left:auto}}
  @media(prefers-reduced-motion:reduce){#ux70Root *,#ux70Advanced{scroll-behavior:auto!important}}
  `;document.head.append(style);
  let dismissed=false;try{dismissed=localStorage.getItem('compoundeye.ui70.guide.dismissed')==='1';}catch(e){}
@@ -3258,6 +3258,136 @@ function ux70Install(){
 }
 window.__UsabilityV70={version:'70',ready:false,get target(){return ux70.target;},get eyes(){return state.eyeCount===1?0:state.eyeCount;},comparisonModel:ux70ComparisonModel,setTarget:ux70SetTarget,setEyes:ux70Eyes,reset:ux70Reset,showAdvanced:ux70Advanced,refresh:ux70Update};
 setTimeout(ux70Install,0);
+/* v71: keep the viewer and a compact settings/timeline sidebar in one desktop viewport. */
+const workspace71={ready:false};
+function workspace71Desktop(){return innerWidth>=900&&!state.vr&&!state.compactLayout;}
+function workspace71Install(){
+ if(workspace71.ready)return;
+ if(!window.__UsabilityV70?.ready){setTimeout(workspace71Install,40);return;}
+ const $=id=>document.getElementById(id),workspace=$('viewerWorkspace'),root=$('ux70Root'),advanced=$('ux70Advanced');
+ document.body.classList.add('ux71-layout');
+ const viewer=document.createElement('div');viewer.id='ux71ViewerColumn';viewer.append($('screen'),$('ux70Legend'),$('ux70Transport'));
+ const sidebar=document.createElement('aside');sidebar.id='ux71Sidebar';sidebar.setAttribute('aria-label','設定と運動タイムライン');
+ const controls=document.createElement('div');controls.id='ux71Controls';controls.setAttribute('aria-label','コンパクトな設定');
+ for(const id of ['ux70Panelobserve','ux70Paneldifference','ux70Panelmotions','ux70Guide'])controls.append($(id));
+ controls.append(advanced);sidebar.append(controls,$('liveDynamicsDock'));workspace.prepend(viewer,sidebar);
+ const content=$('ux70AdvancedContent');
+ const playback=document.createElement('section');playback.id='ux71AdvancedPlayback';playback.innerHTML='<h3>比較の再生同期</h3>';playback.append($('tl66PlaybackControls'),$('tl64Readout'),$('tl64Status'));content.prepend(playback);$('liveDynamicsDock').querySelector('.v66DockFoot')?.remove();
+ if($('tl66WaveDock'))content.append($('tl66WaveDock'));
+ if($('supplementDetails'))content.append($('supplementDetails'));
+ $('ux70OpenAdvanced').onclick=()=>{window.__UsabilityV70.showAdvanced(!advanced.open);if(advanced.open)$('ux70CloseGuide').click();controls.scrollTop=0;};
+ for(const id of ['ux70observe','ux70difference','ux70motions','ux70Help'])$(id).addEventListener('click',()=>{window.__UsabilityV70.showAdvanced(false);controls.scrollTop=0;});
+ advanced.addEventListener('toggle',()=>{controls.scrollTop=0;requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));});
+ // This grip measures the visible panel, so shrinking still works when the window is short.
+ const grip=$('tl66HeightGrip');let drag=null;
+ const availableHeight=()=>{const main=document.querySelector('.main'),children=[...main.children].filter(e=>e!==workspace&&getComputedStyle(e).display!=='none');return Math.max(240,main.clientHeight-children.reduce((n,e)=>n+e.getBoundingClientRect().height,0)-parseFloat(getComputedStyle(main).gap||0)*children.length);};
+ grip.addEventListener('pointerdown',e=>{if(!workspace71Desktop())return;e.stopImmediatePropagation();drag={y:e.clientY,height:workspace.getBoundingClientRect().height};grip.setPointerCapture(e.pointerId);e.preventDefault();},true);
+ grip.addEventListener('pointermove',e=>{if(!drag)return;e.stopImmediatePropagation();const h=Math.max(260,Math.min(availableHeight(),drag.height+e.clientY-drag.y));workspace.style.flex='0 0 '+h+'px';workspace.style.setProperty('--v66ViewerHeight',h+'px');},true);
+ const finish=e=>{if(!drag)return;e.stopImmediatePropagation();drag=null;try{localStorage.setItem('compoundeye.v66.viewerHeight',workspace.getBoundingClientRect().height);}catch(_){}};
+ grip.addEventListener('pointerup',finish,true);grip.addEventListener('pointercancel',finish,true);
+ window.addEventListener('resize',()=>{if(!workspace71Desktop()){workspace.style.flex='';return;}if(workspace.style.flexBasis.endsWith('px'))workspace.style.flexBasis=Math.min(parseFloat(workspace.style.flexBasis),availableHeight())+'px';});
+ const style=document.createElement('style');style.id='workspace71Styles';style.textContent=`
+ body.ux71-layout:not(.vr):not(.compact-layout){overflow:hidden}
+ body.ux71-layout:not(.vr):not(.compact-layout) .app{height:100dvh;max-width:1600px;padding:7px 12px;display:flex;flex-direction:column;overflow:hidden}
+ body.ux71-layout:not(.vr):not(.compact-layout) .app>header{flex:0 0 auto;min-height:30px;margin:0 0 5px;gap:5px}
+ body.ux71-layout:not(.vr):not(.compact-layout) h1{font-size:17px}
+ body.ux71-layout:not(.vr):not(.compact-layout) .main{display:flex!important;flex-direction:column;flex:1 1 auto;min-height:0;gap:5px}
+ body.ux71-layout #ux70Root{gap:4px;flex:0 0 auto}
+ body.ux71-layout #ux70Primary{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ body.ux71-layout #ux70Primary button{min-height:34px;padding:6px 9px;font-size:12px;gap:4px}
+ body.ux71-layout #ux70Primary button span{font-size:10px}
+ body.ux71-layout #ux70Utility button{font-size:10px;padding:5px 8px;min-height:27px}
+ body.ux71-layout #ux70PairStrip{padding:4px 7px;font-size:10px;gap:5px;min-height:23px;line-height:1.3}
+ body.ux71-layout #ux70Root #ux70Status{margin:0!important;font-size:10px;line-height:12px;min-height:0;max-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.ux71-layout:not(.vr):not(.compact-layout) #viewerWorkspace{display:grid!important;grid-template-columns:minmax(0,1fr) 6px minmax(290px,min(40vw,var(--v66TimelineWidth,330px)))!important;grid-template-rows:minmax(0,1fr) 5px!important;gap:5px!important;align-items:stretch!important;flex:1 1 auto;min-height:0!important;max-height:760px;width:100%!important}
+ body.ux71-layout #ux71ViewerColumn{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-width:0;min-height:0;gap:4px}
+ body.ux71-layout:not(.vr):not(.compact-layout) #ux71ViewerColumn>#screen{width:100%!important;flex:1 1 auto;height:100%!important;min-height:0!important;max-height:none!important;resize:none!important;border-radius:10px}
+ body.ux71-layout #ux71Sidebar{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;min-height:0;overflow:hidden}
+ body.ux71-layout #ux71Controls{flex:0 1 auto;min-height:0;max-height:min(210px,calc(100% - 258px));overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+ body.ux71-layout #ux71Controls>.ux70-panel{padding:7px 8px;border-radius:8px;margin:0;font-size:11px}
+ body.ux71-layout #ux71Controls p{font-size:10px;line-height:1.4;margin:4px 0}
+ body.ux71-layout #ux71Controls button,body.ux71-layout #ux71Controls select{font-size:10px;padding:4px 6px;min-height:25px;line-height:1.3}
+ body.ux71-layout #ux71Controls strong,body.ux71-layout #ux71Controls label{font-size:11px}
+ body.ux71-layout #ux71Controls h2,body.ux71-layout #ux71Controls h3{font-size:11px;margin:0 0 4px}
+ body.ux71-layout #ux71Controls .ux70-row{gap:4px}
+ body.ux71-layout #ux70EyeButtons{gap:3px}body.ux71-layout #ux70EyeButtons button{min-width:25px;padding:4px 6px}
+ body.ux71-layout #ux70EyeValue{font-size:14px;margin:0 3px}
+ body.ux71-layout #ux70Panelobserve .ux70-row>.ux70-note{display:none}
+ body.ux71-layout #ux70Paneldifference .ux70-row>strong{display:none}
+ body.ux71-layout #ux70Paneldifference .ux70-note{font-size:10px}
+ body.ux71-layout #ux70Targets{gap:4px}
+ body.ux71-layout #ux70Targets button{padding:5px 6px;font-size:10px}
+ body.ux71-layout #ux70Panelmotions>h2{display:none}
+ body.ux71-layout .ux70-motion-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ body.ux71-layout .ux70-motion-grid>div{padding:5px}
+ body.ux71-layout .ux70-motion-grid label{gap:3px;margin:3px 0;font-size:10px!important}
+ body.ux71-layout .ux70-motion-grid select{width:74%;padding:3px!important;font-size:10px!important;min-height:23px!important}
+ body.ux71-layout .ux70-motion-grid .ux70-note{font-size:9px;line-height:1.35;max-height:36px;overflow:auto}
+ body.ux71-layout #ux70Panelmotions>.ux70-row{margin-top:5px;gap:4px}
+ body.ux71-layout #ux70Panelmotions>.ux70-row>.ux70-note{display:none}
+ body.ux71-layout #ux70Panelmotions>.ux70-row label{font-size:10px}
+ body.ux71-layout #ux70Variant{max-width:120px}
+ body.ux71-layout #ux70Guide .ux70-guide-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ body.ux71-layout #ux70Guide .ux70-guide-grid>div{border:0;padding:0;display:flex;align-items:stretch;gap:3px}
+ body.ux71-layout #ux70Guide .ux70-guide-grid>div p{display:none}
+ body.ux71-layout #ux70Guide .ux70-guide-grid strong{display:none}
+ body.ux71-layout #ux70Guide button{font-size:10px;padding:4px 5px;min-height:25px}body.ux71-layout #ux70Guide .ux70-guide-grid button{width:100%;min-height:29px}
+ body.ux71-layout #ux71Controls:has(#ux70Guide:not([hidden]))>.ux70-panel:not(#ux70Guide),body.ux71-layout #ux71Controls:has(#ux70Advanced[open])>.ux70-panel{display:none!important}
+ body.ux71-layout #ux70Advanced:not([open]){display:none}
+ body.ux71-layout #ux70Advanced{padding:6px 7px;margin:0;border-radius:8px;min-width:0}
+ body.ux71-layout #ux70Advanced>summary{font-size:11px;padding:1px 0}
+ body.ux71-layout #ux70Advanced>summary span{display:none}
+ body.ux71-layout #ux70AdvancedContent{padding-top:6px;gap:7px;min-width:0}
+ body.ux71-layout #ux70AdvancedContent .group,body.ux71-layout #ux70AdvancedContent .slider{gap:4px;margin:3px 0;max-width:100%;min-width:0}
+ body.ux71-layout #ux70AdvancedContent .panel{padding:6px!important;margin:0!important;font-size:10px}
+ body.ux71-layout #ux71Controls input[type=number],body.ux71-layout #ux71Controls input[type=text],body.ux71-layout #ux71Controls textarea{font-size:10px;min-width:0;max-width:100%;padding:3px}body.ux71-layout #ux70AdvancedContent input[type=range]{min-width:40px;max-width:100%}
+ body.ux71-layout #ux70AdvancedContent .grid2,body.ux71-layout #ux70AdvancedContent .grid3,body.ux71-layout #ux70AdvancedContent .v54Form,body.ux71-layout #ux70AdvancedContent .tl62Tools{max-width:100%;min-width:0;gap:4px;flex-wrap:wrap}
+ body.ux71-layout #ux70AdvancedContent select{max-width:100%;min-width:0}
+ body.ux71-layout #ux70AdvancedContent summary{font-size:11px!important;padding:4px 0!important}
+ body.ux71-layout #ux70AdvancedContent .label,body.ux71-layout #ux70AdvancedContent small,body.ux71-layout #ux70AdvancedContent .sublabel{font-size:10px}
+ body.ux71-layout #tl66WaveDock{display:flex!important;flex:none!important;height:180px!important;min-height:150px!important;max-height:none!important;width:100%;padding:5px}
+ body.ux71-layout #ux71Sidebar>#liveDynamicsDock{display:flex!important;flex:1 1 auto;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;padding:6px!important;gap:4px!important;overflow:hidden!important;border-radius:8px}
+ body.ux71-layout #ux71Sidebar .v66DockHead{font-size:11px;min-height:21px;flex:0 0 auto}
+ body.ux71-layout #tl64Play,body.ux71-layout #ux70TimelineToggle{display:none!important}
+ body.ux71-layout #ux71Sidebar #tl64PlotWrap{display:block;flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important}
+ body.ux71-layout #tl64Plot{width:100%;height:100%;min-height:0!important;display:flex;align-items:flex-start}
+ body.ux71-layout #tl64Plot svg{width:100%!important;height:100%!important;min-width:0!important;max-height:100%;display:block}
+ body.ux71-layout #tl66Legend{font-size:9px;line-height:1.25;gap:3px 8px;flex:0 0 auto}
+ body.ux71-layout #tl66Legend .hint{display:none}
+ body.ux71-layout #tl64Status{font-size:9px;line-height:12px;min-height:12px;max-height:24px;overflow:hidden}
+ body.ux71-layout #tl64Readout{font-size:9px;line-height:12px;min-height:12px}
+ body.ux71-layout #tl65CompareNote,body.ux71-layout #liveDynamicsDock>.v64Note{display:none!important}
+ body.ux71-layout #ux70Transport{position:static!important;flex:0 0 auto;gap:5px;padding:4px 6px;border-radius:7px;min-height:33px;box-shadow:none;font-size:10px}
+ body.ux71-layout #ux70Transport button{font-size:10px;padding:4px 6px;min-height:24px}
+ body.ux71-layout #ux70Transport label,body.ux71-layout #ux70Time{font-size:10px}
+ body.ux71-layout #ux70Time{min-width:100px}
+ body.ux71-layout #ux70Transport select{font-size:10px;padding:3px 5px;min-width:67px}
+ body.ux71-layout #ux70Seek{min-width:75px}
+ body.ux71-layout #ux70Legend{flex:0 0 auto;font-size:10px;padding:3px 6px;gap:4px;border-radius:6px;line-height:1.35}
+ body.ux71-layout #ux70Legend .ux70-note{display:none}
+ body.ux71-layout #viewerWorkspace>#tl66WidthGrip{display:block!important;grid-column:2!important;grid-row:1!important;min-height:0}
+ body.ux71-layout #viewerWorkspace>#tl66HeightGrip{grid-column:1/-1!important;grid-row:2!important;min-height:5px}
+ body.ux71-layout #viewerUpdatedAt{font-size:9px;line-height:11px;margin:0;text-align:right;flex:0 0 auto}
+ body.vr #ux71Sidebar,body.vr #tl66WidthGrip,body.vr #tl66HeightGrip,body.compact-layout #ux71Sidebar,body.compact-layout #tl66WidthGrip,body.compact-layout #tl66HeightGrip{display:none!important}
+ @media(max-width:899px){
+  body.ux71-layout:not(.vr):not(.compact-layout){overflow:auto}
+  body.ux71-layout:not(.vr):not(.compact-layout) .app{height:auto;min-height:100dvh;overflow:visible;padding:7px}
+  body.ux71-layout h1{font-size:14px!important}body.ux71-layout .app>header{flex-wrap:wrap}
+  body.ux71-layout #ux70Primary button{font-size:10px;min-height:37px;padding:5px;flex-direction:column;align-items:flex-start}
+  body.ux71-layout #ux70PairStrip{font-size:9px}
+  body.ux71-layout:not(.vr):not(.compact-layout) #viewerWorkspace{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(320px,58dvh) auto 5px!important;max-height:none;gap:6px!important;flex:none!important}
+  body.ux71-layout #ux71ViewerColumn{grid-column:1;grid-row:1}
+  body.ux71-layout #ux71Sidebar{grid-column:1;grid-row:2;min-height:350px;overflow:visible}
+  body.ux71-layout #ux71Controls{max-height:none;overflow:visible}
+  body.ux71-layout #ux71Sidebar>#liveDynamicsDock{height:285px!important;flex:0 0 285px}
+  body.ux71-layout #viewerWorkspace>#tl66WidthGrip{display:none!important}
+  body.ux71-layout #viewerWorkspace>#tl66HeightGrip{grid-column:1!important;grid-row:3!important}
+  body.ux71-layout #ux70Seek{order:initial;flex:1 1 80px}body.ux71-layout #ux70Time{order:initial;min-width:90px}
+ }
+ `;document.head.append(style);workspace71.ready=true;window.dispatchEvent(new Event('resize'));
+}
+window.__Workspace71={install:workspace71Install,isCompact:workspace71Desktop,get ready(){return workspace71.ready;}};
+setTimeout(workspace71Install,0);
 function parseGLB(b64,modelId){const input=b64 instanceof ArrayBuffer?b64:decode64(b64),v=new DataView(input);if(v.getUint32(0,true)!==0x46546c67)throw Error('GLB signature');let j=null,bin=null,off=12;while(off<input.byteLength){let size=v.getUint32(off,true),type=v.getUint32(off+4,true);off+=8;if(type===0x4e4f534a)j=JSON.parse(new TextDecoder().decode(new Uint8Array(input,off,size)));if(type===0x004e4942)bin=input.slice(off,off+size);off+=size;}if(!j||!bin)throw Error('GLB chunks missing');
 let nodes=(j.nodes||[]).map(n=>({name:n.name||'',translation:n.translation||[0,0,0],rotation:n.rotation||[0,0,0,1],scale:n.scale||[1,1,1],children:n.children||[],mesh:n.mesh,skin:n.skin,matrix:n.matrix,parent:-1}));nodes.forEach((n,i)=>n.children.forEach(c=>nodes[c].parent=i));
 let meshNodeIndices=[];nodes.forEach((n,i)=>{if(n.mesh!==undefined)meshNodeIndices.push(i);});
@@ -7085,8 +7215,8 @@ async function startApplication(){
  try{
   showStatus('3Dモデルを読み込み中…');
   try{state.vrCentralVisible=localStorage.getItem('compoundeye.v45.vrCentralVisible')==='true';}catch(e){}
- await loadPublishedLensDefaults();await loadVRLensDefaults();await loadExperimentManifest();await v58LoadAppearance();loadVRAlignments();loadVRLensEditor();await unpackAssets();await v62LoadYBotConfig();
-  initGL();initArena();makeVrMenu();changeModel('xbot');setMotion('xbot_punch');ready=true;loadV53LensLabels();loadMarkerPlacementV51();loadLensEditor();loadRadialSettings();loadFourEyeGap();applyDefaultSettings();loadEyeLayoutsV50();loadMarkerSettingsV50();loadMarkerMetricV52();syncMarkerMetricUiV52();syncBodyOpacityDefault();
+ await loadPublishedLensDefaults();await loadVRLensDefaults();await loadExperimentManifest();await v58LoadAppearance();loadVRAlignments();loadVRLensEditor();await unpackAssets();
+  initGL();initArena();await v62LoadYBotConfig();makeVrMenu();changeModel('xbot');setMotion('xbot_punch');ready=true;loadV53LensLabels();loadMarkerPlacementV51();loadLensEditor();loadRadialSettings();loadFourEyeGap();applyDefaultSettings();loadEyeLayoutsV50();loadMarkerSettingsV50();loadMarkerMetricV52();syncMarkerMetricUiV52();syncBodyOpacityDefault();
   v62RegisterYBot();renderUI();v47Init();tl62Init();showStatus('人工複眼シミュレーションシステム：運動連鎖タイムライン／YBot比較');
   window.__compoundTest={version:"69",v62SetYConfig,v62RecalculateModifications,v62GetYConfig:()=>v62YConfig,v61Source,v61ComboPose,v61AlternatePose,v61World,v61ClipPose,v61PunchDuration,v61MotionMetadata,v61IsPunch,motionDuration,motionOptions,analysisSourceDuration,v56BuildRunProfile,v58UpdateAccessories,v47Analyze,v47Seek,v47Render,v47Sample,v47Config,getV47:()=>v47,state,getVRAlignment,setVRInward,loadVRAlignments,saveCurrentVRAlignment,resetCurrentVRAlignment,selectExperimentCondition,resetExperimentPlayback,startExperiment,stopExperiment,clearExperiment,saveExperimentCsv,saveExperimentJson,getExperimentMetadata,recordExperimentFrame,setEyeCount,setMotion,changeModel,activeCameras,cameraSpec,updateCameraField,resetViewPreset,saveViewPreset,loadViewPreset,cameraPreset,parseGLB,draw,gl,shaderProg,compProg,getModelData:()=>modelData,getTargets:()=>offscreen,getTargetSize:()=>[fboWidth,fboHeight],getV54:()=>v54,v54ExportData,v54Analyze:v54DoAnalysis,v54Seek,animateModel,getModel,saveEyeLayoutV50,loadEyeLayoutsV50,applyEyeLayoutV50,
 

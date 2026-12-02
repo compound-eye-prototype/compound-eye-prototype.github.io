@@ -29,10 +29,11 @@ function v62SourcePose(motion,time){
 }
 function v62ApplyYMotion(md,motion,time,T,R,S){
  const configured=v62YConfig.motions[motion]||[],config=window.__TimelineLiveV65?.getModifiers(motion,configured)||configured;if(!config.length)return;
+ const localTime=['xbot_punch1','xbot_punch2','xbot_hook'].includes(motion)?window.__Punch61.cycle(time,analysisSourceDuration(md,motion)):time;
  for(const mod of config){
-  const i=mod.joint_id,t=window.__YBot62.sampleShift(time,mod);
-  if(t!==time){const source=v62SourcePose(motion,Math.max(0,t));T[i]=source.T[i].slice();R[i]=source.R[i].slice();S[i]=source.S[i].slice();}
-  const a=window.__YBot62.twist(time,mod);
+  const i=mod.joint_id,t=window.__YBot62.sampleShift(localTime,mod);
+  if(t!==localTime){const source=v62SourcePose(motion,Math.max(0,t));T[i]=source.T[i].slice();R[i]=source.R[i].slice();S[i]=source.S[i].slice();}
+  const a=window.__YBot62.twist(localTime,mod);
   if(a){const axis=mod.axis==='x'?[1,0,0]:mod.axis==='y'?[0,1,0]:[0,0,1];R[i]=qmul(R[i],window.__AegisMotion56.axisQuaternion(axis,a));}
  }
 }
