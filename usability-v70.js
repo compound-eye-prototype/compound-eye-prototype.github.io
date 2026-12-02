@@ -122,8 +122,9 @@ function ux70Update(){
   const candidates=[...ux70$('tl62Motion'+side).options].map(o=>[o.value,o.textContent]);
   ux70SetOptions(ux70$('ux70Motion'+letter),candidates,motion);
   const ownAvatar=ux70$('ux70Avatar'+letter);ownAvatar.value=['xbot','ybot'].includes(avatar)?avatar:'';
-  ux70$('ux70Description'+letter).textContent=UX70_DESCRIPTIONS[motion]||'この動作は詳細設定で選択されています。';
-  parts.push(letter+'：'+(MODEL_NAMES[avatar]||avatar)+' / '+(MOTION_NAMES[motion]||motion));
+  const ybotDescription={xbot_punch1:'標準差分：右前腕の角度を最大7°変更。',xbot_punch2:'標準差分：胸・体幹の向きを最大7°変更。',xbot_hook:'標準差分：右すねの角度を最大7°変更。'};
+  ux70$('ux70Description'+letter).textContent=(avatar==='ybot'&&ybotDescription[motion])||UX70_DESCRIPTIONS[motion]||'この動作は詳細設定で選択されています。';
+  parts.push(letter+'：'+({xbot:'X Bot',ybot:'Y Bot',aegisEmber:'AEGIS NAVY',aegisSoldier:'AEGIS SOLDIER',csv:'CSV'}[avatar]||avatar)+' / '+(MOTION_NAMES[motion]||motion));
  }
  const variant=ux70$('tl65YVariant');ux70$('ux70Variant').value=variant.value;
  ux70$('ux70Pair').textContent=parts.join('　｜　')+(ux70$('tl62Y').value==='ybot'&&ux70$('tl62MotionY').value==='xbot_punch'?' / '+variant.selectedOptions[0].textContent:'');
@@ -204,10 +205,10 @@ function ux70Install(){
  #ux70Legend{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:8px 11px;border:1px solid #3e6174;border-radius:8px;background:#102c3e;font-size:12px}#ux70Legend[hidden]{display:none!important}.ux70-swatch{width:15px;height:10px;background:var(--ux70-diff,#ff5db7);border-radius:3px}
  #ux70Advanced{margin-top:8px}#ux70Advanced>summary{font-weight:700;font-size:15px;cursor:pointer;padding:4px 0}#ux70Advanced>summary span{font-size:12px;font-weight:400;color:#b5cedb;margin-left:12px}#ux70AdvancedContent{padding-top:14px;display:flex;flex-direction:column;gap:12px}#ux70AdvancedContent>h3,#ux70DeviceTools h3{font-size:14px;margin:0}#ux70DeviceTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#ux70DeviceTools h3{width:100%}#ux70DeviceTools #viewerMotionLabel,#ux70DeviceTools #viewerZoomLabel{position:static;display:inline-flex;margin:0}#ux70Advanced #viewerControlShelf{width:100%;display:flex;flex-wrap:wrap}#ux70Advanced #viewOptionsPanel{margin:0}#ux70Advanced #tl62Panel{margin:0}
  body.ux70-basic:not(.ux70-expert) #tl66WaveDock{display:none!important}body.ux70-basic:not(.ux70-expert) #tl64PlotWrap{flex:1 1 auto!important;height:auto!important;max-height:none!important}body.ux70-basic:not(.ux70-expert) #tl66PlaybackControls{font-size:11px}
- #ux70TimelineToggle{font-size:12px;padding:5px 8px;min-height:30px}body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-multiview=true][data-ux70-timeline-open=false]{grid-template-rows:52px minmax(360px,var(--v66ViewerHeight,610px)) 8px auto!important}
- body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-multiview=true][data-ux70-timeline-open=false]>#liveDynamicsDock{height:52px!important;min-height:52px!important;max-height:52px!important}body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-multiview=true][data-ux70-timeline-open=false] #liveDynamicsDock>:not(.v66DockHead):not(.v64DockHead){display:none!important}
+ #ux70TimelineToggle{font-size:12px;padding:5px 8px;min-height:30px}
+
  body.vr #ux70Root,body.vr #ux70Transport,body.vr #ux70Legend,body.vr #ux70Advanced,body.compact-layout #ux70Root,body.compact-layout #ux70Transport,body.compact-layout #ux70Legend,body.compact-layout #ux70Advanced{display:none!important}
- @media(max-width:900px){#ux70Primary{grid-template-columns:1fr}#ux70Primary button{min-height:46px;padding:10px 12px}#ux70Utility{gap:5px}.ux70-motion-grid,.ux70-guide-grid{grid-template-columns:1fr}.ux70-guide-grid>div{border-right:0;border-bottom:1px solid #365b6b;padding:0 0 10px}.ux70-guide-grid>div:last-child{border:0}body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-ux70-timeline-open=false]{grid-template-rows:52px minmax(320px,var(--v66ViewerHeight,500px)) 8px auto!important}body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-ux70-timeline-open=false]>#liveDynamicsDock{height:52px!important;min-height:52px!important;max-height:52px!important}body.ux70-basic:not(.ux70-expert) #viewerWorkspace[data-ux70-timeline-open=false] #liveDynamicsDock>:not(.v66DockHead):not(.v64DockHead){display:none!important}#ux70Advanced>summary span{display:block;margin-left:0}#ux70Seek{order:3;flex-basis:55%}#ux70Time{order:4}#ux70Transport label{margin-left:auto}}
+ @media(max-width:900px){#ux70Primary{grid-template-columns:1fr}#ux70Primary button{min-height:46px;padding:10px 12px}#ux70Utility{gap:5px}.ux70-motion-grid,.ux70-guide-grid{grid-template-columns:1fr}.ux70-guide-grid>div{border-right:0;border-bottom:1px solid #365b6b;padding:0 0 10px}.ux70-guide-grid>div:last-child{border:0}#ux70Advanced>summary span{display:block;margin-left:0}#ux70Seek{order:3;flex-basis:55%}#ux70Time{order:4}#ux70Transport label{margin-left:auto}}
  @media(prefers-reduced-motion:reduce){#ux70Root *,#ux70Advanced{scroll-behavior:auto!important}}
  `;document.head.append(style);
  let dismissed=false;try{dismissed=localStorage.getItem('compoundeye.ui70.guide.dismissed')==='1';}catch(e){}

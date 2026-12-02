@@ -27,7 +27,7 @@ async function captureOutput(p,id){return p.evaluate(async id=>{const original=U
   assert.ok(Math.abs(Number(row('RightHand',.2).linear_speed_change_rate_model_units_per_s2)-19.391639)<.003);
   assert.ok(Math.abs(Number(row('Hips',.2).angular_speed_change_rate_rad_per_s2)+36.212747)<.003);
   assert.ok(Math.abs(Number(row('RightHand',.266667).linear_speed_change_rate_model_units_per_s2)+20.929140)<.003);
-  for(const r of data.records){assert.equal(r.app_version,'v70');assert.equal(r.source_asset_sha256.length,64);assert.ok(Math.abs(Math.hypot(...['x','y','z','w'].map(k=>Number(r['quaternion_'+k])))-1)<1e-8);}
+  for(const r of data.records){assert.equal(r.app_version,JSON.parse(fs.readFileSync(path.join(root,'build-manifest.json'))).app_version);assert.equal(r.source_asset_sha256.length,64);assert.ok(Math.abs(Math.hypot(...['x','y','z','w'].map(k=>Number(r['quaternion_'+k])))-1)<1e-8);}
   return {columns:data.header.length,rows:data.records.length,joints:32,trial:data.records[0].trial_id};
  });
  if(process.env.V53_BASELINE_DIR)await check('preserve all v53 X Bot numeric fields and raw positions',async()=>{

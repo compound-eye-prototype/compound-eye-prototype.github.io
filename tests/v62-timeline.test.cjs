@@ -65,3 +65,25 @@ test('closed fists replace open fingers in new B and C while retaining hand-bone
  assert.deepEqual(meshes.map(m=>m.bone),[5,8]);
  for(const m of meshes){assert.deepEqual(m.onlyMotion,['armor_alternate_punch','armor_combo_punch','armor_punch']);assert.ok(m.p.every(Number.isFinite));assert.ok(m.weights.every((v,i)=>i%4===0?v===1:v===0));assert.ok(m.tri.length>300);}
 });
+
+test('published YBot B/C/D presets use three distinct anatomical regions and preserve Punch A',()=>{
+ const fs=require('node:fs'),zlib=require('node:zlib'),path=require('node:path'),root=path.resolve(__dirname,'..');
+ const config=JSON.parse(fs.readFileSync(path.join(root,'ybot-modifications.json'))),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const assets=JSON.parse(html.match(/<script>window\.ASSETS=(.*?);<\/script>/s)[1]),glb=zlib.gunzipSync(Buffer.from(assets.xbot,'base64')),gltf=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)).toString());
+ const valid=Y.validate(config,gltf.skins[0].joints);
+ assert.deepEqual(config,Y.defaults,'offline fallback and public JSON must give the same motions');
+ assert.deepEqual(config.motions.xbot_punch,[{joint_id:7,modification_type:'rotation_peak_shift',requested_change:.04,start_time:.05,end_time:.96}]);
+ for(const [motion,name] of [['xbot_punch1','RightForeArm'],['xbot_punch2','Spine2'],['xbot_hook','RightLeg']]){
+  assert.ok(valid.motions[motion].length>0);
+  assert.ok(valid.motions[motion].every(m=>gltf.nodes[m.joint_id].name===name));
+ }
+});
+test('YBot B/C/D deviations remain at most seven degrees, vanish at boundaries and do not change playback time',()=>{
+ const config=Y.defaults,durations={xbot_punch1:1.0333333015441895,xbot_punch2:.9833333492279053,xbot_hook:2.3233333492279053};
+ for(const [motion,duration] of Object.entries(durations)){
+  const mods=config.motions[motion];assert.ok(mods.every(m=>m.end_time<duration&&m.modification_type==='rotation_delta_deg'));
+  let max=0;
+  for(let i=0;i<=1000;i++){const time=duration*i/1000;const angle=mods.reduce((n,m)=>n+Y.twist(time,m)*180/Math.PI,0);assert.ok(Number.isFinite(angle)&&angle>=0&&angle<=7+1e-9);max=Math.max(max,angle);for(const m of mods)assert.equal(Y.sampleShift(time,m),time);}
+  assert.ok(max>6.99);assert.equal(mods.reduce((n,m)=>n+Y.twist(0,m),0),0);assert.equal(mods.reduce((n,m)=>n+Y.twist(duration,m),0),0);
+ }
+});

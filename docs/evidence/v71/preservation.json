@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-02T04:00:06.601458+00:00",
+  "baseline": "fd7be2baa847e589b00239d567c2b6c115b3ad86",
+  "status": "PASS",
+  "embedded_geometry_and_clips": {
+    "sha256": "64b962bbbb6fa43cd4c27cf50b3145fc030d01511b13ab17d55d8a56c3ae24da",
+    "bytes": 2311785,
+    "unchanged": true
+  },
+  "frozen_files": [
+    {
+      "file": "public-appearance.json",
+      "sha256": "e2be4797fedad6e8be6d8fc02de90f60e6ced6adf87ff7a3dc0ae03ab209a926",
+      "unchanged": true
+    },
+    {
+      "file": "public-lens-defaults.json",
+      "sha256": "1f7d15466170576011d10c9c6f31a819c390926d465ecd005a2d0b6eb7cedca7",
+      "unchanged": true
+    },
+    {
+      "file": "kinematics-v54.js",
+      "sha256": "11a1a1f0ddbb8519f2c47dd2cfd89af3baef902d27096f5ee9d6f99cc7a9f0cd",
+      "unchanged": true
+    },
+    {
+      "file": "motion-timeline-v62.js",
+      "sha256": "c02ad4c8df4dad0968ae4d2cb5f4085d6c2853328bd6ffd205110d7aea4d8034",
+      "unchanged": true
+    },
+    {
+      "file": "punch-sequences-v61.js",
+      "sha256": "72aec7abd6cca0aab650c8a2c6c6f94d0ea3010a309a26a8a6c5161cdf5fbfbc",
+      "unchanged": true
+    },
+    {
+      "file": "timeline-live-v64.js",
+      "sha256": "ca7d5243df5d3e0e25dfa40df3ffc33278126eba55caf373dcf50afa9daa15e7",
+      "unchanged": true
+    },
+    {
+      "file": "aegis-geometry-v55.js",
+      "sha256": "5bb4439c2695331a317d160249b27dfbd0d97ed5c13bd6050f9a77a31f232c9c",
+      "unchanged": true
+    },
+    {
+      "file": "aegis-motion-v56.js",
+      "sha256": "866283caad2f16e3790563e70c42f62068d7b4e776ac65b935cac115e95f7e45",
+      "unchanged": true
+    },
+    {
+      "file": "appearance-v58.js",
+      "sha256": "3abad9a6c1a0dbbce7d73d93a6285e5aa568e9a7a8827e28c9896fb6417d3160",
+      "unchanged": true
+    }
+  ],
+  "allowed_change": "YBot B/C/D runtime local rotations only; XBot nine clips and YBot A numerical preservation verified in motion-regression.json"
+}

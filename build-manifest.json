@@ -1,14 +1,14 @@
 {
-  "app_version": "v70",
-  "source_commit": "cffa98d8d3b790941c1339cfc1385ce3fa985533",
+  "app_version": "v71",
+  "source_commit": "35578552e3f287cd084411fd635aa760dfd7ad70",
   "source_branch": "main",
   "public_title": "人工複眼シミュレーションシステム",
   "unified_csv_columns": 86,
   "kinematic_timeline_schema": "compound-eye-kinematic-chain-v69-aegis-punch-remap-paused-overlay-scrub-wave-dock",
-  "motion_revision": "xbot-derived-ybot-punch-trajectory-and-timing-v66-001",
+  "motion_revision": "xbot-original-ybot-bcd-localized-7deg-v71-001",
   "model_geometry_revision": "aegis-closed-fist-wrist-attach-v63-002",
   "source_files_sha256": {
-    "index.html": "c092fffce29401b3884379b4b8f2abccaa294f1499b8ee72189f226dd5e578a8",
+    "index.html": "5f42aa011c4c4d2d0a5d2084a537c42e64ecb4c26ade21498883f5a5be4f8491",
     "kinematics-v54.js": "557738e336eda6a73c21b117bc0f4a36b2152190638986633fcb1cbf9dec60b3",
     "motion-csv-v54.js": "eab59be6d11166ba28e39e38d3c3f5cd4cb8ec90a301d4bd274c484e3be889b4",
     "kinematic-view-v54.js": "4fa28f9937b2e0d156b00fe3edf49e3b06e2dd398e8f0e28a11f45bb66796358",
@@ -21,16 +21,17 @@
     "appearance-ui-v58.js": "29f362aa197cce754d2f4c08cc1de894ef0ea2d2194640aae3a725481cbd7397",
     "aegis-visor-v60.js": "13a1452c9797cf0c0823c6171e9b3ee53e202155419cbbf8f2f980e6521bd7bc",
     "punch-sequences-v61.js": "ed56601230e2a1ae2df8941a60a1b300567769aaa3325e737a16d939e9f621a9",
-    "ybot-v62.js": "ecfed56d1f1c253f2f140082d70ab64e3c378f7693ad43ee56d0894811d53671",
-    "ybot-runtime-v62.js": "623e55121f357e2559fe1c2d1b17de55d402bbc1bf7bf2269da3b50facf30177",
+    "ybot-v62.js": "69d3437383aab7150fe0d7d71b4fd6d01fbbe06267359801b85081264a49ca3f",
+    "ybot-runtime-v62.js": "1233d9227f085b5abd820553f42ed61316c895e992b1b126996c09103adde5e1",
     "motion-timeline-v62.js": "e7bd92170011add5e03a3f2ae0bd4bdf676716dc1401225cdcec07d61bec6903",
     "timeline-ui-v62.js": "d66942af27a64ff3fb622716c765b52952bf6048e5c68ce90a06118ca7639f07",
     "timeline-clear-v63.js": "16f9756ba7816ea0733f56ae196607959beeefb96f80e2bd5a5081468fdcfd1d",
     "aegis-fists-v62.js": "2060ac59d33bc2ae6b145d28624c91663e4e483780c8f7cf465709181450b98b",
     "timeline-live-v64.js": "94e87e65a37962094d7034a5b195d89eddbc136d4b32e895d5c3c52a086f2c6d",
     "timeline-live-v65.js": "46dfa5e981ee5c65793edc09acebcee55f8a9ffe84297eb95d696c1ee07c3d22",
-    "timeline-live-v66.js": "d485657b5f0ca1d04da1817273cdf4847e2446a615b22a407a0232539562557d",
-    "usability-v70.js": "6dce9c402576decbf2d77f7235532df32e7520e9cdf3d42ab4f75aa86f9de40c"
+    "timeline-live-v66.js": "8886764d7ff691d09d16f27d1b549b652ddcdbce4bf8d8a76bf904d481f8e674",
+    "usability-v70.js": "707e4688fa813722a45c0e3f5fe83a915f79afe4d2300e1d2256af0c9773f289",
+    "usability-layout-v71.js": "b8e1dc71ddbc552cf5169abd7e3efe3ba0d3bffb617568301ad4041fdf9cf990"
   },
   "public_appearance": {
     "path": "public-appearance.json",
@@ -40,90 +41,107 @@
   },
   "ybot_config": {
     "path": "ybot-modifications.json",
-    "revision": "ybot-known-shifts-v62-001",
-    "sha256": "ab555d82a9abd6c485bd9c7b46728681ebc10db40e4a943231cf4e7490be812a",
-    "motion_data_unchanged": true
+    "revision": "ybot-bcd-distinct-parts-20261202-001",
+    "sha256": "4dc8832972567c4fba758e289f20a78981afec6c470527349bb1cd7761345ef9",
+    "motion_data_unchanged": false,
+    "punch_a_unchanged": true,
+    "changes": {
+      "xbot_punch1": {
+        "region": "RightForeArm",
+        "max_local_rotation_deg": 7
+      },
+      "xbot_punch2": {
+        "region": "Spine2",
+        "max_local_rotation_deg": 7
+      },
+      "xbot_hook": {
+        "region": "RightLeg",
+        "max_local_rotation_deg": 7
+      }
+    }
   },
   "test_reports": {
-    "research-core:v70": {
-      "path": "docs/evidence/v70/research-core.json",
-      "sha256": "cdf809a2c9df463991a295ffb2f2997d4bd375665ee50e9b2737526421aae57f",
-      "tested_at": "2026-12-01T17:11:01.661Z",
+    "research-core": {
+      "path": "docs/evidence/v71/research-core.json",
+      "sha256": "34a5add1b51d3dbbae7c65eb3374cf51124ced373d9272c195a39657a90797e8",
+      "tested_at": "2026-12-02T03:51:39.283Z",
       "summary": {
         "passed": 13,
         "failed": 0
       }
     },
-    "research-ui:v70": {
-      "path": "docs/evidence/v70/research-ui.json",
-      "sha256": "ac0d128f01bf6914f9f67579a529884ec368f59d18de0a6cbe0f7b96420997d1",
-      "tested_at": "2026-12-01T17:11:24.016Z",
+    "research-ui": {
+      "path": "docs/evidence/v71/research-ui.json",
+      "sha256": "d06c6dc4b2c70a3945b95f6a84d9de23bbaa0581e63f5be2095793b0638a34f3",
+      "tested_at": "2026-12-02T03:44:35.408Z",
       "summary": {
         "passed": 8,
         "failed": 0
       }
     },
-    "appearance:v70": {
-      "path": "docs/evidence/v70/appearance.json",
-      "sha256": "6ead793c585c6e4e690b17732ef7087ca7ac82508dc99b08a07d4fa18b4cf782",
-      "tested_at": "2026-12-01T17:11:40.542Z",
+    "appearance": {
+      "path": "docs/evidence/v71/appearance.json",
+      "sha256": "4c664b42f56424d954e183ffce837895323fc10d846528261306c288419513b8",
+      "tested_at": "2026-12-02T03:44:43.777Z",
       "summary": {
         "passed": 12,
         "failed": 0
       }
     },
-    "visor:v70": {
-      "path": "docs/evidence/v70/visor.json",
-      "sha256": "dd7c0b759ac5e6e8f51a36d3c9038362a70b6dedbf817534c7e77370a928a9a4",
-      "tested_at": "2026-12-01T17:16:33.990Z",
+    "visor": {
+      "path": "docs/evidence/v71/visor.json",
+      "sha256": "4a1e09a4baa98a17a102a6a99b73ce6bc9ec8bcab402d1e2f8cc0395e5a58ee4",
+      "tested_at": "2026-12-02T03:45:20.707Z",
       "summary": {
         "passed": 12,
         "failed": 0
       }
     },
-    "timeline:v70": {
-      "path": "docs/evidence/v70/timeline.json",
-      "sha256": "030e383647f8bd7ea08c26c061a6a0c9da3caf3d0bbea3f52df0b2179032c9e5",
-      "tested_at": "2026-12-01T17:17:17.650Z",
+    "timeline": {
+      "path": "docs/evidence/v71/timeline.json",
+      "sha256": "0c1bfcff7280add00dcdb04aef2d4c2364bcf8fb912a6565f161e66e0d892433",
+      "tested_at": "2026-12-02T03:51:13.128Z",
       "summary": {
         "passed": 16,
         "failed": 0
       }
     },
-    "ui-regression:v70": {
-      "path": "docs/evidence/v70/ui-regression.json",
-      "sha256": "8f1bb002dc9ee53d062ae3fdc89e4b0a33c6ac8fe8cef6f3814fc987f51ed4f3",
-      "tested_at": "2026-12-01T17:17:54.570Z",
+    "primary-ui": {
+      "path": "docs/evidence/v71/primary-ui.json",
+      "sha256": "b80aea285546d1ae8b91fefa5173318c3da65b54b626638a71e96e38c692f64a",
+      "tested_at": "2026-12-02T03:43:39.895Z",
       "summary": {
         "passed": 16,
         "failed": 0
       }
     },
-    "public-ui-regression": {
-      "path": "docs/evidence/v70/public-regression.json",
-      "sha256": "6ff9362e4f99507f151616f2aab970fbf191ae4aba1685a191325eff4b6ff558",
+    "workspace": {
+      "path": "docs/evidence/v71/workspace.json",
+      "sha256": "4f8732b2a24d4cf4c8905c13a11b7889112b9db4cd7377964e35bcdc284d34bb",
+      "tested_at": "2026-12-02T03:50:19.641Z",
       "summary": {
-        "passed": 16,
+        "passed": 8,
         "failed": 0
       }
     },
-    "public-source-verification": {
-      "path": "docs/evidence/v70/public-verification.json",
-      "sha256": "686dc8fbb043d863bc2be4dde2c96c04f69952bac30f90f40a74af0e57b48782",
+    "motion-regression": {
+      "path": "docs/evidence/v71/motion-regression.json",
+      "sha256": "9940f3ee407682ec7b2cc505ee4dbd1372c5c084b64c6deeacd646130d3ce6ab",
+      "tested_at": "2026-12-02T03:55:25.057Z",
       "summary": {
-        "passed": 16,
+        "passed": 15,
         "failed": 0
       }
     }
   },
   "unit_tests": {
-    "tested_at": "2026-12-01T17:08:24.696Z",
-    "passed": 49,
+    "tested_at": "2026-12-02T03:50:16.733Z",
+    "passed": 51,
     "failed": 0,
     "exit_code": 0
   },
   "browser_tests": {
-    "passed": 77,
+    "passed": 100,
     "failed": 0
   },
   "backup_tag": "backup-v65-before-v66-timeline-and-motion-20261112",
@@ -134,18 +152,18 @@
     "physical joint contact/collision",
     "human motor-learning efficacy"
   ],
-  "note": "B usability layout: zero peripheral views / Punch A / comparison OFF on load, primary observation/comparison/motion actions, inline guidance and collapsed advanced settings. Existing joint-pose difference mask is intersected with the selected body-part mask for peripheral rendering. Geometry, motion clips, published camera/layout and appearance data are preserved.",
-  "generated_at_utc": "2026-12-01T17:25:35.339717+00:00",
+  "note": "v71 restores a compact side-by-side desktop workspace: settings no longer push the viewer down and the complete default timeline stays on the right. YBot Punch B/C/D receive distinct, smooth, at-most-seven-degree local pose changes in right forearm/chest/right shank. All XBot clips and YBot Punch A retain their prior numerical poses; geometry, appearance, cameras and scientific difference thresholds are unchanged.",
+  "generated_at_utc": "2026-12-02T04:00:05.553Z",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",
-    "unit_tests": "49 passed, 0 failed",
-    "browser_tests": "77 passed, 0 failed",
-    "public_site": "passed: source hashes, 16 public E2E checks, native Edge and original site preservation"
+    "unit_tests": "51 passed, 0 failed",
+    "browser_tests": "100 passed, 0 failed",
+    "public_site": "pending post-deploy verification"
   },
-  "test_reports_scope": "Current Windows Edge WebGL2 regression and mobile viewport emulation. Physical HMD/GameSir and Safari were not tested.",
+  "test_reports_scope": "Windows Edge WebGL2, desktop viewport matrix and mobile emulation. Physical HMD/GameSir and Safari were not tested.",
   "aegis_motion_revision": "aegis-punchC-as-new-B-and-alternating-AB-1.1x-v69-001",
-  "ui_version": "v70",
+  "ui_version": "v71",
   "engine_version": "69",
   "difference_display": {
     "destinations": [
@@ -160,17 +178,29 @@
     "thresholds_changed": false,
     "same_avatar_pose_sampling": "independent runtime pose, shared original mesh and motion assets"
   },
-  "manual_browser_verification": {
-    "browser": "connected native Microsoft Edge",
-    "url": "https://compound-eye-prototype.github.io/",
-    "checks": [
-      "zero facets / Punch A / comparison OFF on load",
-      "facet comparison auto-opens five facets",
-      "peripheral arm difference tint visible; center remains original",
-      "central / facet targets exclusive",
-      "browser console error log empty"
-    ],
-    "screenshot": "docs/evidence/v70/public-native-edge-facets.jpg",
-    "screenshot_sha256": "ce0fad8435c4ee98bf08c69c12e1d4b9d19ff941371b96508cbb8d8506e3256c"
+  "ui_layout": {
+    "desktop_min_width": 900,
+    "viewer": "left",
+    "controls": "compact right sidebar with internal scrolling for advanced settings",
+    "timeline": "always beside the viewer, including peripheral-view modes",
+    "timeline_row_height": 20,
+    "tested_viewports": [
+      [
+        1257,
+        579
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        1024,
+        700
+      ]
+    ]
   }
 }

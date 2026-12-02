@@ -1,0 +1,188 @@
+{
+  "tested_at": "2026-12-02T03:55:25.057Z",
+  "baseline": "fd7be2baa847e589b00239d567c2b6c115b3ad86",
+  "url": "local",
+  "checks": [
+    {
+      "name": "all nine XBot motions and all three YBot Punch A variants remain numerically identical",
+      "status": "PASS",
+      "details": {
+        "cases": 12,
+        "poses_per_case": 18,
+        "sha256": "284b661ca2bc58845f5218d58adbf075090a98e6707d4acd70196f98f8327333"
+      }
+    },
+    {
+      "name": "Punch B: actual pose changes only the intended local joint, by no more than seven degrees",
+      "status": "PASS",
+      "details": {
+        "max_deg": 6.998744197159472,
+        "other_joint_max_deg": 0.0000034150945850063755,
+        "bone_length_error": 1.0164105052751227e-7
+      }
+    },
+    {
+      "name": "Punch B: looped YBot playback retains the same localized difference",
+      "status": "PASS",
+      "details": {
+        "max_quaternion_error": 4.440892098500626e-16
+      }
+    },
+    {
+      "name": "Punch B: actual WebGL pixels color the intended facet; central and other facets stay unchanged",
+      "status": "PASS",
+      "details": {
+        "changed": [
+          8
+        ],
+        "pixels": [
+          0,
+          0,
+          0,
+          211,
+          0,
+          0,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "Punch B: exported data identifies the changed motion and stays compatible with timeline analysis",
+      "status": "PASS",
+      "details": {
+        "columns": 86,
+        "joints": 32,
+        "motion": "xbot_punch1",
+        "revision": "ybot-xbot_punch1-37fa5233-ybot-bcd-distinct-parts-20261202-001",
+        "compatible": true,
+        "changedRows": true
+      }
+    },
+    {
+      "name": "Punch C: actual pose changes only the intended local joint, by no more than seven degrees",
+      "status": "PASS",
+      "details": {
+        "max_deg": 6.999670906755875,
+        "other_joint_max_deg": 0.0000034150945850063755,
+        "bone_length_error": 1.0001358551059436e-7
+      }
+    },
+    {
+      "name": "Punch C: looped YBot playback retains the same localized difference",
+      "status": "PASS",
+      "details": {
+        "max_quaternion_error": 5.551115123125783e-16
+      }
+    },
+    {
+      "name": "Punch C: actual WebGL pixels color the intended facet; central and other facets stay unchanged",
+      "status": "PASS",
+      "details": {
+        "changed": [
+          3
+        ],
+        "pixels": [
+          0,
+          0,
+          234,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "Punch C: exported data identifies the changed motion and stays compatible with timeline analysis",
+      "status": "PASS",
+      "details": {
+        "columns": 86,
+        "joints": 32,
+        "motion": "xbot_punch2",
+        "revision": "ybot-xbot_punch2-5c54a607-ybot-bcd-distinct-parts-20261202-001",
+        "compatible": true,
+        "changedRows": true
+      }
+    },
+    {
+      "name": "Punch D: actual pose changes only the intended local joint, by no more than seven degrees",
+      "status": "PASS",
+      "details": {
+        "max_deg": 6.999489852527794,
+        "other_joint_max_deg": 0.0000034150945850063755,
+        "bone_length_error": 4.5147131089162684e-8
+      }
+    },
+    {
+      "name": "Punch D: looped YBot playback retains the same localized difference",
+      "status": "PASS",
+      "details": {
+        "max_quaternion_error": 2.976785484776201e-15
+      }
+    },
+    {
+      "name": "Punch D: actual WebGL pixels color the intended facet; central and other facets stay unchanged",
+      "status": "PASS",
+      "details": {
+        "changed": [
+          15
+        ],
+        "pixels": [
+          0,
+          0,
+          0,
+          0,
+          365,
+          0,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "Punch D: exported data identifies the changed motion and stays compatible with timeline analysis",
+      "status": "PASS",
+      "details": {
+        "columns": 86,
+        "joints": 32,
+        "motion": "xbot_hook",
+        "revision": "ybot-xbot_hook-eecfe75-ybot-bcd-distinct-parts-20261202-001",
+        "compatible": true,
+        "changedRows": true
+      }
+    },
+    {
+      "name": "removing B/C/D modifiers removes the difference; no tint is forced by UI or part selection",
+      "status": "PASS",
+      "details": [
+        {
+          "motion": "xbot_punch1",
+          "joints": 0,
+          "frame": false
+        },
+        {
+          "motion": "xbot_punch2",
+          "joints": 0,
+          "frame": false
+        },
+        {
+          "motion": "xbot_hook",
+          "joints": 0,
+          "frame": false
+        }
+      ]
+    },
+    {
+      "name": "no JavaScript or WebGL failures",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "passed": 15,
+    "failed": 0
+  }
+}
