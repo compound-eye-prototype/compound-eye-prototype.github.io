@@ -69,7 +69,7 @@ function d74RenderTimeline(){
 }
 function d74Update(){
  if(!dynamics74.ready)return;const c=d74Data();if(!c)return;if(dynamics74.pickerSignature!==dynamics74.signature)d74Populate();const target=ux70.target,label=target==='off'?'非表示 / Off':target==='central'?'中央全身 / Full body':'複眼部位 / Body views';d74$('dyn74TargetState').textContent='選択中 / Selected: '+label;
- const title=comparison72.view==='events'?'帯は表示値の増減 / Bands show increase or decrease':'● 姿勢差 / Pose　▲ 波形差 / Curve（選択区間全体）';
+ const title=comparison72.view==='events'?'連続X/Y波形・帯：緑＝増加、橙＝減少 / Continuous curves & rate bands':'● 姿勢差 / Pose　▲ 波形差 / Curve（選択区間全体）';
  d74$('cmp72Meaning').textContent=title;
  const part=c.candidates.find(p=>p.joint.index===comparison72.joint);d74$('dyn74PartButton').dataset.difference=part?.kind||'none';
 }

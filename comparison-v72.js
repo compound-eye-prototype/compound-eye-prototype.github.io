@@ -137,7 +137,7 @@ function cmp72Update(){
  for(const badge of document.querySelectorAll('#screen .cameraBadge'))badge.style.setProperty('--cmp73-badge-left',String(100*(Number(badge.dataset.lensIndex)+.5)/Math.max(1,state.eyeCount))+'%');
  const metric=cmp72$('ux70Variant')?.closest('label');if(metric)metric.hidden=cmp72$('tl62MotionY').value!=='xbot_punch';
  const percent=Number(cmp72$('tl64DiffThreshold').value)||15;
- cmp72$('cmp72Meaning').textContent=comparison72.view==='events'?'◆動き始め ●速度ピーク。横＝時刻／帯＝同一部位の速度差が最大速度の'+percent+'%以上（姿勢差とは別）。':'波形：同じ部位の速度を比較。3Dの色：同時刻の姿勢差（回転5°／移動0.025以上）。';
+ cmp72$('cmp72Meaning').textContent=comparison72.view==='events'?'連続X/Y波形・帯：緑＝増加、橙＝減少 / Continuous curves & rate bands':'● 姿勢差 / Pose　▲ 波形差 / Curve（選択区間全体）';
  const legend=cmp72$('tl66Legend');legend.title='◆は速度が基準を継続して超えた動き始め、●は代表速度ピーク。点の横位置は時刻です。帯は同一部位のX/Y速度差をその部位の最大速度で割った値が設定基準以上の区間です。姿勢差の着色とは別です。';
 }
 function cmp72Install(){
