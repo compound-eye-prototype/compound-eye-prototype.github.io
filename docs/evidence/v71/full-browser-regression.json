@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-02T04:00:05.461Z",
+  "environment": "Windows Microsoft Edge WebGL2; desktop viewport matrix and mobile emulation",
+  "suites": [
+    {
+      "path": "docs/evidence/v71/research-core.json",
+      "sha256": "34a5add1b51d3dbbae7c65eb3374cf51124ced373d9272c195a39657a90797e8",
+      "tested_at": "2026-12-02T03:51:39.283Z",
+      "summary": {
+        "passed": 13,
+        "failed": 0
+      }
+    },
+    {
+      "path": "docs/evidence/v71/research-ui.json",
+      "sha256": "d06c6dc4b2c70a3945b95f6a84d9de23bbaa0581e63f5be2095793b0638a34f3",
+      "tested_at": "2026-12-02T03:44:35.408Z",
+      "summary": {
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    {
+      "path": "docs/evidence/v71/appearance.json",
+      "sha256": "4c664b42f56424d954e183ffce837895323fc10d846528261306c288419513b8",
+      "tested_at": "2026-12-02T03:44:43.777Z",
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      }
+    },
+    {
+      "path": "docs/evidence/v71/visor.json",
+      "sha256": "4a1e09a4baa98a17a102a6a99b73ce6bc9ec8bcab402d1e2f8cc0395e5a58ee4",
+      "tested_at": "2026-12-02T03:45:20.707Z",
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      }
+    },
+    {
+      "path": "docs/evidence/v71/timeline.json",
+      "sha256": "0c1bfcff7280add00dcdb04aef2d4c2364bcf8fb912a6565f161e66e0d892433",
+      "tested_at": "2026-12-02T03:51:13.128Z",
+      "summary": {
+        "passed": 16,
+        "failed": 0
+      }
+    },
+    {
+      "path": "docs/evidence/v71/primary-ui.json",
+      "sha256": "b80aea285546d1ae8b91fefa5173318c3da65b54b626638a71e96e38c692f64a",
+      "tested_at": "2026-12-02T03:43:39.895Z",
+      "summary": {
+        "passed": 16,
+        "failed": 0
+      }
+    },
+    {
+      "path": "docs/evidence/v71/workspace.json",
+      "sha256": "4f8732b2a24d4cf4c8905c13a11b7889112b9db4cd7377964e35bcdc284d34bb",
+      "tested_at": "2026-12-02T03:50:19.641Z",
+      "summary": {
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    {
+      "path": "docs/evidence/v71/motion-regression.json",
+      "sha256": "9940f3ee407682ec7b2cc505ee4dbd1372c5c084b64c6deeacd646130d3ce6ab",
+      "tested_at": "2026-12-02T03:55:25.057Z",
+      "summary": {
+        "passed": 15,
+        "failed": 0
+      }
+    }
+  ],
+  "summary": {
+    "passed": 100,
+    "failed": 0
+  }
+}
