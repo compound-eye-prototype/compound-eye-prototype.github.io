@@ -6,7 +6,7 @@ const suites=[['browser-v63.cjs','v63/browser-regression.json','research-core'],
 const only=process.argv.find(x=>x.startsWith('--only='))?.slice(7).split(',');
 const reports=[];
 for(const [script,file,name] of suites){
- if(only&&!only.includes(name)){const previous=JSON.parse(fs.readFileSync(path.join(out,name+'.json')));reports.push({path:'docs/evidence/v74/'+name+'.json',summary:previous.summary,exit_code:previous.summary.failed?1:0,retained_after_tooltip_and_aria_label_only_fix:true});continue;}
+ if(only&&!only.includes(name)){const previous=JSON.parse(fs.readFileSync(path.join(out,name+'.json')));reports.push({path:'docs/evidence/v74/'+name+'.json',summary:previous.summary,exit_code:previous.summary.failed?1:0,retained_after_display_text_only_fix:true});continue;}
  console.log('START',script,new Date().toISOString());const r=cp.spawnSync(process.execPath,['tests/'+script],{cwd:root,env,stdio:'inherit'});
  const from=path.join(root,'docs/evidence',file),to=path.join(out,name+'.json');if(from!==to)fs.copyFileSync(from,to);
  const report=JSON.parse(fs.readFileSync(to));reports.push({path:'docs/evidence/v74/'+name+'.json',summary:report.summary,exit_code:r.status});
