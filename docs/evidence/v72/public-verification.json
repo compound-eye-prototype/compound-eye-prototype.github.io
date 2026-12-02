@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-02T04:38:37.587Z",
+  "status": "PASS",
+  "url": "https://compound-eye-prototype.github.io/",
+  "source_commit": "fb7b7f7d70d44a123fe99eb11041bac53b820708",
+  "source_hashes": "matched",
+  "comparison_suite": {
+    "passed": 17,
+    "failed": 0
+  },
+  "workspace_suite": {
+    "passed": 8,
+    "failed": 0
+  },
+  "motion_suite": {
+    "passed": 15,
+    "failed": 0
+  },
+  "public_ui_suite": {
+    "passed": 16,
+    "failed": 0
+  },
+  "original_site": {
+    "url": "https://andre20290810.github.io/compound-eye-vr/",
+    "status": "unchanged",
+    "html_sha256": "d7eba99dcdd70af5447d9a5aef8ad74609a8bc9f1c57f0c18c1af69ce685975c"
+  }
+}

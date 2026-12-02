@@ -148,6 +148,42 @@
       },
       "exit_code": 0,
       "sha256": "9019d07f7e7bf68af12a8ee9df676e93dab86cfe0a69f7691594a81a4805c172"
+    },
+    "public-primary-ui": {
+      "path": "docs/evidence/v72/public-primary-ui.json",
+      "sha256": "4da82ae96a99b7447059b777011c5604c3afc10838ffe16f2293e688eca7ea8e",
+      "tested_at": "2026-12-02T04:36:45.244Z",
+      "summary": {
+        "passed": 16,
+        "failed": 0
+      }
+    },
+    "public-workspace": {
+      "path": "docs/evidence/v72/public-workspace.json",
+      "sha256": "aa5e766a5c766e87401ce308a183e76c5c8cc018fb1d4b6ca2a9f24dcf33c0fd",
+      "tested_at": "2026-12-02T04:37:19.227Z",
+      "summary": {
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    "public-motions": {
+      "path": "docs/evidence/v72/public-motions.json",
+      "sha256": "1ebf7dfc372bf6497226bc7db64247e22e4af10753f35cfc58afe5f482d3fcd5",
+      "tested_at": "2026-12-02T04:37:41.850Z",
+      "summary": {
+        "passed": 15,
+        "failed": 0
+      }
+    },
+    "public-comparison": {
+      "path": "docs/evidence/v72/public-comparison-regression.json",
+      "sha256": "806ce93cf9084b1df0451aaacb3fea83c5ab623ac289d41915953f8f9e302720",
+      "tested_at": "2026-12-02T04:38:10.933Z",
+      "summary": {
+        "passed": 17,
+        "failed": 0
+      }
     }
   },
   "unit_tests": {
@@ -169,13 +205,13 @@
     "human motor-learning efficacy"
   ],
   "note": "v72 exposes same-name XBot/YBot Punch B/C/D comparison buttons and pauses at a real difference. A permanent waveform/event switch restores X/Y curves on shared axes, body-part and linear/angular metric selection, signed-change mode and numeric difference readout. All v71 motion data, geometry, cameras and pose-difference thresholds are preserved.",
-  "generated_at_utc": "2026-12-02T04:35:48.692Z",
+  "generated_at_utc": "2026-12-02T04:40:49.849653+00:00",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",
     "unit_tests": "51 passed, 0 failed",
     "browser_tests": "117 passed, 0 failed",
-    "public_site": "pending post-deploy verification"
+    "public_site": "passed: source hashes, 56 public browser checks, native Edge and original site preservation"
   },
   "test_reports_scope": "Windows Edge WebGL2, desktop viewport matrix and mobile emulation. Physical HMD/GameSir and Safari were not tested.",
   "aegis_motion_revision": "aegis-punchC-as-new-B-and-alternating-AB-1.1x-v69-001",
@@ -239,5 +275,44 @@
     "source": "existing Timeline62 series and exported kinematics",
     "pose_thresholds_changed": false,
     "motions_changed_since_v71": false
+  },
+  "public_verification": {
+    "path": "docs/evidence/v72/public-verification.json",
+    "sha256": "0fb3dbd35cb0c92e70f74cb9b2f0221dfc0493b867fdff9131f9983458afce45",
+    "status": "PASS",
+    "public_browser_checks": 56,
+    "original_site": "unchanged"
+  },
+  "manual_browser_verification": {
+    "browser": "Microsoft Edge, connected user browser",
+    "url": "https://compound-eye-prototype.github.io/?v=72",
+    "checked_at": "2026-12-02T04:40:49.849653+00:00",
+    "confirmed": [
+      "same-name Punch B central pose tint and overlaid X/Y angular-speed waveform",
+      "same-name Punch C central pose tint and overlaid X/Y angular-speed waveform",
+      "same-name Punch D central pose tint and overlaid X/Y angular-speed waveform",
+      "onset/peak event view switches without changing the motion pair",
+      "facet difference target remains available",
+      "viewer and complete selected chart stay beside one another",
+      "no browser console errors"
+    ],
+    "screenshots": [
+      {
+        "path": "docs/evidence/v72/public-native-edge-punch-B-wave.jpg",
+        "sha256": "1dfe4990f00f65e9f064d1250cad10d0dfde938d9bc99133bdec2cc902ed5057"
+      },
+      {
+        "path": "docs/evidence/v72/public-native-edge-punch-C-wave.jpg",
+        "sha256": "53a9deeffc76839f821db01550944868087e430376086739d7727a4aa2e097f4"
+      },
+      {
+        "path": "docs/evidence/v72/public-native-edge-punch-D-wave.jpg",
+        "sha256": "f9d28bf827fb2e6bb4f0565f74003714cf3313533a3788f8adeda5cebef24b4a"
+      },
+      {
+        "path": "docs/evidence/v72/public-native-edge-events.jpg",
+        "sha256": "46278a57687ab039211ef2b9656fe514fea59e5f8e8e73e38f0fca25473e40a5"
+      }
+    ]
   }
 }
