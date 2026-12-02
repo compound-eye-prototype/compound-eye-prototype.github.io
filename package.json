@@ -1,6 +1,6 @@
 {
   "name": "compound-eye-vr",
-  "version": "72.0.0",
+  "version": "73.0.0",
   "private": true,
   "description": "Self-contained compound-eye VR viewer and exploratory kinematics",
   "scripts": {
@@ -9,14 +9,15 @@
     "test": "node --test tests/v54-edge-cases.test.cjs tests/v54-kinematics.test.cjs tests/v54-uploaded-csv.test.cjs tests/v55-geometry.test.cjs tests/v58-details.test.cjs tests/v60-visor.test.cjs tests/v61-punches.test.cjs tests/v62-timeline.test.cjs",
     "test:browser": "node tests/browser-v63.cjs && node tests/browser-v63-ui.cjs && node tests/browser-v63-additions.cjs && node tests/browser-v63-visor.cjs && node tests/browser-v69.cjs",
     "test:visual": "node tools/inspect-v61-visual.cjs",
-    "verify:public": "node tools/verify-public-v72.cjs",
+    "verify:public": "node tools/verify-public-v73.cjs",
     "appearance:apply": "node tools/apply-appearance-preset.cjs",
     "test:ui": "node tests/browser-v70.cjs",
     "test:workspace": "node tests/browser-v71.cjs",
     "test:motions": "node tests/browser-ybot-bcd.cjs",
-    "test:regression": "node tools/run-regression-v72.cjs",
+    "test:regression": "node tools/run-regression-v73.cjs",
+    "test:repair": "node tests/browser-v73.cjs",
     "test:comparison": "node tests/browser-v72.cjs",
-    "test:unit-report": "node tools/run-unit-v72.cjs"
+    "test:unit-report": "node tools/run-unit-v73.cjs"
   },
   "devDependencies": {
     "puppeteer": "25.14.0"

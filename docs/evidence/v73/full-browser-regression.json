@@ -1,0 +1,89 @@
+{
+  "tested_at": "2026-12-02T05:16:50.068Z",
+  "suites": [
+    {
+      "path": "docs/evidence/v73/research-core.json",
+      "summary": {
+        "passed": 13,
+        "failed": 0
+      },
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/v73/research-ui.json",
+      "summary": {
+        "passed": 8,
+        "failed": 0
+      },
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/v73/appearance.json",
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      },
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/v73/visor.json",
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      },
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/v73/timeline.json",
+      "summary": {
+        "passed": 16,
+        "failed": 0
+      },
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/v73/primary-ui.json",
+      "summary": {
+        "passed": 16,
+        "failed": 0
+      },
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/v73/workspace.json",
+      "summary": {
+        "passed": 8,
+        "failed": 0
+      },
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/v73/motions.json",
+      "summary": {
+        "passed": 15,
+        "failed": 0
+      },
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/v73/comparison-regression.json",
+      "summary": {
+        "passed": 17,
+        "failed": 0
+      },
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/v73/repair-regression.json",
+      "summary": {
+        "passed": 19,
+        "failed": 0
+      },
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "passed": 136,
+    "failed": 0
+  }
+}

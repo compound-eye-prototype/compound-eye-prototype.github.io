@@ -1,0 +1,80 @@
+{
+  "checked_at": "2026-12-02T05:17:26.602195+00:00",
+  "baseline": "cd27ef3de8c0e524412eded163e1b8df7b7fa96c",
+  "status": "PASS",
+  "embedded_assets_unchanged": true,
+  "assets_sha256": "64b962bbbb6fa43cd4c27cf50b3145fc030d01511b13ab17d55d8a56c3ae24da",
+  "frozen_files": [
+    {
+      "file": "kinematics-v54.js",
+      "unchanged": true,
+      "sha256": "11a1a1f0ddbb8519f2c47dd2cfd89af3baef902d27096f5ee9d6f99cc7a9f0cd"
+    },
+    {
+      "file": "motion-timeline-v62.js",
+      "unchanged": true,
+      "sha256": "c02ad4c8df4dad0968ae4d2cb5f4085d6c2853328bd6ffd205110d7aea4d8034"
+    },
+    {
+      "file": "timeline-ui-v62.js",
+      "unchanged": true,
+      "sha256": "46ad5ad47cd0a106a9a1a6709af6cf2dcb37489f2a1ac421b1fcbf95578115bc"
+    },
+    {
+      "file": "timeline-live-v64.js",
+      "unchanged": true,
+      "sha256": "ca7d5243df5d3e0e25dfa40df3ffc33278126eba55caf373dcf50afa9daa15e7"
+    },
+    {
+      "file": "timeline-live-v65.js",
+      "unchanged": true,
+      "sha256": "f8ddfc78328960445c9d7b54e7c0b2d75829248416cbed9e19b6d28e8b37c913"
+    },
+    {
+      "file": "timeline-live-v66.js",
+      "unchanged": true,
+      "sha256": "fc1a37832b3d74a3950db5e61600c7659c5b8534e453864e18835657ae97b5a0"
+    },
+    {
+      "file": "ybot-modifications.json",
+      "unchanged": true,
+      "sha256": "d9b78c8068c746b28eb4aa4880064a0693391b9191cd66ddb4c2efa059f7079e"
+    },
+    {
+      "file": "ybot-v62.js",
+      "unchanged": true,
+      "sha256": "fed7b52e73f52ab568e5cdfca13fb9badaace12ab956795e1180fcc9d5b2faee"
+    },
+    {
+      "file": "ybot-runtime-v62.js",
+      "unchanged": true,
+      "sha256": "e5c02a18ff4c410e3948ca6f106b79632cb502fb149476a8265549c50dc4599c"
+    },
+    {
+      "file": "public-appearance.json",
+      "unchanged": true,
+      "sha256": "e2be4797fedad6e8be6d8fc02de90f60e6ced6adf87ff7a3dc0ae03ab209a926"
+    },
+    {
+      "file": "public-lens-defaults.json",
+      "unchanged": true,
+      "sha256": "1f7d15466170576011d10c9c6f31a819c390926d465ecd005a2d0b6eb7cedca7"
+    },
+    {
+      "file": "punch-sequences-v61.js",
+      "unchanged": true,
+      "sha256": "72aec7abd6cca0aab650c8a2c6c6f94d0ea3010a309a26a8a6c5161cdf5fbfbc"
+    },
+    {
+      "file": "aegis-geometry-v55.js",
+      "unchanged": true,
+      "sha256": "5bb4439c2695331a317d160249b27dfbd0d97ed5c13bd6050f9a77a31f232c9c"
+    },
+    {
+      "file": "aegis-motion-v56.js",
+      "unchanged": true,
+      "sha256": "866283caad2f16e3790563e70c42f62068d7b4e776ac65b935cac115e95f7e45"
+    }
+  ],
+  "allowed_render_change": "two half-body masks now include shared axial joints; no pose thresholds, geometry or cameras changed"
+}

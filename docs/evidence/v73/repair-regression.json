@@ -1,0 +1,316 @@
+{
+  "tested_at": "2026-12-02T05:15:45.000Z",
+  "checks": [
+    {
+      "name": "A B C D are all directly selectable; waveform is primary and the rejected caption is absent",
+      "status": "PASS",
+      "details": {
+        "buttons": [
+          {
+            "text": "パンチA",
+            "visible": true
+          },
+          {
+            "text": "パンチB",
+            "visible": true
+          },
+          {
+            "text": "パンチC",
+            "visible": true
+          },
+          {
+            "text": "パンチD",
+            "visible": true
+          }
+        ],
+        "tabs": [
+          "波形で比較",
+          "点で時刻を比較"
+        ],
+        "dots": 12,
+        "view": "wave"
+      }
+    },
+    {
+      "name": "Punch A can be entered and returned to after B C D with its existing genuine difference",
+      "status": "PASS",
+      "details": {
+        "motion": "xbot_punch",
+        "selected": [
+          "xbot_punch",
+          "xbot_punch"
+        ],
+        "count": 5,
+        "waves": 2,
+        "time": 0.55
+      }
+    },
+    {
+      "name": "3D movement dots can be switched on and off beside playback without opening advanced settings",
+      "status": "PASS",
+      "details": {
+        "on": true,
+        "count": 13,
+        "advanced": false,
+        "visible": "block"
+      }
+    },
+    {
+      "name": "C / 2 facets: genuine tint reaches the final composited image and the body-region framebuffer",
+      "status": "PASS",
+      "details": {
+        "count": 2,
+        "changed": [
+          3
+        ],
+        "composite": 831,
+        "framebuffers": [
+          0,
+          0,
+          203,
+          203
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "D / 2 facets: genuine tint reaches the final composited image and the body-region framebuffer",
+      "status": "PASS",
+      "details": {
+        "count": 2,
+        "changed": [
+          15
+        ],
+        "composite": 677,
+        "framebuffers": [
+          0,
+          0,
+          398,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "C / 3 facets: genuine tint reaches the final composited image and the body-region framebuffer",
+      "status": "PASS",
+      "details": {
+        "count": 3,
+        "changed": [
+          3
+        ],
+        "composite": 802,
+        "framebuffers": [
+          0,
+          0,
+          203,
+          203,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "D / 3 facets: genuine tint reaches the final composited image and the body-region framebuffer",
+      "status": "PASS",
+      "details": {
+        "count": 3,
+        "changed": [
+          15
+        ],
+        "composite": 675,
+        "framebuffers": [
+          0,
+          0,
+          0,
+          0,
+          398
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "C / 4 facets: genuine tint reaches the final composited image and the body-region framebuffer",
+      "status": "PASS",
+      "details": {
+        "count": 4,
+        "changed": [
+          3
+        ],
+        "composite": 814,
+        "framebuffers": [
+          0,
+          0,
+          203,
+          203,
+          0,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "D / 4 facets: genuine tint reaches the final composited image and the body-region framebuffer",
+      "status": "PASS",
+      "details": {
+        "count": 4,
+        "changed": [
+          15
+        ],
+        "composite": 684,
+        "framebuffers": [
+          0,
+          0,
+          0,
+          0,
+          398,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "C / 5 facets: genuine tint reaches the final composited image and the body-region framebuffer",
+      "status": "PASS",
+      "details": {
+        "count": 5,
+        "changed": [
+          3
+        ],
+        "composite": 410,
+        "framebuffers": [
+          0,
+          0,
+          203,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "D / 5 facets: genuine tint reaches the final composited image and the body-region framebuffer",
+      "status": "PASS",
+      "details": {
+        "count": 5,
+        "changed": [
+          15
+        ],
+        "composite": 677,
+        "framebuffers": [
+          0,
+          0,
+          0,
+          0,
+          398,
+          0,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "C / 6 facets: genuine tint reaches the final composited image and the body-region framebuffer",
+      "status": "PASS",
+      "details": {
+        "count": 6,
+        "changed": [
+          3
+        ],
+        "composite": 402,
+        "framebuffers": [
+          0,
+          0,
+          203,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "D / 6 facets: genuine tint reaches the final composited image and the body-region framebuffer",
+      "status": "PASS",
+      "details": {
+        "count": 6,
+        "changed": [
+          15
+        ],
+        "composite": 678,
+        "framebuffers": [
+          0,
+          0,
+          0,
+          0,
+          398,
+          0,
+          0,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "C real playback: coloring recurs after looping, not just at a prepared paused frame",
+      "status": "PASS",
+      "details": {
+        "duration": 0.9833333492279053,
+        "frames": 272,
+        "highlighted": 83,
+        "afterLoop": 52
+      }
+    },
+    {
+      "name": "D real playback: coloring recurs after looping, not just at a prepared paused frame",
+      "status": "PASS",
+      "details": {
+        "duration": 2.323333349227905,
+        "frames": 606,
+        "highlighted": 170,
+        "afterLoop": 95
+      }
+    },
+    {
+      "name": "at the reported C time 0.729s the UI explicitly reports subthreshold pose instead of claiming a visible tint",
+      "status": "PASS",
+      "details": {
+        "count": 0,
+        "text": "現在：姿勢差が基準未満（着色なし） ／ 胸・体幹"
+      }
+    },
+    {
+      "name": "dot timing view remains available with the new plain caption and does not replace waveforms",
+      "status": "PASS",
+      "details": {
+        "waveAndTimingViews": true
+      }
+    },
+    {
+      "name": "initial state and compact desktop remain intact after restoring A and dots",
+      "status": "PASS",
+      "details": {
+        "motion": "xbot_punch",
+        "eyes": 0,
+        "comparing": false,
+        "dots": true,
+        "page": 579,
+        "viewport": 579
+      }
+    },
+    {
+      "name": "no JavaScript or WebGL failures",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "passed": 19,
+    "failed": 0
+  }
+}
