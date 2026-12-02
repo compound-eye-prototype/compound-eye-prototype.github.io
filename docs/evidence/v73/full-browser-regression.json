@@ -1,5 +1,5 @@
 {
-  "tested_at": "2026-12-02T05:16:50.068Z",
+  "tested_at": "2026-12-02T05:24:36.683Z",
   "suites": [
     {
       "path": "docs/evidence/v73/research-core.json",
@@ -7,7 +7,8 @@
         "passed": 13,
         "failed": 0
       },
-      "exit_code": 0
+      "exit_code": 0,
+      "retained_after_css_only_fix": true
     },
     {
       "path": "docs/evidence/v73/research-ui.json",
@@ -15,7 +16,8 @@
         "passed": 8,
         "failed": 0
       },
-      "exit_code": 0
+      "exit_code": 0,
+      "retained_after_css_only_fix": true
     },
     {
       "path": "docs/evidence/v73/appearance.json",
@@ -23,7 +25,8 @@
         "passed": 12,
         "failed": 0
       },
-      "exit_code": 0
+      "exit_code": 0,
+      "retained_after_css_only_fix": true
     },
     {
       "path": "docs/evidence/v73/visor.json",
@@ -31,7 +34,8 @@
         "passed": 12,
         "failed": 0
       },
-      "exit_code": 0
+      "exit_code": 0,
+      "retained_after_css_only_fix": true
     },
     {
       "path": "docs/evidence/v73/timeline.json",
@@ -39,7 +43,8 @@
         "passed": 16,
         "failed": 0
       },
-      "exit_code": 0
+      "exit_code": 0,
+      "retained_after_css_only_fix": true
     },
     {
       "path": "docs/evidence/v73/primary-ui.json",
@@ -47,7 +52,8 @@
         "passed": 16,
         "failed": 0
       },
-      "exit_code": 0
+      "exit_code": 0,
+      "retained_after_css_only_fix": true
     },
     {
       "path": "docs/evidence/v73/workspace.json",
@@ -55,7 +61,8 @@
         "passed": 8,
         "failed": 0
       },
-      "exit_code": 0
+      "exit_code": 0,
+      "retained_after_css_only_fix": true
     },
     {
       "path": "docs/evidence/v73/motions.json",
@@ -63,7 +70,8 @@
         "passed": 15,
         "failed": 0
       },
-      "exit_code": 0
+      "exit_code": 0,
+      "retained_after_css_only_fix": true
     },
     {
       "path": "docs/evidence/v73/comparison-regression.json",
@@ -71,7 +79,8 @@
         "passed": 17,
         "failed": 0
       },
-      "exit_code": 0
+      "exit_code": 0,
+      "retained_after_css_only_fix": true
     },
     {
       "path": "docs/evidence/v73/repair-regression.json",

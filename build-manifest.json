@@ -1,6 +1,6 @@
 {
   "app_version": "v73",
-  "source_commit": "69c96906db2d264a9ff736a3867606cd23511c09",
+  "source_commit": "3420f359841ef818fb13aaf2d0831e57daadf565",
   "source_branch": "main",
   "public_title": "人工複眼シミュレーションシステム",
   "unified_csv_columns": 86,
@@ -8,7 +8,7 @@
   "motion_revision": "xbot-original-ybot-bcd-localized-7deg-v71-001",
   "model_geometry_revision": "aegis-closed-fist-wrist-attach-v63-002",
   "source_files_sha256": {
-    "index.html": "ef92ca7a3944acdd6ec2dccfb78f02bec1358c9d55138175777d8da7edeef481",
+    "index.html": "4399b8b9ed4add0a95aaa68f28a88a58cb1ed1b2cd306cb6a1998d109bf0aad9",
     "kinematics-v54.js": "557738e336eda6a73c21b117bc0f4a36b2152190638986633fcb1cbf9dec60b3",
     "motion-csv-v54.js": "eab59be6d11166ba28e39e38d3c3f5cd4cb8ec90a301d4bd274c484e3be889b4",
     "kinematic-view-v54.js": "4fa28f9937b2e0d156b00fe3edf49e3b06e2dd398e8f0e28a11f45bb66796358",
@@ -32,7 +32,7 @@
     "timeline-live-v66.js": "8886764d7ff691d09d16f27d1b549b652ddcdbce4bf8d8a76bf904d481f8e674",
     "usability-v70.js": "cac52f8a7f9c847e76a86f2f6414c7081123afa856371184c4a6e5786063a22a",
     "usability-layout-v71.js": "b8e1dc71ddbc552cf5169abd7e3efe3ba0d3bffb617568301ad4041fdf9cf990",
-    "comparison-v72.js": "1486b01cf5a6fab33e623d451a2ef50aa213a80d1e2b2c216aa6048e06e146a8"
+    "comparison-v72.js": "fb12b1b3f8964a6a3e5a032ce49ef734cdd40f80373d5f93b88c973fb7f33a4f"
   },
   "public_appearance": {
     "path": "public-appearance.json",
@@ -69,6 +69,7 @@
         "failed": 0
       },
       "exit_code": 0,
+      "retained_after_css_only_fix": true,
       "sha256": "24c333a443958afa48c9627fc513e461ee98e760eee6eb78ebebb0847f64827c"
     },
     "research-ui": {
@@ -78,6 +79,7 @@
         "failed": 0
       },
       "exit_code": 0,
+      "retained_after_css_only_fix": true,
       "sha256": "bdc85374ba78fccb5b8ba7983b0689c253247f588b597d173b97238c569b9c38"
     },
     "appearance": {
@@ -87,6 +89,7 @@
         "failed": 0
       },
       "exit_code": 0,
+      "retained_after_css_only_fix": true,
       "sha256": "9a9e9dd643e1e7748269d4c6cbe7b85b9d95e91133191901933dc266e75a5f51"
     },
     "visor": {
@@ -96,6 +99,7 @@
         "failed": 0
       },
       "exit_code": 0,
+      "retained_after_css_only_fix": true,
       "sha256": "bf26ce1781a040f947fd018a5c58671e2e627d101cdf875981cf022bd6da32ba"
     },
     "timeline": {
@@ -105,6 +109,7 @@
         "failed": 0
       },
       "exit_code": 0,
+      "retained_after_css_only_fix": true,
       "sha256": "b98764e825913c401dd8828d1a404e39e82d8128af11ed898b5cb08ff12ce11c"
     },
     "primary-ui": {
@@ -114,6 +119,7 @@
         "failed": 0
       },
       "exit_code": 0,
+      "retained_after_css_only_fix": true,
       "sha256": "7af2d94b8575ddda78edc659f0160cd1927ea3e29ccbd5f040ec166733dd7c43"
     },
     "workspace": {
@@ -123,6 +129,7 @@
         "failed": 0
       },
       "exit_code": 0,
+      "retained_after_css_only_fix": true,
       "sha256": "e63c58c91d12ea40895d2dbf7b599a3a8e8f40e2269638df890386685ba28288"
     },
     "motions": {
@@ -132,6 +139,7 @@
         "failed": 0
       },
       "exit_code": 0,
+      "retained_after_css_only_fix": true,
       "sha256": "934191f42ca70c0285d5ff5b57dd6b14a95fb84c05166f7a7453c7416a06e696"
     },
     "comparison-regression": {
@@ -141,6 +149,7 @@
         "failed": 0
       },
       "exit_code": 0,
+      "retained_after_css_only_fix": true,
       "sha256": "7227e4947daa36d2eb7401b634b38478d214cbb3530fbf099dd46bb36103970f"
     },
     "repair-regression": {
@@ -150,7 +159,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "sha256": "90ed8c0335fa1051c44af682cbbc56eeb11b0df08d23e10465d1a3b9f6b5a107"
+      "sha256": "c8e68d682c04d3b7ec116af77439d69d926536201e5194511418a59592548241"
     }
   },
   "unit_tests": {
@@ -172,7 +181,7 @@
     "human motor-learning efficacy"
   ],
   "note": "v73 restores Punch A and 3D-dot controls and repairs missing torso coverage in two peripheral views. v72 exposes same-name XBot/YBot Punch B/C/D comparison buttons and pauses at a real difference. A permanent waveform/event switch restores X/Y curves on shared axes, body-part and linear/angular metric selection, signed-change mode and numeric difference readout. All v71 motion data, geometry, cameras and pose-difference thresholds are preserved.",
-  "generated_at_utc": "2026-12-02T05:17:27.987Z",
+  "generated_at_utc": "2026-12-02T05:24:54.650Z",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",

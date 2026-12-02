@@ -1,5 +1,5 @@
 {
-  "tested_at": "2026-12-02T05:15:45.000Z",
+  "tested_at": "2026-12-02T05:23:41.343Z",
   "checks": [
     {
       "name": "A B C D are all directly selectable; waveform is primary and the rejected caption is absent",
@@ -50,7 +50,7 @@
       "status": "PASS",
       "details": {
         "on": true,
-        "count": 13,
+        "count": 10,
         "advanced": false,
         "visible": "block"
       }
@@ -64,6 +64,7 @@
           3
         ],
         "composite": 831,
+        "visibleComposite": 831,
         "framebuffers": [
           0,
           0,
@@ -82,6 +83,7 @@
           15
         ],
         "composite": 677,
+        "visibleComposite": 677,
         "framebuffers": [
           0,
           0,
@@ -100,6 +102,7 @@
           3
         ],
         "composite": 802,
+        "visibleComposite": 802,
         "framebuffers": [
           0,
           0,
@@ -119,6 +122,7 @@
           15
         ],
         "composite": 675,
+        "visibleComposite": 675,
         "framebuffers": [
           0,
           0,
@@ -138,6 +142,7 @@
           3
         ],
         "composite": 814,
+        "visibleComposite": 814,
         "framebuffers": [
           0,
           0,
@@ -158,6 +163,7 @@
           15
         ],
         "composite": 684,
+        "visibleComposite": 684,
         "framebuffers": [
           0,
           0,
@@ -178,6 +184,7 @@
           3
         ],
         "composite": 410,
+        "visibleComposite": 410,
         "framebuffers": [
           0,
           0,
@@ -199,6 +206,7 @@
           15
         ],
         "composite": 677,
+        "visibleComposite": 677,
         "framebuffers": [
           0,
           0,
@@ -220,6 +228,7 @@
           3
         ],
         "composite": 402,
+        "visibleComposite": 402,
         "framebuffers": [
           0,
           0,
@@ -242,6 +251,7 @@
           15
         ],
         "composite": 678,
+        "visibleComposite": 678,
         "framebuffers": [
           0,
           0,
@@ -261,8 +271,8 @@
       "details": {
         "duration": 0.9833333492279053,
         "frames": 272,
-        "highlighted": 83,
-        "afterLoop": 52
+        "highlighted": 81,
+        "afterLoop": 50
       }
     },
     {
@@ -270,9 +280,9 @@
       "status": "PASS",
       "details": {
         "duration": 2.323333349227905,
-        "frames": 606,
-        "highlighted": 170,
-        "afterLoop": 95
+        "frames": 642,
+        "highlighted": 179,
+        "afterLoop": 97
       }
     },
     {
