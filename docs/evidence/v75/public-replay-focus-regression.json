@@ -1,0 +1,400 @@
+{
+  "tested_at": "2026-12-02T08:18:07.004Z",
+  "url": "https://compound-eye-prototype.github.io/",
+  "checks": [
+    {
+      "name": "initial defaults and every eye-count change restart automatically from zero, even when previously paused",
+      "status": "PASS",
+      "details": [
+        {
+          "eyes": 2,
+          "start": 0.00926500004053139
+        },
+        {
+          "eyes": 3,
+          "start": 0.028390000060796526
+        },
+        {
+          "eyes": 4,
+          "start": 0.02329000004053192
+        },
+        {
+          "eyes": 5,
+          "start": 0.036294999979734045
+        },
+        {
+          "eyes": 6,
+          "start": 0.029154999999998488
+        },
+        {
+          "eyes": 0,
+          "start": 0.017680000020266994
+        }
+      ]
+    },
+    {
+      "name": "all four same-name comparisons start playing at zero without an automatic difference-frame pause",
+      "status": "PASS",
+      "details": [
+        {
+          "paused": false,
+          "time": 0.20578500004053088,
+          "speed": 0.5,
+          "motion": "xbot_punch",
+          "eyes": 0,
+          "pair": [
+            [
+              "xbot",
+              "xbot_punch"
+            ],
+            [
+              "ybot",
+              "xbot_punch"
+            ]
+          ]
+        },
+        {
+          "paused": false,
+          "time": 0.1682149999797346,
+          "speed": 0.5,
+          "motion": "xbot_punch1",
+          "eyes": 0,
+          "pair": [
+            [
+              "xbot",
+              "xbot_punch1"
+            ],
+            [
+              "ybot",
+              "xbot_punch1"
+            ]
+          ]
+        },
+        {
+          "paused": false,
+          "time": 0.23332500006079754,
+          "speed": 0.5,
+          "motion": "xbot_punch2",
+          "eyes": 0,
+          "pair": [
+            [
+              "xbot",
+              "xbot_punch2"
+            ],
+            [
+              "ybot",
+              "xbot_punch2"
+            ]
+          ]
+        },
+        {
+          "paused": false,
+          "time": 0.26145999997973474,
+          "speed": 0.5,
+          "motion": "xbot_hook",
+          "eyes": 0,
+          "pair": [
+            [
+              "xbot",
+              "xbot_hook"
+            ],
+            [
+              "ybot",
+              "xbot_hook"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "individual A/B clip/model changes and applying a pair restart both sides together",
+      "status": "PASS",
+      "details": [
+        {
+          "id": "ux70MotionA",
+          "value": "xbot_punch2",
+          "start": 0
+        },
+        {
+          "id": "ux70MotionB",
+          "value": "xbot_punch1",
+          "start": 0
+        },
+        {
+          "id": "ux70AvatarB",
+          "value": "xbot",
+          "start": 0
+        },
+        {
+          "id": "ux70AvatarB",
+          "value": "ybot",
+          "start": 0
+        }
+      ]
+    },
+    {
+      "name": "YBot motion-variant changes also restart playback rather than leaving a frozen comparison",
+      "status": "PASS",
+      "details": [
+        "configured",
+        "timingTrajectory",
+        "trajectory"
+      ]
+    },
+    {
+      "name": "manual pause and seeking remain stable when only chart quantity, focus or scale changes",
+      "status": "PASS",
+      "details": {
+        "paused": true,
+        "time": 0.43,
+        "speed": 0.5,
+        "motion": "xbot_punch",
+        "eyes": 0,
+        "pair": [
+          [
+            "xbot",
+            "xbot_punch"
+          ],
+          [
+            "ybot",
+            "xbot_punch"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "colored per-sample tiles are absent; neutral focus windows exactly reuse the existing overlap definition",
+      "status": "PASS",
+      "details": {
+        "actual": [
+          {
+            "start": 0.4646666698455811,
+            "end": 0.49785714626312255,
+            "duration": 0.03319047641754147,
+            "side": "X"
+          },
+          {
+            "start": 1.3276190567016601,
+            "end": 1.3940000095367433,
+            "duration": 0.06638095283508316,
+            "side": "X"
+          },
+          {
+            "start": 1.7590952501296997,
+            "end": 1.8918571557998658,
+            "duration": 0.1327619056701661,
+            "side": "X"
+          },
+          {
+            "start": 0.4646666698455811,
+            "end": 0.5310476226806641,
+            "duration": 0.066380952835083,
+            "side": "Y"
+          },
+          {
+            "start": 1.3276190567016601,
+            "end": 1.3940000095367433,
+            "duration": 0.06638095283508316,
+            "side": "Y"
+          },
+          {
+            "start": 1.7590952501296997,
+            "end": 1.8918571557998658,
+            "duration": 0.1327619056701661,
+            "side": "Y"
+          }
+        ],
+        "expected": [
+          {
+            "start": 0.4646666698455811,
+            "end": 0.49785714626312255,
+            "duration": 0.03319047641754147,
+            "side": "X"
+          },
+          {
+            "start": 1.3276190567016601,
+            "end": 1.3940000095367433,
+            "duration": 0.06638095283508316,
+            "side": "X"
+          },
+          {
+            "start": 1.7590952501296997,
+            "end": 1.8918571557998658,
+            "duration": 0.1327619056701661,
+            "side": "X"
+          },
+          {
+            "start": 0.4646666698455811,
+            "end": 0.5310476226806641,
+            "duration": 0.066380952835083,
+            "side": "Y"
+          },
+          {
+            "start": 1.3276190567016601,
+            "end": 1.3940000095367433,
+            "duration": 0.06638095283508316,
+            "side": "Y"
+          },
+          {
+            "start": 1.7590952501296997,
+            "end": 1.8918571557998658,
+            "duration": 0.1327619056701661,
+            "side": "Y"
+          }
+        ],
+        "tiles": 0,
+        "oldDots": 0,
+        "colors": [
+          "#d9e6ef",
+          "none"
+        ],
+        "design": "continuous-xy-curves-with-timing-focus",
+        "paths": 16
+      }
+    },
+    {
+      "name": "focus choices emphasize the intended two parts; all-parts mode removes focus windows",
+      "status": "PASS",
+      "details": [
+        {
+          "ids": [
+            0,
+            3
+          ],
+          "windows": 0,
+          "focus": "hips-chest",
+          "tiles": 0
+        },
+        {
+          "ids": [
+            3,
+            7
+          ],
+          "windows": 6,
+          "focus": "chest-arm",
+          "tiles": 0
+        },
+        {
+          "ids": [
+            7,
+            9
+          ],
+          "windows": 3,
+          "focus": "arm-hand",
+          "tiles": 0
+        },
+        {
+          "ids": [],
+          "windows": 0,
+          "focus": "none",
+          "tiles": 0
+        }
+      ]
+    },
+    {
+      "name": "the next-overlap control plays the actual selected timing interval and keeps the motion pair",
+      "status": "PASS",
+      "details": {
+        "expected": 1.3276190567016601,
+        "start": 1.3503990567016622
+      }
+    },
+    {
+      "name": "same XBot motions have no false pose/curve differences and identical timing windows",
+      "status": "PASS",
+      "details": {
+        "count": 0,
+        "flags": [],
+        "X": [
+          {
+            "start": 0.4646666698455811,
+            "end": 0.49785714626312255,
+            "duration": 0.03319047641754147
+          },
+          {
+            "start": 1.3276190567016601,
+            "end": 1.3940000095367433,
+            "duration": 0.06638095283508316
+          },
+          {
+            "start": 1.7590952501296997,
+            "end": 1.8918571557998658,
+            "duration": 0.1327619056701661
+          }
+        ],
+        "Y": [
+          {
+            "start": 0.4646666698455811,
+            "end": 0.49785714626312255,
+            "duration": 0.03319047641754147
+          },
+          {
+            "start": 1.3276190567016601,
+            "end": 1.3940000095367433,
+            "duration": 0.06638095283508316
+          },
+          {
+            "start": 1.7590952501296997,
+            "end": 1.8918571557998658,
+            "duration": 0.1327619056701661
+          }
+        ]
+      }
+    },
+    {
+      "name": "speed, angular speed and vector acceleration retain finite X/Y curves, units and a common-scale option",
+      "status": "PASS",
+      "details": [
+        {
+          "kind": "speed",
+          "label": "移動速度 / Linear speed [model_units/s]"
+        },
+        {
+          "kind": "angular",
+          "label": "角速度 / Angular speed [rad/s]"
+        },
+        {
+          "kind": "acceleration",
+          "label": "並進加速度の大きさ / Acceleration magnitude [model_units/s²]"
+        }
+      ]
+    },
+    {
+      "name": "short desktop and mobile layouts keep the viewer and complete focus chart visible",
+      "status": "PASS",
+      "details": [
+        {
+          "width": 1257,
+          "height": 579,
+          "svg": 141.21875
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "svg": 330.21875
+        },
+        {
+          "width": 1024,
+          "height": 700,
+          "svg": 262.359375
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "svg": 462.21875
+        }
+      ]
+    },
+    {
+      "name": "no runtime, asset or WebGL errors",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "summary": {
+    "passed": 12,
+    "failed": 0
+  }
+}

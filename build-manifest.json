@@ -285,6 +285,15 @@
       "exit_code": 0,
       "retained_after_test_metric_selection_fix": true,
       "sha256": "2fd7974c77bd225bb67fc88e8ae5310ac8e1beba467232d90f372cb235e79767"
+    },
+    "public-replay-focus": {
+      "path": "docs/evidence/v75/public-replay-focus-regression.json",
+      "sha256": "11982ac33e6df9924a5ebb32973e01285e7f1baa14311e6d080d8d46633540f7",
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      },
+      "tested_at": "2026-12-02T08:18:07.004Z"
     }
   },
   "unit_tests": {
@@ -306,13 +315,13 @@
     "human motor-learning efficacy"
   ],
   "note": "v75 restarts synchronized playback at zero after eye-count, comparison clip/model, variant and apply changes, including from a paused state. Manual pause/seek and chart-only selections preserve playback position. Queued pre-restart frames cannot draw negative time. The main timeline removes colored per-sample tiles, emphasizes a selected pair of parts, and shows neutral deceleration/acceleration overlap windows using the existing Kinematics54 state/overlap definitions. Next overlap plays the measured interval. XBot/YBot motions, geometry, camera/lens defaults, thresholds and underlying numerical calculations stay unchanged.",
-  "generated_at_utc": "2026-12-02T08:17:10.185Z",
+  "generated_at_utc": "2026-12-02T08:21:13.620962+00:00",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",
     "unit_tests": "65 passed, 0 failed",
     "browser_tests": "169 passed, 0 failed",
-    "public_site": "pending post-deploy verification"
+    "public_site": "passed: source/config hashes, 12 public replay/focus browser checks, headed Microsoft Edge playback and timing-focus window, original personal Pages unchanged"
   },
   "test_reports_scope": "Windows Edge WebGL2, desktop viewport matrix and mobile emulation. Physical HMD/GameSir and Safari were not tested.",
   "aegis_motion_revision": "aegis-punchC-as-new-B-and-alternating-AB-1.1x-v69-001",
@@ -409,5 +418,38 @@
     "chart_only_changes_preserve_pause": true,
     "manual_seek_pause": true,
     "queued_frame_time_nonnegative": true
+  },
+  "public_verification": {
+    "path": "docs/evidence/v75/public-verification.json",
+    "sha256": "a2b5f86ff76fac7ee9fdb861735eef4eb6054a3c9d5cff9d9e4f10150b5534a2",
+    "status": "PASS",
+    "public_browser_checks": 12,
+    "original_site": "unchanged"
+  },
+  "manual_browser_verification": {
+    "browser": "Microsoft Edge headed, separate test window",
+    "url": "https://compound-eye-prototype.github.io/",
+    "checked_at": "2026-12-02T08:19:11.617Z",
+    "source_commit": "9ce6ac02c18d8e60267e38a1d349f8a3f1ad7ed9",
+    "report": "docs/evidence/v75/public-headed-edge-verification.json",
+    "report_sha256": "fd14d48a10f46bddefb2bff9259f4e3cf496a1459ea81dbc7223f9633ff9ea35",
+    "confirmed": [
+      "automatic replay after source and peripheral switches",
+      "five peripheral views with three genuinely changed parts",
+      "no colored per-sample tiles",
+      "two-part focus and six neutral overlap windows",
+      "next interval starts playing at its measured source time",
+      "no runtime errors"
+    ],
+    "screenshots": [
+      {
+        "path": "docs/evidence/v75/public-headed-edge-neutral-focus.png",
+        "sha256": "f71b65642d2573d5d205838c2857d068b4027df97f1c9a33ab060c512a4fff0f"
+      },
+      {
+        "path": "docs/evidence/v75/public-headed-edge-next-interval.png",
+        "sha256": "972eed6b25d2eed793107bb4d1e45a0a35781e9bbf0b8cad3a73e5a3f820aaeb"
+      }
+    ]
   }
 }

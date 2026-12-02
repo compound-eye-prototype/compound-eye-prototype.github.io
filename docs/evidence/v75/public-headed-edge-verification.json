@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-02T08:19:11.617Z",
+  "browser": "Microsoft Edge headed, separate test window",
+  "url": "https://compound-eye-prototype.github.io/",
+  "initial": {
+    "time": 0.42857000002026513,
+    "playing": true,
+    "eyes": 5,
+    "parts": 3,
+    "tiles": 0,
+    "windows": 6,
+    "focus": "chest-arm"
+  },
+  "errors": [],
+  "screenshots": [
+    "public-headed-edge-neutral-focus.png",
+    "public-headed-edge-next-interval.png"
+  ]
+}

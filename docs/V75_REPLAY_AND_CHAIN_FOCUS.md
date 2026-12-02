@@ -35,3 +35,11 @@ XBotの全動作、YBotのパンチA〜Dの設定、骨格・3D形状・基本�
 - [公開後の確認](evidence/v75/public-verification.json)
 
 開発ブランチで編集し、`npm run build`で同梱HTMLを更新する。テスト合格後にPRをmainへ統合するとGitHub Pagesへ反映される。公開後は`npm run verify:public`で配信ファイルの一致と公開URLの動作を確認する。
+
+## 公開後の確認結果
+
+単体65件・ブラウザ169件・公開URLでの追加12件が合格。移動速度と角速度の違いを区別し、姿勢差の回帰テストは角速度を明示して確認しています。公開ソースと設定のハッシュが一致し、旧個人サイトは元のHTMLと一致しました。WindowsのMicrosoft Edgeの通常ウィンドウでも、再生継続・5複眼・3部位の姿勢差・タイルの除去・2部位の強調と6つの実際の同時区間・区間再生を確認しました。
+
+- [公開画面：自動再生と時間関係の強調](evidence/v75/public-headed-edge-neutral-focus.png)
+- [公開画面：次の同時区間を再生](evidence/v75/public-headed-edge-next-interval.png)
+- [Edgeの通常ウィンドウでの確認記録](evidence/v75/public-headed-edge-verification.json)
