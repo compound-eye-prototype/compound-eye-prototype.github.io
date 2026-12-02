@@ -1,0 +1,433 @@
+{
+  "tested_at": "2026-12-02T04:31:41.479Z",
+  "url": "local isolated branch",
+  "checks": [
+    {
+      "name": "initial: zero peripheral views, Punch A, comparison and motion markers off, guide visible, advanced folded",
+      "status": "PASS",
+      "details": {
+        "eyes": 0,
+        "internal": 1,
+        "model": "xbot",
+        "motion": "xbot_punch",
+        "compare": false,
+        "target": "off",
+        "overlay": false,
+        "markers": false,
+        "guide": true,
+        "advanced": false,
+        "screen": 1030
+      }
+    },
+    {
+      "name": "all existing peripheral counts update immediately without changing published camera/layout data",
+      "status": "PASS",
+      "details": [
+        {
+          "count": 2,
+          "cameras": 2,
+          "targets": 4,
+          "gl": 0
+        },
+        {
+          "count": 3,
+          "cameras": 3,
+          "targets": 5,
+          "gl": 0
+        },
+        {
+          "count": 4,
+          "cameras": 4,
+          "targets": 6,
+          "gl": 0
+        },
+        {
+          "count": 5,
+          "cameras": 5,
+          "targets": 7,
+          "gl": 0
+        },
+        {
+          "count": 6,
+          "cameras": 6,
+          "targets": 8,
+          "gl": 0
+        },
+        {
+          "count": 0,
+          "cameras": 0,
+          "targets": 2,
+          "gl": 0
+        }
+      ]
+    },
+    {
+      "name": "facet difference auto-enables five views and exclusive target switches update visibly",
+      "status": "PASS",
+      "details": {
+        "eyes": 5,
+        "target": "facets",
+        "pressed": [
+          "facets"
+        ],
+        "joints": 2,
+        "legend": "姿勢差が基準以上の部位を複眼の身体部位だけに表示。基準未満：元の配色回転差5° / 位置差0.025モデル単位（既存定義）同時刻の姿勢差：2関節 ／ 複眼側"
+      }
+    },
+    {
+      "name": "real WebGL framebuffer pixels: central tint stays central; facet tint stays on masked body-part views",
+      "status": "PASS",
+      "details": {
+        "central": [
+          {
+            "pixels": 0,
+            "tint": 0
+          },
+          {
+            "pixels": 1518,
+            "tint": 1518
+          },
+          {
+            "pixels": 0,
+            "tint": 0
+          },
+          {
+            "pixels": 0,
+            "tint": 0
+          },
+          {
+            "pixels": 0,
+            "tint": 0
+          },
+          {
+            "pixels": 0,
+            "tint": 0
+          },
+          {
+            "pixels": 0,
+            "tint": 0
+          }
+        ],
+        "facets": [
+          {
+            "pixels": 0,
+            "tint": 0
+          },
+          {
+            "pixels": 0,
+            "tint": 0
+          },
+          {
+            "pixels": 0,
+            "tint": 0
+          },
+          {
+            "pixels": 541,
+            "tint": 541
+          },
+          {
+            "pixels": 0,
+            "tint": 0
+          },
+          {
+            "pixels": 977,
+            "tint": 977
+          },
+          {
+            "pixels": 0,
+            "tint": 0
+          }
+        ],
+        "joints": 2,
+        "gl": 0
+      }
+    },
+    {
+      "name": "same avatar and same motion: no false tint and A sampling remains independent",
+      "status": "PASS",
+      "details": [
+        {
+          "joints": 0,
+          "frame": false,
+          "time": 0.05,
+          "gl": 0
+        },
+        {
+          "joints": 0,
+          "frame": false,
+          "time": 0.23,
+          "gl": 0
+        },
+        {
+          "joints": 0,
+          "frame": false,
+          "time": 0.43,
+          "gl": 0
+        },
+        {
+          "joints": 0,
+          "frame": false,
+          "time": 0.75,
+          "gl": 0
+        },
+        {
+          "joints": 0,
+          "frame": false,
+          "time": 1.02,
+          "gl": 0
+        }
+      ]
+    },
+    {
+      "name": "same avatar with different motions produces real differences without overwriting A pose",
+      "status": "PASS",
+      "details": {
+        "joints": 26,
+        "frame": true,
+        "distinct": true,
+        "motion": "xbot_punch",
+        "analysis": "xbot_punch1"
+      }
+    },
+    {
+      "name": "all nine existing motion clips selectable independently; viewer, peripheral views and analysis stay consistent",
+      "status": "PASS",
+      "details": [
+        {
+          "motion": "xbot_idle",
+          "x": "xbot_idle",
+          "y": "xbot_punch1",
+          "target": "facets",
+          "compatible": true,
+          "finite": true,
+          "gl": 0
+        },
+        {
+          "motion": "xbot_fight_idle",
+          "x": "xbot_fight_idle",
+          "y": "xbot_punch1",
+          "target": "facets",
+          "compatible": true,
+          "finite": true,
+          "gl": 0
+        },
+        {
+          "motion": "xbot_walk",
+          "x": "xbot_walk",
+          "y": "xbot_punch1",
+          "target": "facets",
+          "compatible": true,
+          "finite": true,
+          "gl": 0
+        },
+        {
+          "motion": "xbot_walk2",
+          "x": "xbot_walk2",
+          "y": "xbot_punch1",
+          "target": "facets",
+          "compatible": true,
+          "finite": true,
+          "gl": 0
+        },
+        {
+          "motion": "xbot_run",
+          "x": "xbot_run",
+          "y": "xbot_punch1",
+          "target": "facets",
+          "compatible": true,
+          "finite": true,
+          "gl": 0
+        },
+        {
+          "motion": "xbot_punch",
+          "x": "xbot_punch",
+          "y": "xbot_punch1",
+          "target": "facets",
+          "compatible": true,
+          "finite": true,
+          "gl": 0
+        },
+        {
+          "motion": "xbot_punch1",
+          "x": "xbot_punch1",
+          "y": "xbot_punch1",
+          "target": "facets",
+          "compatible": true,
+          "finite": true,
+          "gl": 0
+        },
+        {
+          "motion": "xbot_punch2",
+          "x": "xbot_punch2",
+          "y": "xbot_punch1",
+          "target": "facets",
+          "compatible": true,
+          "finite": true,
+          "gl": 0
+        },
+        {
+          "motion": "xbot_hook",
+          "x": "xbot_hook",
+          "y": "xbot_punch1",
+          "target": "facets",
+          "compatible": true,
+          "finite": true,
+          "gl": 0
+        }
+      ]
+    },
+    {
+      "name": "zero views during facet comparison switches difference target to central",
+      "status": "PASS",
+      "details": {
+        "eyes": 0,
+        "target": "central"
+      }
+    },
+    {
+      "name": "guidance buttons directly run observation, central comparison and motion selection; help reopens",
+      "status": "PASS",
+      "details": [
+        {
+          "observe": true,
+          "difference": false,
+          "motions": false,
+          "eyes": 5,
+          "target": "off",
+          "guide": false
+        },
+        {
+          "observe": false,
+          "difference": true,
+          "motions": false,
+          "eyes": 0,
+          "target": "central",
+          "guide": false
+        },
+        {
+          "observe": false,
+          "difference": false,
+          "motions": true,
+          "eyes": 0,
+          "target": "off",
+          "guide": false
+        }
+      ]
+    },
+    {
+      "name": "play, pause, seek and common speed remain accessible with advanced settings closed",
+      "status": "PASS",
+      "details": {
+        "paused": true,
+        "time": 0.35,
+        "speed": 0.75,
+        "advanced": false
+      }
+    },
+    {
+      "name": "body-part selection works from primary controls without opening advanced settings",
+      "status": "PASS",
+      "details": {
+        "eyes": 5,
+        "picker": true,
+        "buttons": 6,
+        "advanced": false
+      }
+    },
+    {
+      "name": "advanced retains model, appearance, VR, research timeline, CSV and recording controls",
+      "status": "PASS",
+      "details": {
+        "advanced": true,
+        "controls": [
+          {
+            "id": "viewOptionsPanel",
+            "present": true
+          },
+          {
+            "id": "appearanceOpen58",
+            "present": true
+          },
+          {
+            "id": "visorOpen60",
+            "present": true
+          },
+          {
+            "id": "startVR",
+            "present": true
+          },
+          {
+            "id": "tl62Panel",
+            "present": true
+          },
+          {
+            "id": "tl66SourceCsv",
+            "present": true
+          },
+          {
+            "id": "experimentPanel",
+            "present": true
+          },
+          {
+            "id": "lensEditorSave",
+            "present": true
+          },
+          {
+            "id": "viewerMarkerToggle",
+            "present": true
+          }
+        ],
+        "wave": "flex",
+        "markersLabel": true
+      }
+    },
+    {
+      "name": "reset restores zero peripheral views / Punch A / comparison OFF and closes advanced settings",
+      "status": "PASS",
+      "details": {
+        "eyes": 0,
+        "model": "xbot",
+        "motion": "xbot_punch",
+        "target": "off",
+        "compare": false,
+        "advanced": false
+      }
+    },
+    {
+      "name": "guide dismissal persists across reload; initial defaults remain stable",
+      "status": "PASS",
+      "details": {
+        "guide": false,
+        "eyes": 0,
+        "target": "off",
+        "motion": "xbot_punch"
+      }
+    },
+    {
+      "name": "mobile primary controls and guide fit viewport without horizontal scrolling or covering the 3D canvas",
+      "status": "PASS",
+      "details": {
+        "width": 390,
+        "scrollWidth": 390,
+        "guideBeforeCanvas": true,
+        "canvasWidth": 376,
+        "help": 68
+      }
+    },
+    {
+      "name": "no JavaScript errors, failed external asset requests or WebGL errors",
+      "status": "PASS",
+      "details": {
+        "errors": [],
+        "failed_requests": []
+      }
+    }
+  ],
+  "errors": [],
+  "failed_requests": [],
+  "browser": "Edg/158.0.4370.45",
+  "summary": {
+    "passed": 16,
+    "failed": 0
+  }
+}

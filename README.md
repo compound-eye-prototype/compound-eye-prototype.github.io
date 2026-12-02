@@ -1,3 +1,7 @@
+## v72: X/Y same-punch comparison and waveform switch
+
+See [comparison controls and chart meanings](docs/V72_XY_COMPARISON.md).
+
 ## v71 — ビューアーと右隣の図表を同時に表示・YBot B〜Dの差分
 
 [公開サイト](https://compound-eye-prototype.github.io/) / [修正内容・動作差分・検証方法](docs/V71_WORKSPACE_AND_MOTIONS.md)
