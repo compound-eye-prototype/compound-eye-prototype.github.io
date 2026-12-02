@@ -22,3 +22,15 @@
 追加テストは `npm run test:repair`。Aへの復帰、ドットのON/OFFと実描画、C/D×2〜6複眼のWebGLバッファと最終合成画素、通常再生とループ後の差異、シーク説明の更新、波形と点の切替、初期化を検証します。
 
 `npm run test:regression` で既存を含むブラウザ検証、`npm test` で数値等の単体検証を実行できます。公開後は `npm run verify:public` で公開ソースのハッシュ、実サイトのE2E、旧サイトを確認します。
+
+## 公開後の確認
+
+単体51件、ブラウザ136件に合格しました。公開版でも追加の19件が合格し、ソース・公開設定のハッシュを確認しました。旧サイトは変更されていません。
+
+接続済みEdgeのユーザーが開いていた通常URLのタブを更新し、2複眼のCの胸部着色、Dのすね着色、Aの直接選択、3Dドットの表示とON/OFF、波形中心の表示を確認しました。
+
+- [公開版の検証](evidence/v73/public-verification.json)
+- [修正前：2複眼のCで胸部と着色が欠落](evidence/v73/before-two-facets-C.jpg)
+- [修正後：Cの2複眼とドット](evidence/v73/public-native-edge-two-C.jpg)
+- [修正後：Dの2複眼](evidence/v73/public-native-edge-two-D.jpg)
+- [パンチAの選択](evidence/v73/public-native-edge-punch-A.jpg)
