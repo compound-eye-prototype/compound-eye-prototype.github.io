@@ -1,6 +1,6 @@
 {
   "app_version": "v74",
-  "source_commit": "5a4bf172434ee23a53bb5fa06bdf4ba8856ba0f2",
+  "source_commit": "141378bbbd1c6afacd95e398c3b6b78607011c54",
   "source_branch": "main",
   "public_title": "人工複眼シミュレーションシステム",
   "unified_csv_columns": 86,
@@ -8,7 +8,7 @@
   "motion_revision": "ybot-bcd-three-regions-visible-20261202-002",
   "model_geometry_revision": "aegis-closed-fist-wrist-attach-v63-002",
   "source_files_sha256": {
-    "index.html": "bfb58d4e4808a3aef80c57ef34073d444198998854673f92a8a595d8952f32f8",
+    "index.html": "7e3aa3555dfcf2c207500c739103b1d8b81d3e7f096cd14f5e73089e9c83925a",
     "kinematics-v54.js": "557738e336eda6a73c21b117bc0f4a36b2152190638986633fcb1cbf9dec60b3",
     "motion-csv-v54.js": "eab59be6d11166ba28e39e38d3c3f5cd4cb8ec90a301d4bd274c484e3be889b4",
     "kinematic-view-v54.js": "4fa28f9937b2e0d156b00fe3edf49e3b06e2dd398e8f0e28a11f45bb66796358",
@@ -32,9 +32,9 @@
     "timeline-live-v66.js": "8886764d7ff691d09d16f27d1b549b652ddcdbce4bf8d8a76bf904d481f8e674",
     "usability-v70.js": "249eff693925d0d58c896275ca456c51290c8f0d97c049bf0f779ab67fe28049",
     "usability-layout-v71.js": "b8e1dc71ddbc552cf5169abd7e3efe3ba0d3bffb617568301ad4041fdf9cf990",
-    "comparison-v72.js": "ab5691c474095c26508e186a1e4cdf965b407b166d5f63132788b99358150674",
+    "comparison-v72.js": "44d38b62ee58b323e2b494ee6323a08602c3a65e3bdc424795720801fa974ddc",
     "dynamics-v74.js": "8b77bc6e4f2b408fe86d0202546b109f0eba47f98a5d9969a5ced0b8c6f5f06b",
-    "dynamics-ui-v74.js": "f92beed13e83138324733bdc98897b42e44a0f78545ddb367400c60c82b578f5"
+    "dynamics-ui-v74.js": "b4a58e990aefeb493bdbbd7e635a71a46526e1e88b0cd6d643988a7423e47002"
   },
   "public_appearance": {
     "path": "public-appearance.json",
@@ -173,7 +173,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "retained_after_display_text_only_fix": true,
       "sha256": "1c838d4a3b8d2772d67622c410d1e10cdc726fc8ab2abfe53b89d2eab9d496ec"
     },
     "research-ui": {
@@ -183,7 +183,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "retained_after_display_text_only_fix": true,
       "sha256": "da5457e338f5846c8a267bda5ff2e87878477b6297e53f21d749b3d8431f9269"
     },
     "appearance": {
@@ -193,7 +193,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "retained_after_display_text_only_fix": true,
       "sha256": "d7265746b66d3c98c1bd263d2261a227bb5231bddb2464c9c14daf9121ab752f"
     },
     "visor": {
@@ -203,7 +203,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "retained_after_display_text_only_fix": true,
       "sha256": "3805701cc60b5a6d3293e21f7f30c0cee5a750e6ffef6212d75e7bfc8abc35aa"
     },
     "timeline": {
@@ -213,7 +213,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "retained_after_display_text_only_fix": true,
       "sha256": "ba225941c5a77edecb8c69095a73b57888ba2fc129a78254fa7c295d38b14838"
     },
     "primary-ui": {
@@ -223,7 +223,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "retained_after_display_text_only_fix": true,
       "sha256": "c90216cae808a4653071b835424279f21855204b2f6fb815f815969ae1320acb"
     },
     "workspace": {
@@ -233,7 +233,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "retained_after_display_text_only_fix": true,
       "sha256": "39c31038b0be5364bf1bf2f47804dddad671e25fb581d1436319705c2555a07b"
     },
     "motions": {
@@ -243,7 +243,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "retained_after_display_text_only_fix": true,
       "sha256": "58b6dbf64231368f6971b5796ac5866dc6bb97ad1961f15df33ade4fa0c8dfd6"
     },
     "comparison-regression": {
@@ -253,7 +253,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "retained_after_display_text_only_fix": true,
       "sha256": "0a34c68f05f73604362a46b95e7dc5e68014603abe4a69181878703cb2c0d2a9"
     },
     "repair-regression": {
@@ -263,7 +263,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_tooltip_and_aria_label_only_fix": true,
+      "retained_after_display_text_only_fix": true,
       "sha256": "4bacf9426c61707fad0b2c50ca807b4ecd1ce5fa5035635b0f59737cce0d1355"
     },
     "dynamics-regression": {
@@ -273,7 +273,7 @@
         "failed": 0
       },
       "exit_code": 0,
-      "sha256": "ed09180f965eeb997343706951602a56df615af7dcadef8ded9deedbb2c586a7"
+      "sha256": "dcb8c00c5986cb80d4efa089ef22dd279f36ce8bc279bbae6d75dcd0249a1371"
     }
   },
   "unit_tests": {
@@ -295,7 +295,7 @@
     "human motor-learning efficacy"
   ],
   "note": "v74 makes three separate body regions visibly different in each YBot B/C/D, labels all 32 joints in Japanese/English, colors and groups measured pose/curve difference parts, and labels/highlights exclusive marker destinations. The main motion dynamics view replaces isolated events with continuous X/Y curves and increase/decrease bands, with angular speed, linear speed and true vector acceleration magnitude. Selected-part waveform also offers signed speed changes. XBot, YBot A, source assets, camera/lens defaults, pose thresholds and existing numerical algorithms stay unchanged. No force or energy transfer is inferred.",
-  "generated_at_utc": "2026-12-02T06:25:49.987Z",
+  "generated_at_utc": "2026-12-02T06:35:07.302Z",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",
