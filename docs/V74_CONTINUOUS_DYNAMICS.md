@@ -47,3 +47,10 @@ XBotの全動作とYBotのパンチAを維持し、YBotのB・C・Dを次の3部
 - [公開後の検証](evidence/v74/public-verification.json)
 
 開発ブランチで修正後、`npm run build`で同梱HTMLを再生成し、上記検証を通してPRをmainへ統合するとGitHub Pagesへ反映される。公開後は`npm run verify:public`で配信ファイルのハッシュと実URLのE2Eを確認する。個人アカウント側の旧リポジトリ／旧公開サイトには反映しない。
+
+## 公開後の確認結果
+
+単体60件、全ブラウザ157件（表示文言のみの修正では影響しない検証を保持）、公開URLでの追加21件が合格。配信ソースと設定のハッシュが一致し、旧個人サイトも元のHTMLと一致しました。接続済みEdgeで日英併記・部位の色分け・選択ボタン・3部位の着色・複眼側と加速度タイムラインを確認し、コンソールエラーは0件でした。周期更新でも旧イベント図の注釈が再表示されないことを追加検証しています。
+
+- [公開版：色分けした日英併記の部位一覧](evidence/v74/public-native-edge-bilingual-parts.png)
+- [公開版：複眼の差分と連続した加速度比較](evidence/v74/public-native-edge-facets-acceleration.png)
