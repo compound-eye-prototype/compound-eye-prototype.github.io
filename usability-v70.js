@@ -82,7 +82,7 @@ function ux70Reset(options={}){
   v64SetOverlay(false);ux70.target='off';ux70Native('tl62Compare',false);
   ux70Native('tl62X','xbot');ux70Native('tl62Y','ybot');ux70Native('tl62MotionX','xbot_punch');ux70Native('tl62MotionY','xbot_punch');ux70Native('tl65YVariant','trajectory');
   changeModel('xbot');setMotion('xbot_punch');setEyeCount(1,'initial-state');setViewMode('front');
-  state.showMotionMarkers=false;if(ux70$('showMotionMarkers'))ux70$('showMotionMarkers').checked=false;
+  state.showMotionMarkers=true;if(ux70$('showMotionMarkers'))ux70$('showMotionMarkers').checked=true;
   ux70Native('tl66YRate','1','input');ux70Native('tl66StartSync',true);ux70Native('tl62Alignment','raw');
   ux70.pairEdited=false;ux70.timelineOpen=false;ux70Feature('observe');ux70Advanced(false);ux70Guide(false,!initial);
   if(ux70$('viewOptionsPanel'))ux70$('viewOptionsPanel').open=false;

@@ -1,7 +1,7 @@
 /* v72: explicit same-punch pose comparison and accessible X/Y waveform overlay. */
 const comparison72={ready:false,view:'wave',joint:8,metric:'angular',wave:null,lastAnalysis:null};
 const cmp72$=id=>document.getElementById(id);
-const CMP72_PUNCHES={xbot_punch1:{letter:'B',joint:8,part:'前腕'},xbot_punch2:{letter:'C',joint:3,part:'胸・体幹'},xbot_hook:{letter:'D',joint:15,part:'すね'}};
+const CMP72_PUNCHES={xbot_punch:{letter:'A',joint:7,part:'上腕'},xbot_punch1:{letter:'B',joint:8,part:'前腕'},xbot_punch2:{letter:'C',joint:3,part:'胸・体幹'},xbot_hook:{letter:'D',joint:15,part:'すね'}};
 function cmp72View(view){
  comparison72.view=view==='events'?'events':'wave';
  cmp72$('cmp72WavePanel').hidden=comparison72.view!=='wave';
@@ -22,14 +22,27 @@ function cmp72Seek(time){
  if(timeline62.sourceX?.avatar==='csv')tl62Seek(time,'X');
  else{v64AlignViewerToX();ux70Native('motionScrub',time,'input');}
  v64Live.frame=null;v64Live.lastPoseAt=0;draw(performance.now());ux70Update();cmp72Tick();
+ if(v64Live.overlay)ux70Message('再生位置 '+time.toFixed(3)+' 秒。'+(v64Live.changedJointCount?'姿勢差のある部位を着色しています。':'現在の姿勢差は基準未満です。「差を確認」で着色時点に戻れます。'));
 }
 function cmp72FocusDifference(){
  const motion=cmp72$('tl62MotionX').value,preset=CMP72_PUNCHES[motion];
  if(!preset||cmp72$('tl62MotionY').value!==motion||cmp72$('tl62X').value!=='xbot'||cmp72$('tl62Y').value!=='ybot')return false;
  const mods=v62YConfig.motions[motion]||[],candidate=mods.filter(m=>m.modification_type==='rotation_delta_deg').sort((a,b)=>Math.abs(b.requested_change)-Math.abs(a.requested_change))[0];
- if(!candidate)return false;
- const time=(candidate.start_time+candidate.end_time)/2;
+ let time=candidate?(candidate.start_time+candidate.end_time)/2:null;
+ // Punch A retains its existing trajectory/timing variants. Find a real pose
+ // difference without changing its data or the scientific coloring threshold.
+ if(time===null){
+  const x=getModel('xbot'),y=getModel('ybot'),duration=timeline62.sourceX.data.duration,previous=state.model,game=state.gameMode;let best=0;
+  try{state.gameMode=false;for(let k=1;k<64;k++){
+   const t=duration*k/64;state.model='xbot';animateModel(x,motion,t);state.model='ybot';animateModel(y,motion,v66MapYTime(t,timeline62.analysis));
+   const score=Math.max(...x.skin.joints.map((id,i)=>v64QuaternionDelta(x.poseRot[id],y.poseRot[y.skin.joints[i]])));
+   if(score>best){best=score;time=t;}
+  }}finally{state.model=previous;state.gameMode=game;}
+  if(best<5)time=null;
+ }
+ if(time===null){ux70Message('この組み合わせは姿勢差の色付け基準未満です。');return false;}
  cmp72Seek(time);
+ if(!v64Live.changedJointCount){ux70Message('現在の姿勢差は色付け基準未満です。');return false;}
  ux70Message('パンチ'+preset.letter+'同士：差が確認できる '+time.toFixed(3)+' 秒で一時停止しました。「再生」で動作全体を比較できます。');return true;
 }
 function cmp72Punch(motion){
@@ -113,7 +126,12 @@ function cmp72Update(){
  for(const b of document.querySelectorAll('[data-same-punch]'))b.setAttribute('aria-pressed',String(isPair&&x===b.dataset.samePunch&&v64Live.overlay));
  const spec=isPair?CMP72_PUNCHES[x]:null;cmp72$('cmp72Focus').disabled=!spec||!v64Live.overlay;
  const where=ux70.target==='facets'?'複眼側':'中央全身',count=v64Live.overlay?v64Live.changedJointCount:0;
- cmp72$('cmp72PoseReadout').textContent=v64Live.overlay?'同時刻の姿勢差：'+count+'関節 ／ '+where+(spec?'（'+spec.part+'を比較）':''):'';
+ cmp72$('cmp72PoseReadout').textContent=v64Live.overlay?(count?'現在：'+count+'関節を着色 ／ '+where:'現在：姿勢差が基準未満（着色なし）')+(spec?' ／ '+spec.part:''):'';
+ if(cmp72$('cmp73Dots')){
+  cmp72$('cmp73Dots').checked=state.showMotionMarkers;
+  cmp72$('cmp73DotPlace').textContent='ドット位置：'+(state.eyeCount===1||state.markerPlacement==='central'?'全身':'複眼');
+  cmp72$('cmp73DotPlace').disabled=state.eyeCount===1;
+ }
  const metric=cmp72$('ux70Variant')?.closest('label');if(metric)metric.hidden=cmp72$('tl62MotionY').value!=='xbot_punch';
  const percent=Number(cmp72$('tl64DiffThreshold').value)||15;
  cmp72$('cmp72Meaning').textContent=comparison72.view==='events'?'◆動き始め ●速度ピーク。横＝時刻／帯＝同一部位の速度差が最大速度の'+percent+'%以上（姿勢差とは別）。':'波形：同じ部位の速度を比較。3Dの色：同時刻の姿勢差（回転5°／移動0.025以上）。';
@@ -124,9 +142,9 @@ function cmp72Install(){
  const dock=cmp72$('liveDynamicsDock'),head=dock.querySelector('.v66DockHead');head.querySelector('strong').textContent='X/Y 同名比較';
  const quick=document.createElement('div');quick.id='cmp72Punches';quick.setAttribute('aria-label','同名パンチを重ね合わせて比較');
  for(const [motion,p] of Object.entries(CMP72_PUNCHES)){const b=document.createElement('button');b.type='button';b.textContent='パンチ'+p.letter;b.setAttribute('aria-label','パンチ'+p.letter+'同士でXBotとYBotを比較');b.dataset.samePunch=motion;b.onclick=()=>cmp72Punch(motion);quick.append(b);}
- const focus=document.createElement('button');focus.id='cmp72Focus';focus.type='button';focus.textContent='差の時点';focus.title='同名パンチの設定差分が最大になる時点で一時停止';focus.onclick=cmp72FocusDifference;quick.append(focus);head.append(quick);
+ const focus=document.createElement('button');focus.id='cmp72Focus';focus.type='button';focus.textContent='差を確認';focus.title='同名パンチの姿勢差を確認できる時点で一時停止';focus.onclick=cmp72FocusDifference;quick.append(focus);head.append(quick);
  const tabs=document.createElement('div');tabs.id='cmp72Tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','運動ダイナミクスの表示');
- for(const [view,label] of [['wave','X/Y 波形'],['events','開始・ピーク']]){const b=document.createElement('button');b.id='cmp72Tab'+view;b.type='button';b.setAttribute('role','tab');b.textContent=label;b.onclick=()=>cmp72View(view);tabs.append(b);}head.after(tabs);
+ for(const [view,label] of [['wave','波形で比較'],['events','点で時刻を比較']]){const b=document.createElement('button');b.id='cmp72Tab'+view;b.type='button';b.setAttribute('role','tab');b.textContent=label;b.title=view==='wave'?'XとYの速度の変化を、同じ軸の曲線で重ねて比較':'部位ごとの動き始めと速度最大の時刻を点で比較';b.onclick=()=>cmp72View(view);tabs.append(b);}head.after(tabs);
  const panel=document.createElement('section');panel.id='cmp72WavePanel';panel.setAttribute('aria-label','X/Y波形の重ね合わせ比較');
  const tools=document.createElement('div');tools.id='cmp72WaveTools';const joint=cmp72$('tl62WaveJoint'),mode=cmp72$('tl66WaveMode');
  const metric=document.createElement('select');metric.id='cmp72Metric';metric.setAttribute('aria-label','波形で比較する指標');metric.innerHTML='<option value="linear">移動速度</option><option value="angular" selected>角速度</option>';
@@ -134,6 +152,11 @@ function cmp72Install(){
  panel.append(tools,axes,cmp72$('tl62Wave'),cmp72$('tl62WaveLegend'),readout);tabs.after(panel);
  const meaning=document.createElement('div');meaning.id='cmp72Meaning';meaning.textContent='波形：同じ部位の速度を比較。3Dの色：同時刻の姿勢差（回転5°／移動0.025以上）。';meaning.title='波形が重なっても姿勢が違う場合があります。姿勢差、移動速度、角速度は異なる指標です。モデル単位はメートルではありません。';dock.append(meaning);
  const pose=document.createElement('span');pose.id='cmp72PoseReadout';cmp72$('ux70Legend').append(pose);
+ const dots=document.createElement('label');dots.id='cmp73DotControl';dots.title='関節の運動量を表す既存ドット。姿勢差の着色とは別にON/OFFできます。';
+ const dotToggle=document.createElement('input');dotToggle.id='cmp73Dots';dotToggle.type='checkbox';dotToggle.setAttribute('aria-label','3Dモデルのドットを表示');
+ dotToggle.onchange=()=>{ux70Native('showMotionMarkers',dotToggle.checked);draw(performance.now());cmp72Update();};dots.append(dotToggle,document.createTextNode('3Dドット'));
+ const dotPlace=document.createElement('button');dotPlace.id='cmp73DotPlace';dotPlace.type='button';dotPlace.setAttribute('aria-label','3Dドットの全身・複眼の表示位置を切り替え');dotPlace.onclick=()=>{cmp72$('viewerMarkerPlacement').click();draw(performance.now());cmp72Update();};
+ cmp72$('ux70Transport').append(dots,dotPlace);
  const oldXY=cmp72$('tl66WaveXY');oldXY.replaceChildren(Object.assign(document.createElement('p'),{textContent:'選択部位のX/Y波形は、右側の「X/Y 波形」タブに常時表示できます。'}));cmp72$('tl66WaveTabXY').addEventListener('click',()=>cmp72View('wave'));
  joint.onchange=()=>{comparison72.joint=Number(joint.value);cmp72DrawWave();};metric.onchange=()=>{comparison72.metric=metric.value;cmp72DrawWave();};mode.onchange=()=>{v66WaveMode=mode.value;cmp72DrawWave();};
  const analyze=tl62Analyze;tl62Analyze=function(){const r=analyze.apply(this,arguments);if(comparison72.ready){cmp72Populate();cmp72DrawWave();}return r;};
@@ -141,6 +164,9 @@ function cmp72Install(){
  const render=v66Render;v66Render=function(){render.apply(this,arguments);if(comparison72.ready){cmp72DrawWave();cmp72Update();}};v64Render=v66Render;window.__LiveDynamicsV64.render=v66Render;window.__LiveDynamicsV64.refresh=v66Render;window.__TimelineLiveV66.render=v66Render;
  const tick=v66Tick;v66Tick=function(){tick.apply(this,arguments);cmp72Tick();};v64Tick=v66Tick;
  cmp72$('ux70ApplyPair').addEventListener('click',()=>{cmp72FocusDifference();cmp72Update();});
+ const playbackStatus=()=>{cmp72Update();if(v64Live.overlay)ux70Message(state.paused?'再生位置 '+(Number(state._renderedAnimationTime)||0).toFixed(3)+' 秒。'+(v64Live.changedJointCount?'姿勢差のある部位を着色しています。':'現在の姿勢差は基準未満です。「差を確認」で着色時点に戻れます。'):'XBot / YBotを同期して再生中です。');};
+ cmp72$('ux70Seek').addEventListener('input',playbackStatus);
+ for(const id of ['ux70Play','ux70Restart'])cmp72$(id).addEventListener('click',()=>requestAnimationFrame(playbackStatus));
  const reset=ux70Reset;ux70Reset=function(){const r=reset.apply(this,arguments);if(comparison72.ready){comparison72.joint=8;comparison72.metric='angular';metric.value='angular';cmp72Populate();cmp72View('wave');}return r;};window.__UsabilityV70.reset=ux70Reset;
  const style=document.createElement('style');style.id='comparison72Styles';style.textContent=`
  body.ux71-layout #ux71Sidebar .v66DockHead{display:flex;justify-content:space-between;gap:4px;min-height:25px;flex-wrap:wrap}
@@ -156,6 +182,7 @@ function cmp72Install(){
  body.ux71-layout #cmp72WavePanel #tl62Wave{display:block;flex:1 1 auto;min-height:75px;overflow:hidden;padding:0;border:0;background:#0a202d;border-radius:5px}
  body.ux71-layout #cmp72WavePanel #tl62Wave svg{width:100%;height:100%;min-width:0;display:block}
  #cmp72PoseReadout{margin-left:auto;font-size:10px;color:#ecf8fc}
+ #cmp73DotControl{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-size:10px}#cmp73DotControl input{margin:0;width:12px;height:12px}#cmp73DotPlace{white-space:nowrap;font-size:10px}
  body.ux71-layout #ux71Controls{max-height:min(180px,calc(100% - 258px))}
  body.ux71-layout #ux71Sidebar:has(#liveDynamicsDock[data-comparison-view=events]) #ux71Controls{max-height:min(160px,calc(100% - 300px))}
  @media(max-width:899px){body.ux71-layout #ux71Controls,body.ux71-layout #ux71Sidebar:has(#liveDynamicsDock[data-comparison-view=events]) #ux71Controls{max-height:none}body.ux71-layout #ux71Sidebar>#liveDynamicsDock{height:330px!important;flex-basis:330px}}

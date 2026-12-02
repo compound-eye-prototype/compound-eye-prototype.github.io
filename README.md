@@ -1,3 +1,7 @@
+## v73: Restore missing comparison controls and two-view torso coloring
+
+See [confirmed defects and fixes](docs/V73_VISIBILITY_REPAIR.md).
+
 ## v72: X/Y same-punch comparison and waveform switch
 
 See [comparison controls and chart meanings](docs/V72_XY_COMPARISON.md).
