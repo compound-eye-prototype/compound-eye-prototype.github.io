@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),assert=require('node:assert/strict'),root=path.resolve(__dirname,'..');
+const read=p=>JSON.parse(fs.readFileSync(path.join(root,p))),sha=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n/g,'\n')).digest('hex');
+const unit=read('docs/evidence/v72/unit-regression.json'),full=read('docs/evidence/v72/full-browser-regression.json');assert.equal(unit.passed,51);assert.equal(unit.failed,0);assert.equal(full.summary.passed,117);assert.equal(full.summary.failed,0);
+const m=read('build-manifest.json');m.app_version=m.ui_version='v72';m.source_commit=cp.execFileSync('git',['log','-1','--format=%H','--','index.html'],{cwd:root,encoding:'utf8'}).trim();
+for(const file of [...Object.keys(m.source_files_sha256),'comparison-v72.js'])m.source_files_sha256[file]=sha(file);
+m.unit_tests=unit;m.browser_tests=full.summary;m.test_reports=Object.fromEntries(full.suites.map(s=>[path.basename(s.path,'.json'),{...s,sha256:sha(s.path)}]));
+m.release_validation={source_bundle:'passed',inline_javascript_syntax:'passed (3 scripts)',unit_tests:'51 passed, 0 failed',browser_tests:'117 passed, 0 failed',public_site:'pending post-deploy verification'};
+m.note='v72 exposes same-name XBot/YBot Punch B/C/D comparison buttons and pauses at a real difference. A permanent waveform/event switch restores X/Y curves on shared axes, body-part and linear/angular metric selection, signed-change mode and numeric difference readout. All v71 motion data, geometry, cameras and pose-difference thresholds are preserved.';
+m.comparison_ui={same_punch_buttons:['B','C','D'],default_chart:'X/Y waveform',chart_modes:['wave','onset-peak-events'],waveform_metrics:['linear speed','angular speed','signed speed change'],shared_axes:true,source:'existing Timeline62 series and exported kinematics',pose_thresholds_changed:false,motions_changed_since_v71:false};
+delete m.manual_browser_verification;delete m.public_verification;m.generated_at_utc=new Date().toISOString();fs.writeFileSync(path.join(root,'build-manifest.json'),JSON.stringify(m,null,2)+'\n');console.log(JSON.stringify({source:m.source_commit,unit:51,browser:117}));

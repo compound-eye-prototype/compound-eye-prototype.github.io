@@ -83,7 +83,7 @@ async function boot(){server=http.createServer((req,res)=>{const name=new URL(re
   assert.equal(compare.active,'true');assert.equal(compare.chart,'tl66WaveCompare');assert.equal(compare.timeline,'tl66WaveCompare');assert.ok(compare.svg&&compare.timelineSvg);assert.ok(!/v47/i.test(compare.versionText));assert.ok(compare.settingsOpen);
   await page.click('#tl66WaveTabXY');
   const xy=await page.evaluate(()=>({active:document.querySelector('#tl66WaveTabXY').getAttribute('aria-pressed'),waveParent:document.querySelector('#tl62Wave').parentElement.id,paths:document.querySelectorAll('#tl62Wave path').length,mode:document.querySelector('#tl66WaveDock').dataset.mode}));
-  assert.equal(xy.active,'true');assert.equal(xy.waveParent,'tl66WaveXY');assert.ok(xy.paths>0);assert.equal(xy.mode,'xy');return{compare,xy};
+  assert.equal(xy.active,'true');assert.equal(xy.waveParent,'cmp72WavePanel');assert.ok(xy.paths>0);assert.equal(xy.mode,'xy');return{compare,xy};
  });
  await check('YBot full-body color editor changes the rendered model and persists its color',async()=>{
   await page.evaluate(()=>{const t=window.__compoundTest;t.changeModel('ybot');t.setMotion('xbot_punch');Object.assign(t.state,{paused:true,pauseTime:.32,punchPlayback:1,gameMode:false,showMotionMarkers:false});t.forceDraw();window.__LiveDynamicsV64.setOverlay(false);});
