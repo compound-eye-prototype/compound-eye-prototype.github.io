@@ -1,6 +1,6 @@
 {
-  "app_version": "v72",
-  "source_commit": "fb7b7f7d70d44a123fe99eb11041bac53b820708",
+  "app_version": "v73",
+  "source_commit": "69c96906db2d264a9ff736a3867606cd23511c09",
   "source_branch": "main",
   "public_title": "人工複眼シミュレーションシステム",
   "unified_csv_columns": 86,
@@ -8,7 +8,7 @@
   "motion_revision": "xbot-original-ybot-bcd-localized-7deg-v71-001",
   "model_geometry_revision": "aegis-closed-fist-wrist-attach-v63-002",
   "source_files_sha256": {
-    "index.html": "7f83cba9a2d51d08d2bb1ab080ab67c5af346586e774d586a887fb5a88ab078e",
+    "index.html": "ef92ca7a3944acdd6ec2dccfb78f02bec1358c9d55138175777d8da7edeef481",
     "kinematics-v54.js": "557738e336eda6a73c21b117bc0f4a36b2152190638986633fcb1cbf9dec60b3",
     "motion-csv-v54.js": "eab59be6d11166ba28e39e38d3c3f5cd4cb8ec90a301d4bd274c484e3be889b4",
     "kinematic-view-v54.js": "4fa28f9937b2e0d156b00fe3edf49e3b06e2dd398e8f0e28a11f45bb66796358",
@@ -30,9 +30,9 @@
     "timeline-live-v64.js": "94e87e65a37962094d7034a5b195d89eddbc136d4b32e895d5c3c52a086f2c6d",
     "timeline-live-v65.js": "46dfa5e981ee5c65793edc09acebcee55f8a9ffe84297eb95d696c1ee07c3d22",
     "timeline-live-v66.js": "8886764d7ff691d09d16f27d1b549b652ddcdbce4bf8d8a76bf904d481f8e674",
-    "usability-v70.js": "707e4688fa813722a45c0e3f5fe83a915f79afe4d2300e1d2256af0c9773f289",
+    "usability-v70.js": "cac52f8a7f9c847e76a86f2f6414c7081123afa856371184c4a6e5786063a22a",
     "usability-layout-v71.js": "b8e1dc71ddbc552cf5169abd7e3efe3ba0d3bffb617568301ad4041fdf9cf990",
-    "comparison-v72.js": "a5bd6a9cd2eabf275bd86cb042328df10a160cb3e3dd6cd3faded5e500ee81a6"
+    "comparison-v72.js": "1486b01cf5a6fab33e623d451a2ef50aa213a80d1e2b2c216aa6048e06e146a8"
   },
   "public_appearance": {
     "path": "public-appearance.json",
@@ -63,137 +63,104 @@
   },
   "test_reports": {
     "research-core": {
-      "path": "docs/evidence/v72/research-core.json",
+      "path": "docs/evidence/v73/research-core.json",
       "summary": {
         "passed": 13,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "410f354946bd2318c131513f61749830163387f5f3895040dd514b5b1ce7a4dd"
+      "sha256": "24c333a443958afa48c9627fc513e461ee98e760eee6eb78ebebb0847f64827c"
     },
     "research-ui": {
-      "path": "docs/evidence/v72/research-ui.json",
+      "path": "docs/evidence/v73/research-ui.json",
       "summary": {
         "passed": 8,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "3f0722abf5f665784ad6e7b88b4877801aeb67f52b0653ec9729b8d03bd3ecf0"
+      "sha256": "bdc85374ba78fccb5b8ba7983b0689c253247f588b597d173b97238c569b9c38"
     },
     "appearance": {
-      "path": "docs/evidence/v72/appearance.json",
+      "path": "docs/evidence/v73/appearance.json",
       "summary": {
         "passed": 12,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "9fa68b28fa7c6cd43d565ddb8ea8cec0d09dd9c63df0668ea4e3f6ea608c78bf"
+      "sha256": "9a9e9dd643e1e7748269d4c6cbe7b85b9d95e91133191901933dc266e75a5f51"
     },
     "visor": {
-      "path": "docs/evidence/v72/visor.json",
+      "path": "docs/evidence/v73/visor.json",
       "summary": {
         "passed": 12,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "53ba951543a9f232ba241bbe7ada1fe82ab4e6fab8b299d6a62221ac816565b1"
+      "sha256": "bf26ce1781a040f947fd018a5c58671e2e627d101cdf875981cf022bd6da32ba"
     },
     "timeline": {
-      "path": "docs/evidence/v72/timeline.json",
+      "path": "docs/evidence/v73/timeline.json",
       "summary": {
         "passed": 16,
         "failed": 0
       },
       "exit_code": 0,
-      "sha256": "b82275237ce4d32e6458135868ce33aac70afffbdf061d8bf4f96c2c90c612f7"
+      "sha256": "b98764e825913c401dd8828d1a404e39e82d8128af11ed898b5cb08ff12ce11c"
     },
     "primary-ui": {
-      "path": "docs/evidence/v72/primary-ui.json",
+      "path": "docs/evidence/v73/primary-ui.json",
       "summary": {
         "passed": 16,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "4545c52c4c260492aeb46e4cc597f804c206bb47eff3ee6d7d5b7327a6138a9b"
+      "sha256": "7af2d94b8575ddda78edc659f0160cd1927ea3e29ccbd5f040ec166733dd7c43"
     },
     "workspace": {
-      "path": "docs/evidence/v72/workspace.json",
+      "path": "docs/evidence/v73/workspace.json",
       "summary": {
         "passed": 8,
         "failed": 0
       },
       "exit_code": 0,
-      "sha256": "e33b0f38a90ebe142ba8f6a82de5e05596979e3320b5d41c6ed6e279c97bc93a"
+      "sha256": "e63c58c91d12ea40895d2dbf7b599a3a8e8f40e2269638df890386685ba28288"
     },
     "motions": {
-      "path": "docs/evidence/v72/motions.json",
+      "path": "docs/evidence/v73/motions.json",
       "summary": {
         "passed": 15,
         "failed": 0
       },
       "exit_code": 0,
-      "retained_after_css_only_fix": true,
-      "sha256": "e8c1f3aba4baff5e373ac73758f16dba1de99ad7a47c3e29c81d7fe718633665"
+      "sha256": "934191f42ca70c0285d5ff5b57dd6b14a95fb84c05166f7a7453c7416a06e696"
     },
     "comparison-regression": {
-      "path": "docs/evidence/v72/comparison-regression.json",
+      "path": "docs/evidence/v73/comparison-regression.json",
       "summary": {
         "passed": 17,
         "failed": 0
       },
       "exit_code": 0,
-      "sha256": "9019d07f7e7bf68af12a8ee9df676e93dab86cfe0a69f7691594a81a4805c172"
+      "sha256": "7227e4947daa36d2eb7401b634b38478d214cbb3530fbf099dd46bb36103970f"
     },
-    "public-primary-ui": {
-      "path": "docs/evidence/v72/public-primary-ui.json",
-      "sha256": "4da82ae96a99b7447059b777011c5604c3afc10838ffe16f2293e688eca7ea8e",
-      "tested_at": "2026-12-02T04:36:45.244Z",
+    "repair-regression": {
+      "path": "docs/evidence/v73/repair-regression.json",
       "summary": {
-        "passed": 16,
+        "passed": 19,
         "failed": 0
-      }
-    },
-    "public-workspace": {
-      "path": "docs/evidence/v72/public-workspace.json",
-      "sha256": "aa5e766a5c766e87401ce308a183e76c5c8cc018fb1d4b6ca2a9f24dcf33c0fd",
-      "tested_at": "2026-12-02T04:37:19.227Z",
-      "summary": {
-        "passed": 8,
-        "failed": 0
-      }
-    },
-    "public-motions": {
-      "path": "docs/evidence/v72/public-motions.json",
-      "sha256": "1ebf7dfc372bf6497226bc7db64247e22e4af10753f35cfc58afe5f482d3fcd5",
-      "tested_at": "2026-12-02T04:37:41.850Z",
-      "summary": {
-        "passed": 15,
-        "failed": 0
-      }
-    },
-    "public-comparison": {
-      "path": "docs/evidence/v72/public-comparison-regression.json",
-      "sha256": "806ce93cf9084b1df0451aaacb3fea83c5ab623ac289d41915953f8f9e302720",
-      "tested_at": "2026-12-02T04:38:10.933Z",
-      "summary": {
-        "passed": 17,
-        "failed": 0
-      }
+      },
+      "exit_code": 0,
+      "sha256": "90ed8c0335fa1051c44af682cbbc56eeb11b0df08d23e10465d1a3b9f6b5a107"
     }
   },
   "unit_tests": {
-    "tested_at": "2026-12-02T04:29:39.953Z",
+    "tested_at": "2026-12-02T05:09:31.976Z",
     "passed": 51,
     "failed": 0,
     "exit_code": 0
   },
   "browser_tests": {
-    "passed": 117,
+    "passed": 136,
     "failed": 0
   },
   "backup_tag": "backup-v65-before-v66-timeline-and-motion-20261112",
@@ -204,18 +171,18 @@
     "physical joint contact/collision",
     "human motor-learning efficacy"
   ],
-  "note": "v72 exposes same-name XBot/YBot Punch B/C/D comparison buttons and pauses at a real difference. A permanent waveform/event switch restores X/Y curves on shared axes, body-part and linear/angular metric selection, signed-change mode and numeric difference readout. All v71 motion data, geometry, cameras and pose-difference thresholds are preserved.",
-  "generated_at_utc": "2026-12-02T04:40:49.849653+00:00",
+  "note": "v73 restores Punch A and 3D-dot controls and repairs missing torso coverage in two peripheral views. v72 exposes same-name XBot/YBot Punch B/C/D comparison buttons and pauses at a real difference. A permanent waveform/event switch restores X/Y curves on shared axes, body-part and linear/angular metric selection, signed-change mode and numeric difference readout. All v71 motion data, geometry, cameras and pose-difference thresholds are preserved.",
+  "generated_at_utc": "2026-12-02T05:17:27.987Z",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",
     "unit_tests": "51 passed, 0 failed",
-    "browser_tests": "117 passed, 0 failed",
-    "public_site": "passed: source hashes, 56 public browser checks, native Edge and original site preservation"
+    "browser_tests": "136 passed, 0 failed",
+    "public_site": "pending post-deploy verification"
   },
   "test_reports_scope": "Windows Edge WebGL2, desktop viewport matrix and mobile emulation. Physical HMD/GameSir and Safari were not tested.",
   "aegis_motion_revision": "aegis-punchC-as-new-B-and-alternating-AB-1.1x-v69-001",
-  "ui_version": "v72",
+  "ui_version": "v73",
   "engine_version": "69",
   "difference_display": {
     "destinations": [
@@ -257,6 +224,7 @@
   },
   "comparison_ui": {
     "same_punch_buttons": [
+      "A",
       "B",
       "C",
       "D"
@@ -275,44 +243,5 @@
     "source": "existing Timeline62 series and exported kinematics",
     "pose_thresholds_changed": false,
     "motions_changed_since_v71": false
-  },
-  "public_verification": {
-    "path": "docs/evidence/v72/public-verification.json",
-    "sha256": "0fb3dbd35cb0c92e70f74cb9b2f0221dfc0493b867fdff9131f9983458afce45",
-    "status": "PASS",
-    "public_browser_checks": 56,
-    "original_site": "unchanged"
-  },
-  "manual_browser_verification": {
-    "browser": "Microsoft Edge, connected user browser",
-    "url": "https://compound-eye-prototype.github.io/?v=72",
-    "checked_at": "2026-12-02T04:40:49.849653+00:00",
-    "confirmed": [
-      "same-name Punch B central pose tint and overlaid X/Y angular-speed waveform",
-      "same-name Punch C central pose tint and overlaid X/Y angular-speed waveform",
-      "same-name Punch D central pose tint and overlaid X/Y angular-speed waveform",
-      "onset/peak event view switches without changing the motion pair",
-      "facet difference target remains available",
-      "viewer and complete selected chart stay beside one another",
-      "no browser console errors"
-    ],
-    "screenshots": [
-      {
-        "path": "docs/evidence/v72/public-native-edge-punch-B-wave.jpg",
-        "sha256": "1dfe4990f00f65e9f064d1250cad10d0dfde938d9bc99133bdec2cc902ed5057"
-      },
-      {
-        "path": "docs/evidence/v72/public-native-edge-punch-C-wave.jpg",
-        "sha256": "53a9deeffc76839f821db01550944868087e430376086739d7727a4aa2e097f4"
-      },
-      {
-        "path": "docs/evidence/v72/public-native-edge-punch-D-wave.jpg",
-        "sha256": "f9d28bf827fb2e6bb4f0565f74003714cf3313533a3788f8adeda5cebef24b4a"
-      },
-      {
-        "path": "docs/evidence/v72/public-native-edge-events.jpg",
-        "sha256": "46278a57687ab039211ef2b9656fe514fea59e5f8e8e73e38f0fca25473e40a5"
-      }
-    ]
   }
 }
