@@ -17,5 +17,12 @@ function poseSummary(x,y,options={}){const {from=0,to=Infinity,yRate=1,phase=fal
  for(const joint of x.data.joints){const same=y.data.joints.find(j=>j.index===joint.index&&j.name===joint.name);if(!same)continue;let angle=0,move=0;for(const f of xf){if(f.time<from||f.time>to)continue;let time=phase?f.time/xt*yt:f.time*yRate;if(time>yt+1e-8||time<0)time=((time%yt)+yt)%yt;else time=Math.min(yt,time);let lo=0,hi=yf.length-1;while(lo<hi){const m=(lo+hi)>>1;if(yf[m].time<time)lo=m+1;else hi=m;}if(lo>0&&Math.abs(yf[lo-1].time-time)<Math.abs(yf[lo].time-time))lo--;const a=f.joints[joint.index],b=yf[lo].joints[joint.index];if(!a||!b)continue;angle=Math.max(angle,quaternionDegrees(a.q,b.q));if(a.localTranslation&&b.localTranslation)move=Math.max(move,Math.hypot(...a.localTranslation.map((v,i)=>v-b.localTranslation[i])));}
   out[joint.index]={joint:joint.index,maxAngle:angle,maxTranslation:move,changed:angle>=rotation-1e-6||move>=translation-1e-9};
  }return out;}
-return{names,japanese,bilingual,kinds,observable,sample,rate,compareCurves,poseSummary,quaternionDegrees};
+// Display existing deceleration/acceleration overlap; never infer forces or causal transfer.
+function timingWindows(first,second,options={}){
+ const {threshold=.08,minSpeed=.0001,from=-Infinity,to=Infinity}=options;
+ if(!first||!second||first.axes.length!==second.axes.length||first.axes.some((t,i)=>!Number.isFinite(t)||Math.abs(t-second.axes[i])>1e-7))return[];
+ const A=K.states(first.values,first.changes,threshold,minSpeed),B=K.states(second.values,second.changes,threshold,minSpeed);
+ return K.overlapIntervals(first.axes,A,B,'decelerating','accelerating').map(w=>({start:Math.max(from,w.start),end:Math.min(to,w.end)})).filter(w=>w.end>w.start+1e-9).map(w=>({...w,duration:w.end-w.start}));
+}
+return{timingWindows,names,japanese,bilingual,kinds,observable,sample,rate,compareCurves,poseSummary,quaternionDegrees};
 });

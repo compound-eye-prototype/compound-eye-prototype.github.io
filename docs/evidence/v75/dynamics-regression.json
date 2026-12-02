@@ -1,0 +1,594 @@
+{
+  "tested_at": "2026-12-02T08:16:48.532Z",
+  "url": "local",
+  "checks": [
+    {
+      "name": "initial A, zero eyes, comparison off, dots and waveform access survive",
+      "status": "PASS",
+      "details": {
+        "motion": "xbot_punch",
+        "eyes": 0,
+        "comparing": false,
+        "dots": true,
+        "view": "wave",
+        "advanced": false,
+        "buttons": 4,
+        "markerTitles": [
+          "右前腕 / RightForeArm｜運動量 82 /100｜表示平均 58 /100",
+          "右手 / RightHand｜運動量 81 /100｜表示平均 58 /100",
+          "左前腕 / LeftForeArm｜運動量 72 /100｜表示平均 58 /100",
+          "右上腕 / RightArm｜運動量 57 /100｜表示平均 58 /100",
+          "左手 / LeftHand｜運動量 56 /100｜表示平均 58 /100",
+          "右すね / RightLeg｜運動量 43 /100｜表示平均 58 /100",
+          "左上腕 / LeftArm｜運動量 36 /100｜表示平均 58 /100",
+          "右足 / RightFoot｜運動量 33 /100｜表示平均 58 /100"
+        ]
+      }
+    },
+    {
+      "name": "B: three measured pose differences match three colored selectable parts",
+      "status": "PASS",
+      "details": {
+        "actual": [
+          3,
+          7,
+          12
+        ],
+        "parts": [
+          {
+            "id": 3,
+            "name": "胸部 / Spine2",
+            "degrees": 11.985384256613786
+          },
+          {
+            "id": 7,
+            "name": "右上腕 / RightArm",
+            "degrees": 15.980512342151815
+          },
+          {
+            "id": 12,
+            "name": "左前腕 / LeftForeArm",
+            "degrees": 17.97807638492084
+          }
+        ],
+        "options": [
+          3,
+          7,
+          12
+        ],
+        "primary": 7
+      }
+    },
+    {
+      "name": "B: each flagged part selects its own nonidentical X/Y angular waveform",
+      "status": "PASS",
+      "details": [
+        {
+          "id": 3,
+          "label": "● 胸部 / Spine2"
+        },
+        {
+          "id": 7,
+          "label": "● 右上腕 / RightArm"
+        },
+        {
+          "id": 12,
+          "label": "● 左前腕 / LeftForeArm"
+        }
+      ]
+    },
+    {
+      "name": "B: real dynamics contains continuous X/Y samples and neutral timing windows for all changed regions",
+      "status": "PASS",
+      "details": {
+        "row_ids": [
+          14,
+          0,
+          3,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        "states": [],
+        "events": 0
+      }
+    },
+    {
+      "name": "C: three measured pose differences match three colored selectable parts",
+      "status": "PASS",
+      "details": {
+        "actual": [
+          0,
+          15,
+          19
+        ],
+        "parts": [
+          {
+            "id": 0,
+            "name": "骨盤 / Hips",
+            "degrees": 11.999593844149038
+          },
+          {
+            "id": 15,
+            "name": "右すね / RightLeg",
+            "degrees": 17.99939076622376
+          },
+          {
+            "id": 19,
+            "name": "左すね / LeftLeg",
+            "degrees": 15.99945845886569
+          }
+        ],
+        "options": [
+          0,
+          15,
+          19
+        ],
+        "primary": 0
+      }
+    },
+    {
+      "name": "C: each flagged part selects its own nonidentical X/Y angular waveform",
+      "status": "PASS",
+      "details": [
+        {
+          "id": 0,
+          "label": "● 骨盤 / Hips"
+        },
+        {
+          "id": 15,
+          "label": "● 右すね / RightLeg"
+        },
+        {
+          "id": 19,
+          "label": "● 左すね / LeftLeg"
+        }
+      ]
+    },
+    {
+      "name": "C: real dynamics contains continuous X/Y samples and neutral timing windows for all changed regions",
+      "status": "PASS",
+      "details": {
+        "row_ids": [
+          14,
+          0,
+          3,
+          6,
+          7,
+          8,
+          9,
+          15,
+          19
+        ],
+        "states": [],
+        "events": 0
+      }
+    },
+    {
+      "name": "D: three measured pose differences match three colored selectable parts",
+      "status": "PASS",
+      "details": {
+        "actual": [
+          3,
+          8,
+          19
+        ],
+        "parts": [
+          {
+            "id": 3,
+            "name": "胸部 / Spine2",
+            "degrees": 13.995591270900832
+          },
+          {
+            "id": 8,
+            "name": "右前腕 / RightForeArm",
+            "degrees": 19.993701815572923
+          },
+          {
+            "id": 19,
+            "name": "左すね / LeftLeg",
+            "degrees": 17.994331634015563
+          }
+        ],
+        "options": [
+          3,
+          8,
+          19
+        ],
+        "primary": 3
+      }
+    },
+    {
+      "name": "D: each flagged part selects its own nonidentical X/Y angular waveform",
+      "status": "PASS",
+      "details": [
+        {
+          "id": 3,
+          "label": "● 胸部 / Spine2"
+        },
+        {
+          "id": 8,
+          "label": "● 右前腕 / RightForeArm"
+        },
+        {
+          "id": 19,
+          "label": "● 左すね / LeftLeg"
+        }
+      ]
+    },
+    {
+      "name": "D: real dynamics contains continuous X/Y samples and neutral timing windows for all changed regions",
+      "status": "PASS",
+      "details": {
+        "row_ids": [
+          14,
+          0,
+          3,
+          6,
+          7,
+          8,
+          9,
+          19
+        ],
+        "states": [],
+        "events": 0
+      }
+    },
+    {
+      "name": "all 32 selectable labels contain Japanese and the original English bone name",
+      "status": "PASS",
+      "details": [
+        {
+          "id": 3,
+          "label": "胸部 / Spine2"
+        },
+        {
+          "id": 8,
+          "label": "右前腕 / RightForeArm"
+        },
+        {
+          "id": 19,
+          "label": "左すね / LeftLeg"
+        },
+        {
+          "id": 0,
+          "label": "骨盤 / Hips"
+        },
+        {
+          "id": 1,
+          "label": "腰部 / Spine"
+        },
+        {
+          "id": 2,
+          "label": "体幹 / Spine1"
+        },
+        {
+          "id": 4,
+          "label": "首 / Neck"
+        },
+        {
+          "id": 5,
+          "label": "頭部 / Head"
+        },
+        {
+          "id": 6,
+          "label": "右肩 / RightShoulder"
+        },
+        {
+          "id": 7,
+          "label": "右上腕 / RightArm"
+        },
+        {
+          "id": 9,
+          "label": "右手 / RightHand"
+        },
+        {
+          "id": 10,
+          "label": "左肩 / LeftShoulder"
+        },
+        {
+          "id": 11,
+          "label": "左上腕 / LeftArm"
+        },
+        {
+          "id": 12,
+          "label": "左前腕 / LeftForeArm"
+        },
+        {
+          "id": 13,
+          "label": "左手 / LeftHand"
+        },
+        {
+          "id": 14,
+          "label": "右太もも / RightUpLeg"
+        },
+        {
+          "id": 15,
+          "label": "右すね / RightLeg"
+        },
+        {
+          "id": 16,
+          "label": "右足 / RightFoot"
+        },
+        {
+          "id": 17,
+          "label": "右つま先 / RightToeBase"
+        },
+        {
+          "id": 18,
+          "label": "左太もも / LeftUpLeg"
+        },
+        {
+          "id": 20,
+          "label": "左足 / LeftFoot"
+        },
+        {
+          "id": 21,
+          "label": "左つま先 / LeftToeBase"
+        },
+        {
+          "id": 22,
+          "label": "右親指第1関節 / RightHandThumb1"
+        },
+        {
+          "id": 23,
+          "label": "右人差し指第1関節 / RightHandIndex1"
+        },
+        {
+          "id": 24,
+          "label": "右中指第1関節 / RightHandMiddle1"
+        },
+        {
+          "id": 25,
+          "label": "右薬指第1関節 / RightHandRing1"
+        },
+        {
+          "id": 26,
+          "label": "右小指第1関節 / RightHandPinky1"
+        },
+        {
+          "id": 27,
+          "label": "左親指第1関節 / LeftHandThumb1"
+        },
+        {
+          "id": 28,
+          "label": "左人差し指第1関節 / LeftHandIndex1"
+        },
+        {
+          "id": 29,
+          "label": "左中指第1関節 / LeftHandMiddle1"
+        },
+        {
+          "id": 30,
+          "label": "左薬指第1関節 / LeftHandRing1"
+        },
+        {
+          "id": 31,
+          "label": "左小指第1関節 / LeftHandPinky1"
+        }
+      ]
+    },
+    {
+      "name": "marker display has an explicit title and exactly one visibly highlighted selected button",
+      "status": "PASS",
+      "details": [
+        {
+          "title": "差分マーカー表示形式 / Difference marker display",
+          "active": [
+            {
+              "key": "off",
+              "color": "rgb(9, 123, 144)",
+              "border": "2px"
+            }
+          ],
+          "inactive": [
+            "rgb(23, 52, 71)",
+            "rgb(23, 52, 71)"
+          ],
+          "status": "選択中 / Selected: 非表示 / Off",
+          "target": "off"
+        },
+        {
+          "title": "差分マーカー表示形式 / Difference marker display",
+          "active": [
+            {
+              "key": "central",
+              "color": "rgb(9, 123, 144)",
+              "border": "2px"
+            }
+          ],
+          "inactive": [
+            "rgb(23, 52, 71)",
+            "rgb(23, 52, 71)"
+          ],
+          "status": "選択中 / Selected: 中央全身 / Full body",
+          "target": "central"
+        },
+        {
+          "title": "差分マーカー表示形式 / Difference marker display",
+          "active": [
+            {
+              "key": "facets",
+              "color": "rgb(9, 123, 144)",
+              "border": "2px"
+            }
+          ],
+          "inactive": [
+            "rgb(23, 52, 71)",
+            "rgb(23, 52, 71)"
+          ],
+          "status": "選択中 / Selected: 複眼部位 / Body views",
+          "target": "facets"
+        }
+      ]
+    },
+    {
+      "name": "peripheral comparison automatically creates views from zero without an extra action",
+      "status": "PASS",
+      "details": {
+        "eyes": 5,
+        "target": "facets",
+        "compare": true
+      }
+    },
+    {
+      "name": "all five physical quantities have finite curves and correct bilingual axes",
+      "status": "PASS",
+      "details": [
+        {
+          "kind": "speed",
+          "axes": "横：時刻 / Time [s]　縦：移動速度 / Linear speed [model_units/s]"
+        },
+        {
+          "kind": "angular",
+          "axes": "横：時刻 / Time [s]　縦：角速度 / Angular speed [rad/s]"
+        },
+        {
+          "kind": "speedChange",
+          "axes": "横：時刻 / Time [s]　縦：速度の増減 / Speed change [model_units/s²]"
+        },
+        {
+          "kind": "angularChange",
+          "axes": "横：時刻 / Time [s]　縦：角速度の増減 / Angular speed change [rad/s²]"
+        },
+        {
+          "kind": "acceleration",
+          "axes": "横：時刻 / Time [s]　縦：並進加速度の大きさ / Acceleration magnitude [model_units/s²]"
+        }
+      ]
+    },
+    {
+      "name": "acceleration uses the existing exported vector, not scalar speed change; common timeline scales are exact",
+      "status": "PASS",
+      "details": {
+        "normError": 0,
+        "scales": [
+          "42.62280115675563"
+        ],
+        "units": [
+          "model_units/s²"
+        ],
+        "note": "力・トルクやエネルギーの伝達は算出していません。運動の増減と順序を比較します。 / Force and energy transfer are not estimated."
+      }
+    },
+    {
+      "name": "continuous timeline scrubbing pauses the same 3D comparison at the selected elapsed time",
+      "status": "PASS",
+      "details": {
+        "paused": true,
+        "time": 0.63,
+        "motion": "xbot_punch1",
+        "target": "facets",
+        "cursor": "234.01064854869992"
+      }
+    },
+    {
+      "name": "identical XBot clips produce no pose or curve flags and no false tint",
+      "status": "PASS",
+      "details": {
+        "flags": [],
+        "count": 0,
+        "paths": [
+          "M39.000,68.944 L48.935,66.945 L58.871,62.666 L68.806,57.757 L78.742,55.926 L88.677,57.118 L98.613,59.796 L108.548,62.071 L118.484,60.078 L128.419,53.301 L138.355,43.541 L148.290,35.846 L158.226,27.849 L168.161,18.604 L178.097,15.000 L188.032,24.986 L197.968,37.990 L207.903,45.302 L217.839,46.848 L227.774,52.903 L237.710,55.224 L247.645,51.153 L257.581,43.847 L267.516,43.257 L277.452,45.411 L287.387,46.769 L297.323,47.775 L307.258,51.456 L317.194,57.671 L327.129,61.965 L337.065,64.155 L346.997,63.612",
+          "M39.000,68.944 L48.935,66.945 L58.871,62.666 L68.806,57.757 L78.742,55.926 L88.677,57.118 L98.613,59.796 L108.548,62.071 L118.484,60.078 L128.419,53.301 L138.355,43.541 L148.290,35.846 L158.226,27.849 L168.161,18.604 L178.097,15.000 L188.032,24.986 L197.968,37.990 L207.903,45.302 L217.839,46.848 L227.774,52.903 L237.710,55.224 L247.645,51.153 L257.581,43.847 L267.516,43.257 L277.452,45.411 L287.387,46.769 L297.323,47.775 L307.258,51.456 L317.194,57.671 L327.129,61.965 L337.065,64.155 L346.997,63.612"
+        ]
+      }
+    },
+    {
+      "name": "four desktop sizes show the model, complete active chart, and selected marker controls without page scrolling",
+      "status": "PASS",
+      "details": [
+        {
+          "width": 1257,
+          "height": 579,
+          "view": "wave",
+          "chartHeight": 102.546875
+        },
+        {
+          "width": 1257,
+          "height": 579,
+          "view": "events",
+          "chartHeight": 143.796875
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "view": "wave",
+          "chartHeight": 291.40625
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "view": "events",
+          "chartHeight": 328.96875
+        },
+        {
+          "width": 1024,
+          "height": 700,
+          "view": "wave",
+          "chartHeight": 223.40625
+        },
+        {
+          "width": 1024,
+          "height": 700,
+          "view": "events",
+          "chartHeight": 260.96875
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "view": "wave",
+          "chartHeight": 423.40625
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "view": "events",
+          "chartHeight": 460.96875
+        }
+      ]
+    },
+    {
+      "name": "mobile keeps bilingual parts and controls within the screen width",
+      "status": "PASS",
+      "details": {
+        "width": 390,
+        "scroll": 390,
+        "part": {
+          "x": 14,
+          "y": 847.515625,
+          "width": 362,
+          "height": 247.625,
+          "top": 847.515625,
+          "right": 376,
+          "bottom": 1095.140625,
+          "left": 14
+        }
+      }
+    },
+    {
+      "name": "reset returns A, zero views, dots, comparison off and the original model quality",
+      "status": "PASS",
+      "details": {
+        "motion": "xbot_punch",
+        "eyes": 0,
+        "compare": false,
+        "dots": true,
+        "quality": 0
+      }
+    },
+    {
+      "name": "no JavaScript, asset or WebGL errors",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "summary": {
+    "passed": 21,
+    "failed": 0
+  }
+}

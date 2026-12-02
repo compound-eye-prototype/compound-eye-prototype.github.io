@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-12-02T08:17:08.851Z",
+  "baseline": "9bc21b3380799177696b0441c251df6a22d51c58",
+  "status": "PASS",
+  "frozen_files": [
+    {
+      "file": "kinematics-v54.js",
+      "sha256": "557738e336eda6a73c21b117bc0f4a36b2152190638986633fcb1cbf9dec60b3",
+      "unchanged": true
+    },
+    {
+      "file": "motion-csv-v54.js",
+      "sha256": "eab59be6d11166ba28e39e38d3c3f5cd4cb8ec90a301d4bd274c484e3be889b4",
+      "unchanged": true
+    },
+    {
+      "file": "motion-timeline-v62.js",
+      "sha256": "e7bd92170011add5e03a3f2ae0bd4bdf676716dc1401225cdcec07d61bec6903",
+      "unchanged": true
+    },
+    {
+      "file": "timeline-ui-v62.js",
+      "sha256": "d66942af27a64ff3fb622716c765b52952bf6048e5c68ce90a06118ca7639f07",
+      "unchanged": true
+    },
+    {
+      "file": "timeline-live-v64.js",
+      "sha256": "94e87e65a37962094d7034a5b195d89eddbc136d4b32e895d5c3c52a086f2c6d",
+      "unchanged": true
+    },
+    {
+      "file": "timeline-live-v65.js",
+      "sha256": "46dfa5e981ee5c65793edc09acebcee55f8a9ffe84297eb95d696c1ee07c3d22",
+      "unchanged": true
+    },
+    {
+      "file": "timeline-live-v66.js",
+      "sha256": "8886764d7ff691d09d16f27d1b549b652ddcdbce4bf8d8a76bf904d481f8e674",
+      "unchanged": true
+    },
+    {
+      "file": "ybot-runtime-v62.js",
+      "sha256": "1233d9227f085b5abd820553f42ed61316c895e992b1b126996c09103adde5e1",
+      "unchanged": true
+    },
+    {
+      "file": "public-appearance.json",
+      "sha256": "331a5d4375818243bf8db40a4ea8b22c64ffa26821e017da9491708a9478f9a5",
+      "unchanged": true
+    },
+    {
+      "file": "public-lens-defaults.json",
+      "sha256": "d7cc056c82d76473ca6b297c8f1b04c586888f8cbefb6762ccd5b4e846be456e",
+      "unchanged": true
+    },
+    {
+      "file": "punch-sequences-v61.js",
+      "sha256": "ed56601230e2a1ae2df8941a60a1b300567769aaa3325e737a16d939e9f621a9",
+      "unchanged": true
+    },
+    {
+      "file": "aegis-geometry-v55.js",
+      "sha256": "550278ad7e7b68c2cc4771f8a28b24ac1734d26583e9e924234b4341604f43a7",
+      "unchanged": true
+    },
+    {
+      "file": "aegis-motion-v56.js",
+      "sha256": "b5ba8ff4d087013d57fc4c6772b62ff0393a9975171699bfbb93a6594e98862b",
+      "unchanged": true
+    },
+    {
+      "file": "usability-layout-v71.js",
+      "sha256": "b8e1dc71ddbc552cf5169abd7e3efe3ba0d3bffb617568301ad4041fdf9cf990",
+      "unchanged": true
+    },
+    {
+      "file": "ybot-modifications.json",
+      "sha256": "6833cb0eefb756592b12e7a3cd3898afeed06cf367ffee391697febac049389f",
+      "unchanged": true
+    },
+    {
+      "file": "ybot-v62.js",
+      "sha256": "ac31916edc2c6968b3ce90a3fddb6c2faa124dd95df5098da7675a7128992db7",
+      "unchanged": true
+    }
+  ],
+  "embedded_asset_count": 3,
+  "embedded_assets_sha256": "851f672ca7b4f0574c0b5fda770e45dd26b1657329a1806dbae8e3e943a3826d",
+  "ybot_punch_a_config_unchanged": true,
+  "allowed_changes": [
+    "automatic playback after view/source changes",
+    "neutral timing-focus chart; existing overlap helper reused"
+  ],
+  "unchanged_pose_thresholds": {
+    "rotation_degrees": 5,
+    "translation_model_units": 0.025
+  }
+}

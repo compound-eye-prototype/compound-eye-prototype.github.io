@@ -1,0 +1,116 @@
+{
+  "tested_at": "2026-12-02T08:17:07.607Z",
+  "suites": [
+    {
+      "path": "docs/evidence/v75/research-core.json",
+      "summary": {
+        "passed": 13,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    },
+    {
+      "path": "docs/evidence/v75/research-ui.json",
+      "summary": {
+        "passed": 8,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    },
+    {
+      "path": "docs/evidence/v75/appearance.json",
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    },
+    {
+      "path": "docs/evidence/v75/visor.json",
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    },
+    {
+      "path": "docs/evidence/v75/timeline.json",
+      "summary": {
+        "passed": 16,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    },
+    {
+      "path": "docs/evidence/v75/primary-ui.json",
+      "summary": {
+        "passed": 16,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    },
+    {
+      "path": "docs/evidence/v75/workspace.json",
+      "summary": {
+        "passed": 8,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    },
+    {
+      "path": "docs/evidence/v75/motions.json",
+      "summary": {
+        "passed": 15,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    },
+    {
+      "path": "docs/evidence/v75/comparison-regression.json",
+      "summary": {
+        "passed": 17,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    },
+    {
+      "path": "docs/evidence/v75/repair-regression.json",
+      "summary": {
+        "passed": 19,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    },
+    {
+      "path": "docs/evidence/v75/dynamics-regression.json",
+      "summary": {
+        "passed": 21,
+        "failed": 0
+      },
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/v75/replay-focus.json",
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      },
+      "exit_code": 0,
+      "retained_after_test_metric_selection_fix": true
+    }
+  ],
+  "summary": {
+    "passed": 169,
+    "failed": 0
+  }
+}

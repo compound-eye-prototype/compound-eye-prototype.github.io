@@ -26,6 +26,12 @@ function ux70RefreshAnalysis(resetRange=false){
  timeline62.enabled=true;tl62Analyze();v64Live.frame=null;v64Live.lastPoseAt=0;v64Render();
  if(ready)draw(performance.now());
 }
+// Restart after a view or source change, after expensive analysis has finished.
+function ux70PlayFrom(time=0){
+ const t=Math.max(0,Number(time)||0),now=performance.now(),rate=v61IsPunch(state.motion)?state.punchPlayback:state.gameMode&&/(walk|run)/i.test(state.motion)?(state.gameAction==='run'?1.55:1.35):1,base=t/Math.max(.001,rate);
+ state.pauseTime=base;state.timeStart=now*.001-base/Math.max(.01,state.motionSpeed);state.paused=false;state._renderedAnimationTime=t;
+ v64Live.frame=null;v64Live.lastPoseAt=0;if(ready)draw(now);state.timeStart=performance.now()*.001-base/Math.max(.01,state.motionSpeed);v64UpdatePlayLabel();ux70Update();
+}
 function ux70Feature(feature){
  ux70.feature=feature;
  for(const name of ['observe','difference','motions']){
@@ -39,7 +45,7 @@ function ux70Eyes(count){
   ux70.target='central';ux70Message('全身のみの表示に戻したため、差異の表示先を中央全身に切り替えました。');
  }
  setEyeCount(n===0?1:n,'primary-ui');ux70Update();
- if(ready){v64Live.frame=null;v64Live.lastPoseAt=0;draw(performance.now());}
+ if(ready)ux70PlayFrom(0);
 }
 function ux70SetTarget(target){
  if(!['off','central','facets'].includes(target))return false;
@@ -61,7 +67,7 @@ function ux70SetTarget(target){
   ux70.target=target;
   if(target==='facets'){
    if(state.viewMode==='pov')setViewMode('front');
-   if(state.eyeCount===1){setEyeCount(5,'difference-auto');ux70Message('複眼側で差異を確認できるよう、既存の5複眼構成を自動表示しました。');}
+   if(state.eyeCount===1){setEyeCount(5,'difference-auto');ux70PlayFrom(0);ux70Message('複眼側で差異を確認できるよう、既存の5複眼構成を自動表示しました。');}
   }
   v64SetOverlay(true);v64Live.frame=null;v64Live.lastPoseAt=0;draw(performance.now());return v64Live.overlay;
  }catch(error){v64SetOverlay(false);ux70.target='off';ux70Message('比較を開始できません：'+error.message,true);return false;}
@@ -99,7 +105,7 @@ function ux70PairChange(side,kind,value){
   if(side==='X')v64AlignViewerToX();
   ux70RefreshAnalysis(side==='X');
   if(wasComparing&&target!=='off'){ux70.target=target;v64SetOverlay(true);v64Live.frame=null;v64Live.lastPoseAt=0;draw(performance.now());}
-  ux70Message('選択した動作A/Bを、全身・複眼・差異表示・タイムラインに反映しました。');
+  ux70PlayFrom(0);ux70Message('選択した動作A/Bを反映し、先頭から同期再生しています。');
  }finally{ux70.busy=false;ux70Update();}
 }
 function ux70SetOptions(el,items,value){
@@ -177,8 +183,8 @@ function ux70Install(){
  for(const button of root.querySelectorAll('[data-eyes]'))button.onclick=()=>ux70Eyes(button.dataset.eyes);
  for(const button of root.querySelectorAll('[data-target]'))button.onclick=()=>ux70SetTarget(button.dataset.target);
  for(const [letter,side] of [['A','X'],['B','Y']]){ux70$('ux70Avatar'+letter).onchange=e=>ux70PairChange(side,'avatar',e.target.value);ux70$('ux70Motion'+letter).onchange=e=>ux70PairChange(side,'motion',e.target.value);}
- ux70$('ux70Variant').onchange=e=>{const was=ux70.target;ux70.pairEdited=true;ux70Native('tl65YVariant',e.target.value);ux70RefreshAnalysis();if(was!=='off')ux70SetTarget(was);ux70Update();};
- ux70$('ux70ApplyPair').onclick=()=>ux70SetTarget(ux70.target==='off'?'central':ux70.target);
+ ux70$('ux70Variant').onchange=e=>{const was=ux70.target;ux70.pairEdited=true;ux70Native('tl65YVariant',e.target.value);ux70RefreshAnalysis();if(was!=='off')ux70SetTarget(was);ux70PlayFrom(0);};
+ ux70$('ux70ApplyPair').onclick=()=>{ux70SetTarget(ux70.target==='off'?'central':ux70.target);ux70PlayFrom(0);};
  ux70$('ux70Help').onclick=()=>ux70Guide(true);ux70$('ux70CloseGuide').onclick=()=>ux70Guide(false);
  for(const feature of ['Observe','Difference','Motions'])ux70$('ux70Guide'+feature).onclick=()=>{ux70Guide(false);ux70$('ux70'+feature.toLowerCase()).click();};
  ux70$('ux70Reset').onclick=ux70Reset;ux70$('ux70OpenAdvanced').onclick=()=>{ux70Advanced(!advanced.open);if(advanced.open)advanced.scrollIntoView({block:'start',behavior:'smooth'});};
@@ -188,7 +194,7 @@ function ux70Install(){
  ux70$('ux70Restart').onclick=()=>{state.pauseTime=0;state.timeStart=performance.now()*.001;state.paused=false;v64Live.frame=null;draw(performance.now());ux70Update();};
  ux70$('ux70Seek').oninput=e=>{ux70Native('motionScrub',e.target.value,'input');v64Live.frame=null;v64Live.lastPoseAt=0;draw(performance.now());ux70Update();};
  ux70$('ux70Speed').onchange=e=>{ux70Native('tl65SlowRate',e.target.value,'input');ux70Update();};
- for(const id of ['tl62X','tl62Y','tl62MotionX','tl62MotionY','tl62Compare','tl65YVariant'])ux70$(id).addEventListener('change',()=>{if(ux70.busy)return;ux70.pairEdited=true;ux70RefreshAnalysis(id==='tl62X'||id==='tl62MotionX');ux70Update();});
+ for(const id of ['tl62X','tl62Y','tl62MotionX','tl62MotionY','tl62Compare','tl65YVariant'])ux70$(id).addEventListener('change',()=>{if(ux70.busy)return;ux70.pairEdited=true;ux70RefreshAnalysis(id==='tl62X'||id==='tl62MotionX');if(id!=='tl62Compare'&&ux70$('tl62X').value!=='csv')ux70PlayFrom(0);ux70Update();});
  ux70$('tl64DiffColor').addEventListener('input',ux70Update);
  const previousOverlay=v64SetOverlay;
  v64SetOverlay=function(on){const result=previousOverlay(on);if(!ux70.busy){if(v64Live.overlay&&ux70.target==='off')ux70.target='central';if(!v64Live.overlay)ux70.target='off';ux70Update();}return result;};
@@ -217,5 +223,5 @@ function ux70Install(){
  ux70Guide(!dismissed);
  window.__UsabilityV70.ready=true;setInterval(ux70Update,180);
 }
-window.__UsabilityV70={version:'70',ready:false,get target(){return ux70.target;},get eyes(){return state.eyeCount===1?0:state.eyeCount;},comparisonModel:ux70ComparisonModel,setTarget:ux70SetTarget,setEyes:ux70Eyes,reset:ux70Reset,showAdvanced:ux70Advanced,refresh:ux70Update};
+window.__UsabilityV70={version:'70',ready:false,get target(){return ux70.target;},get eyes(){return state.eyeCount===1?0:state.eyeCount;},comparisonModel:ux70ComparisonModel,setTarget:ux70SetTarget,setEyes:ux70Eyes,playFrom:ux70PlayFrom,reset:ux70Reset,showAdvanced:ux70Advanced,refresh:ux70Update};
 setTimeout(ux70Install,0);
