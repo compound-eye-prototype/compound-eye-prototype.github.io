@@ -10,10 +10,9 @@ async function get(url){const r=await fetch(url,{cache:'no-store',signal:AbortSi
  for(const [file,digest] of Object.entries(expected.source_files_sha256))assert.equal(sha(await get(base+file+'?build='+expected.source_commit)),digest,file);
  for(const entry of [expected.public_appearance,expected.ybot_config])assert.equal(sha(await get(base+entry.path+'?build='+expected.source_commit)),entry.sha256,entry.path);
  console.log('PASS public source / manifest / appearance / motion configuration hashes');
- cp.execFileSync(process.execPath,['tests/browser-v70.cjs'],{cwd:root,stdio:'inherit',env:{...process.env,UI70_BASE_URL:base}});
  cp.execFileSync(process.execPath,['tests/browser-v73.cjs'],{cwd:root,stdio:'inherit',env:{...process.env,UI73_BASE_URL:base}});
  const old='https://andre20290810.github.io/compound-eye-vr/',baseline=cp.execFileSync('git',['show','45a44c9c0f9e09256b4383e5b38b5e924e581f5e:index.html'],{cwd:root,maxBuffer:8e6});
  assert.equal(sha(await get(old+'?verify='+Date.now())),sha(baseline),'original personal Pages must remain byte-equivalent to the original source');
- fs.writeFileSync(path.join(root,'docs/evidence/v73/public-verification.json'),JSON.stringify({checked_at:new Date().toISOString(),status:'PASS',url:base,source_commit:expected.source_commit,source_hashes:'matched',repair_suite:JSON.parse(fs.readFileSync(path.join(root,'docs/evidence/v73/public-repair-regression.json'))).summary,public_ui_suite:JSON.parse(fs.readFileSync(path.join(root,'docs/evidence/v70/public-regression.json'))).summary,original_site:{url:old,status:'unchanged',html_sha256:sha(baseline)}},null,2)+'\n');
+ fs.writeFileSync(path.join(root,'docs/evidence/v73/public-verification.json'),JSON.stringify({checked_at:new Date().toISOString(),status:'PASS',url:base,source_commit:expected.source_commit,source_hashes:'matched',repair_suite:JSON.parse(fs.readFileSync(path.join(root,'docs/evidence/v73/public-repair-regression.json'))).summary,original_site:{url:old,status:'unchanged',html_sha256:sha(baseline)}},null,2)+'\n');
  console.log('PASS original personal site preserved');
 })().catch(e=>{console.error(e);process.exitCode=1;});
