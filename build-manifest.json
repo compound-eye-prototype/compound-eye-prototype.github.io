@@ -132,6 +132,33 @@
         "passed": 15,
         "failed": 0
       }
+    },
+    "public-primary-ui": {
+      "path": "docs/evidence/v71/public-primary-ui.json",
+      "sha256": "32b4a189cfdadeedcd1dc058eae5bf85021b0d19b6742bf2f17718b7c3ec04ff",
+      "tested_at": "2026-12-02T04:01:16.575Z",
+      "summary": {
+        "passed": 16,
+        "failed": 0
+      }
+    },
+    "public-workspace": {
+      "path": "docs/evidence/v71/public-ui-regression.json",
+      "sha256": "f39cf38d02b3ab516edaf91180723f7214007b686978c36004a5a922cbccaf50",
+      "tested_at": "2026-12-02T04:01:38.108Z",
+      "summary": {
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    "public-motions": {
+      "path": "docs/evidence/v71/public-motion-regression.json",
+      "sha256": "36f16740081850d790e6a621e67b87a1b1f31eb76e39777a7d2a7454d422be88",
+      "tested_at": "2026-12-02T04:01:48.784Z",
+      "summary": {
+        "passed": 15,
+        "failed": 0
+      }
     }
   },
   "unit_tests": {
@@ -153,13 +180,13 @@
     "human motor-learning efficacy"
   ],
   "note": "v71 restores a compact side-by-side desktop workspace: settings no longer push the viewer down and the complete default timeline stays on the right. YBot Punch B/C/D receive distinct, smooth, at-most-seven-degree local pose changes in right forearm/chest/right shank. All XBot clips and YBot Punch A retain their prior numerical poses; geometry, appearance, cameras and scientific difference thresholds are unchanged.",
-  "generated_at_utc": "2026-12-02T04:00:05.553Z",
+  "generated_at_utc": "2026-12-02T04:08:35.361511+00:00",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",
     "unit_tests": "51 passed, 0 failed",
     "browser_tests": "100 passed, 0 failed",
-    "public_site": "pending post-deploy verification"
+    "public_site": "passed: source hashes, 39 public browser checks, native Edge and original site preservation"
   },
   "test_reports_scope": "Windows Edge WebGL2, desktop viewport matrix and mobile emulation. Physical HMD/GameSir and Safari were not tested.",
   "aegis_motion_revision": "aegis-punchC-as-new-B-and-alternating-AB-1.1x-v69-001",
@@ -201,6 +228,49 @@
         1024,
         700
       ]
+    ]
+  },
+  "public_verification": {
+    "path": "docs/evidence/v71/public-verification.json",
+    "sha256": "93e2aba4264f5e03fcddb53d3723e05ec28a2785c1ae46c1a68644b1d5c29aa6",
+    "status": "PASS",
+    "public_browser_checks": 39,
+    "original_site": "unchanged"
+  },
+  "manual_browser_verification": {
+    "browser": "Microsoft Edge, user connected browser",
+    "url": "https://compound-eye-prototype.github.io/?v=71",
+    "checked_at": "2026-12-02T04:08:35.361511+00:00",
+    "viewport": {
+      "width": 1272,
+      "height": 586
+    },
+    "page_size": {
+      "width": 1272,
+      "height": 586
+    },
+    "confirmed": [
+      "initial zero views and Punch A",
+      "motion A/B controls beside viewer",
+      "Punch C same-name comparison",
+      "auto five facets and localized chest difference",
+      "whole timeline visible beside viewer",
+      "advanced settings scroll internally; viewer and full timeline remain visible",
+      "no browser console errors"
+    ],
+    "screenshots": [
+      {
+        "path": "docs/evidence/v71/public-native-edge-workspace.jpg",
+        "sha256": "ff8b8c88e84b5ee10b240a1ef4de996b1b121a741e11be69c78869fd95766f81"
+      },
+      {
+        "path": "docs/evidence/v71/public-native-edge-advanced.jpg",
+        "sha256": "aa5dbe5c6eb754fb1a93e4b5998721394cc1b77a8aa4d9865ed0ce0956a8f182"
+      },
+      {
+        "path": "docs/evidence/v71/public-native-edge-initial.jpg",
+        "sha256": "7452594e10ffaadc0d15836d391f70097916be081322315d9f4145ac949cf7c9"
+      }
     ]
   }
 }
