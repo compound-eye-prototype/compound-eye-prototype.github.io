@@ -1,0 +1,448 @@
+{
+  "tested_at": "2026-12-02T04:37:19.227Z",
+  "checks": [
+    {
+      "name": "short desktop: guide, viewer and complete timeline are visible together",
+      "status": "PASS",
+      "details": {
+        "width": 1257,
+        "height": 579,
+        "scroll": 579,
+        "scrollWidth": 1257,
+        "viewer": {
+          "x": 12,
+          "y": 129,
+          "width": 847,
+          "height": 373,
+          "bottom": 502,
+          "right": 859
+        },
+        "workspace": {
+          "x": 12,
+          "y": 129,
+          "width": 1233,
+          "height": 422,
+          "bottom": 551,
+          "right": 1245
+        },
+        "side": {
+          "x": 875,
+          "y": 129,
+          "width": 370,
+          "height": 412,
+          "bottom": 541,
+          "right": 1245
+        },
+        "controls": {
+          "x": 875,
+          "y": 129,
+          "width": 370,
+          "height": 106,
+          "bottom": 235,
+          "right": 1245
+        },
+        "timeline": {
+          "x": 875,
+          "y": 240,
+          "width": 370,
+          "height": 301,
+          "bottom": 541,
+          "right": 1245
+        },
+        "plot": {
+          "x": 882,
+          "y": 304,
+          "width": 356,
+          "height": 172.21875,
+          "bottom": 476.21875,
+          "right": 1238
+        },
+        "svg": {
+          "x": 883,
+          "y": 305,
+          "width": 354,
+          "height": 170.21875,
+          "top": 305,
+          "right": 1237,
+          "bottom": 475.21875,
+          "left": 883
+        },
+        "root": {
+          "x": 12,
+          "y": 42,
+          "width": 1233,
+          "height": 77,
+          "bottom": 119,
+          "right": 1245
+        },
+        "mainChildren": [
+          {
+            "id": "ux70Root",
+            "display": "flex",
+            "height": 77
+          },
+          {
+            "id": "viewerWorkspace",
+            "display": "grid",
+            "height": 422
+          },
+          {
+            "id": "",
+            "display": "block",
+            "height": 11
+          }
+        ]
+      }
+    },
+    {
+      "name": "all facet modes keep the timeline beside the viewer",
+      "status": "PASS",
+      "details": [
+        {
+          "viewer": {
+            "x": 12,
+            "y": 129,
+            "width": 847,
+            "height": 373,
+            "bottom": 502,
+            "right": 859
+          },
+          "timeline": {
+            "x": 875,
+            "y": 226,
+            "width": 370,
+            "height": 315,
+            "bottom": 541,
+            "right": 1245
+          }
+        },
+        {
+          "viewer": {
+            "x": 12,
+            "y": 129,
+            "width": 847,
+            "height": 373,
+            "bottom": 502,
+            "right": 859
+          },
+          "timeline": {
+            "x": 875,
+            "y": 226,
+            "width": 370,
+            "height": 315,
+            "bottom": 541,
+            "right": 1245
+          }
+        },
+        {
+          "viewer": {
+            "x": 12,
+            "y": 129,
+            "width": 847,
+            "height": 373,
+            "bottom": 502,
+            "right": 859
+          },
+          "timeline": {
+            "x": 875,
+            "y": 226,
+            "width": 370,
+            "height": 315,
+            "bottom": 541,
+            "right": 1245
+          }
+        },
+        {
+          "viewer": {
+            "x": 12,
+            "y": 129,
+            "width": 847,
+            "height": 373,
+            "bottom": 502,
+            "right": 859
+          },
+          "timeline": {
+            "x": 875,
+            "y": 226,
+            "width": 370,
+            "height": 315,
+            "bottom": 541,
+            "right": 1245
+          }
+        },
+        {
+          "viewer": {
+            "x": 12,
+            "y": 129,
+            "width": 847,
+            "height": 373,
+            "bottom": 502,
+            "right": 859
+          },
+          "timeline": {
+            "x": 875,
+            "y": 226,
+            "width": 370,
+            "height": 315,
+            "bottom": 541,
+            "right": 1245
+          }
+        },
+        {
+          "viewer": {
+            "x": 12,
+            "y": 129,
+            "width": 847,
+            "height": 373,
+            "bottom": 502,
+            "right": 859
+          },
+          "timeline": {
+            "x": 875,
+            "y": 226,
+            "width": 370,
+            "height": 315,
+            "bottom": 541,
+            "right": 1245
+          }
+        }
+      ]
+    },
+    {
+      "name": "motion settings and advanced controls do not scroll the viewer away",
+      "status": "PASS",
+      "details": {
+        "width": 1257,
+        "height": 579,
+        "scroll": 579,
+        "scrollWidth": 1257,
+        "viewer": {
+          "x": 12,
+          "y": 129,
+          "width": 847,
+          "height": 373,
+          "bottom": 502,
+          "right": 859
+        },
+        "workspace": {
+          "x": 12,
+          "y": 129,
+          "width": 1233,
+          "height": 422,
+          "bottom": 551,
+          "right": 1245
+        },
+        "side": {
+          "x": 875,
+          "y": 129,
+          "width": 370,
+          "height": 412,
+          "bottom": 541,
+          "right": 1245
+        },
+        "controls": {
+          "x": 875,
+          "y": 129,
+          "width": 370,
+          "height": 112,
+          "bottom": 241,
+          "right": 1245
+        },
+        "timeline": {
+          "x": 875,
+          "y": 246,
+          "width": 370,
+          "height": 295,
+          "bottom": 541,
+          "right": 1245
+        },
+        "plot": {
+          "x": 882,
+          "y": 310,
+          "width": 356,
+          "height": 166.21875,
+          "bottom": 476.21875,
+          "right": 1238
+        },
+        "svg": {
+          "x": 883,
+          "y": 311,
+          "width": 354,
+          "height": 164.21875,
+          "top": 311,
+          "right": 1237,
+          "bottom": 475.21875,
+          "left": 883
+        },
+        "root": {
+          "x": 12,
+          "y": 42,
+          "width": 1233,
+          "height": 77,
+          "bottom": 119,
+          "right": 1245
+        },
+        "mainChildren": [
+          {
+            "id": "ux70Root",
+            "display": "flex",
+            "height": 77
+          },
+          {
+            "id": "viewerWorkspace",
+            "display": "grid",
+            "height": 422
+          },
+          {
+            "id": "",
+            "display": "block",
+            "height": 11
+          }
+        ]
+      }
+    },
+    {
+      "name": "XBot / YBot Punch B changes the intended region only",
+      "status": "PASS",
+      "details": {
+        "config": "ybot-bcd-distinct-parts-20261202-001",
+        "motion": "xbot_punch1",
+        "changed": [
+          8
+        ],
+        "time": 0.44,
+        "joints": 1,
+        "gl": 0
+      }
+    },
+    {
+      "name": "XBot / YBot Punch C changes the intended region only",
+      "status": "PASS",
+      "details": {
+        "config": "ybot-bcd-distinct-parts-20261202-001",
+        "motion": "xbot_punch2",
+        "changed": [
+          3
+        ],
+        "time": 0.44,
+        "joints": 1,
+        "gl": 0
+      }
+    },
+    {
+      "name": "XBot / YBot Punch D changes the intended region only",
+      "status": "PASS",
+      "details": {
+        "config": "ybot-bcd-distinct-parts-20261202-001",
+        "motion": "xbot_hook",
+        "changed": [
+          15
+        ],
+        "time": 0.44,
+        "joints": 1,
+        "gl": 0
+      }
+    },
+    {
+      "name": "desktop viewport sizes keep both panels and readable full chart visible",
+      "status": "PASS",
+      "details": [
+        {
+          "width": 1440,
+          "height": 900,
+          "text_px": 9,
+          "viewer": {
+            "x": 12,
+            "y": 129,
+            "width": 1030,
+            "height": 668.5,
+            "bottom": 797.5,
+            "right": 1042
+          },
+          "timeline": {
+            "x": 1058,
+            "y": 294,
+            "width": 370,
+            "height": 568,
+            "bottom": 862,
+            "right": 1428
+          }
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "text_px": 9,
+          "viewer": {
+            "x": 12,
+            "y": 129,
+            "width": 956,
+            "height": 536.5,
+            "bottom": 665.5,
+            "right": 968
+          },
+          "timeline": {
+            "x": 984,
+            "y": 294,
+            "width": 370,
+            "height": 436,
+            "bottom": 730,
+            "right": 1354
+          }
+        },
+        {
+          "width": 1024,
+          "height": 700,
+          "text_px": 9,
+          "viewer": {
+            "x": 12,
+            "y": 129,
+            "width": 614,
+            "height": 468.5,
+            "bottom": 597.5,
+            "right": 626
+          },
+          "timeline": {
+            "x": 642,
+            "y": 294,
+            "width": 370,
+            "height": 368,
+            "bottom": 662,
+            "right": 1012
+          }
+        },
+        {
+          "width": 1257,
+          "height": 579,
+          "text_px": 9,
+          "viewer": {
+            "x": 12,
+            "y": 129,
+            "width": 847,
+            "height": 347.5,
+            "bottom": 476.5,
+            "right": 859
+          },
+          "timeline": {
+            "x": 875,
+            "y": 246,
+            "width": 370,
+            "height": 295,
+            "bottom": 541,
+            "right": 1245
+          }
+        }
+      ]
+    },
+    {
+      "name": "no runtime or startup-settings failures",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "passed": 8,
+    "failed": 0
+  }
+}

@@ -36,3 +36,15 @@
 個別の追加検証では、B/C/D同士の選択、中央／複眼それぞれの実WebGL画素、異なる局所関節の姿勢差、共有スケールのX/Y角速度波形、同一動作の完全一致、図の切替、シーク、リセット、4画面サイズと詳細設定展開時の同時表示を確認します。従来の研究UI・CSV・3Dモデル・VR表示設定・タイムラインの回帰検証も実施します。
 
 `npm run test:comparison`が追加分、`npm run test:regression`が全ブラウザ検証です。`npm test`で単体検証を実行できます。公開後は`npm run verify:public`でソース・設定の一致と公開版E2Eを確認します。旧個人サイトは更新しません。
+
+## 公開版の検証結果
+
+単体51件、ブラウザ117件に合格しました。公開後にも主要UI16件・画面構成8件・動作差分15件・比較UI17件の計56件が合格し、ソースと設定のハッシュが一致しました。旧個人サイトは元版と同一です。
+
+接続済みEdgeでパンチB/C/D同士の中央着色とX/Y角速度波形、開始・ピークへの切替、複眼側着色を実際に確認しました。コンソールエラーは0件です。
+
+- [公開後の自動検証](evidence/v72/public-verification.json)
+- [パンチB同士：中央姿勢差と波形](evidence/v72/public-native-edge-punch-B-wave.jpg)
+- [パンチC同士：中央姿勢差と波形](evidence/v72/public-native-edge-punch-C-wave.jpg)
+- [パンチD同士：中央姿勢差と波形](evidence/v72/public-native-edge-punch-D-wave.jpg)
+- [開始・ピークへの切替](evidence/v72/public-native-edge-events.jpg)
