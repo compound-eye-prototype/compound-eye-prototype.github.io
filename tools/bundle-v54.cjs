@@ -4,6 +4,8 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),file=path.join(root,'index.html');
 const read=p=>fs.readFileSync(p,'utf8').replace(/\r\n/g,'\n');
 let html=read(file);
+// A queued RAF can predate a source-change restart; it must never draw negative animation time.
+html=html.replace('const t=state.paused?state.pauseTime:(now*.001-state.timeStart)*state.motionSpeed;', 'const t=state.paused?state.pauseTime:Math.max(0,now*.001-state.timeStart)*state.motionSpeed;');
 function replaceBetween(start,end,filename){
  const a=html.indexOf(start),b=html.indexOf(end,a+start.length);
  if(a<0||b<0||html.indexOf(start,a+start.length)!==-1)throw Error('Ambiguous bundle marker: '+start);

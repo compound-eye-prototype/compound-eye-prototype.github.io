@@ -9,3 +9,10 @@ test('Y time compression scales acceleration by the square of rate',()=>{const x
 test('sampling interpolates valid values but never crosses missing data',()=>{assert.equal(D.sample([0,1,2],[0,2,0],.5),1);assert.equal(D.sample([0,1],[0,null],.5),null);assert.equal(D.sample([0,1],[0,1],2),null);});
 test('increase and decrease are signed over time',()=>{assert.deepEqual(D.rate({times:[0,1,2],values:[0,2,0]}),[2,0,-2]);});
 test('quaternion signs do not create false pose differences',()=>{const source=q=>({data:{skeletonId:'same',duration:1,joints:[{index:0,name:'Hips'}],frames:[{time:0,joints:[{q,localTranslation:[0,0,0]}]},{time:1,joints:[{q,localTranslation:[0,0,0]}]}]}});const pose=D.poseSummary(source([0,0,0,1]),source([0,0,0,-1]));assert.equal(pose[0].changed,false);assert.equal(pose[0].maxAngle,0);});
+
+const timingSeries=(values,changes,axes=values.map((_,i)=>i))=>({values,changes,axes});
+test('timing focus shows existing deceleration and acceleration overlap on the same axis',()=>{assert.deepEqual(D.timingWindows(timingSeries([4,3,2,1],[-1,-1,-1,-1]),timingSeries([1,2,3,4],[1,1,1,1])),[{start:0,end:3,duration:3}]);});
+test('timing focus does not claim transfer from two simultaneously increasing parts',()=>{assert.deepEqual(D.timingWindows(timingSeries([1,2,3],[1,1,1]),timingSeries([1,2,3],[1,1,1])),[]);});
+test('missing samples split overlap windows rather than bridging a missing movement',()=>{assert.deepEqual(D.timingWindows(timingSeries([6,5,null,3,2,1],[-1,-1,null,-1,-1,-1]),timingSeries([1,2,3,4,5,6],[1,1,1,1,1,1])),[{start:0,end:1,duration:1},{start:3,end:5,duration:2}]);});
+test('timing focus rejects incompatible time axes',()=>{assert.deepEqual(D.timingWindows(timingSeries([2,1],[-1,-1],[0,1]),timingSeries([1,2],[1,1],[0,2])),[]);});
+test('timing focus clips windows to the selected source interval',()=>{assert.deepEqual(D.timingWindows(timingSeries([4,3,2,1],[-1,-1,-1,-1]),timingSeries([1,2,3,4],[1,1,1,1]),{from:.5,to:2.5}),[{start:.5,end:2.5,duration:2}]);});

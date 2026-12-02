@@ -47,14 +47,14 @@ function cmp72FocusDifference(){
 }
 function cmp72Punch(motion){
  if(!CMP72_PUNCHES[motion])return;
- const destination=ux70.target==='facets'?'facets':'central';
+ const destination=ux70.target==='facets'?'facets':'central',view=comparison72.view;
  ux70.pairEdited=true;ux70Guide(false);ux70Advanced(false);ux70Feature('difference');
  ux70Native('tl62X','xbot');ux70Native('tl62Y','ybot');
  ux70Native('tl62MotionX',motion);ux70Native('tl62MotionY',motion);
  ux70Native('tl66YRate','1','input');ux70Native('tl66StartSync',true);ux70Native('tl62Alignment','raw');
  ux70RefreshAnalysis(true);ux70SetTarget(destination);
  comparison72.joint=CMP72_PUNCHES[motion].joint;comparison72.metric='angular';cmp72$('cmp72Metric').value='angular';
- cmp72Populate();cmp72View('wave');cmp72FocusDifference();cmp72Update();
+ cmp72Populate();cmp72View(view);ux70PlayFrom(0);ux70Message('パンチ'+CMP72_PUNCHES[motion].letter+'同士を先頭から同期再生しています。');cmp72Update();
 }
 function cmp72Rows(){
  const a=timeline62.analysis,x=timeline62.sourceX,y=timeline62.sourceY;if(!a||!x)return null;
@@ -137,7 +137,7 @@ function cmp72Update(){
  for(const badge of document.querySelectorAll('#screen .cameraBadge'))badge.style.setProperty('--cmp73-badge-left',String(100*(Number(badge.dataset.lensIndex)+.5)/Math.max(1,state.eyeCount))+'%');
  const metric=cmp72$('ux70Variant')?.closest('label');if(metric)metric.hidden=cmp72$('tl62MotionY').value!=='xbot_punch';
  const percent=Number(cmp72$('tl64DiffThreshold').value)||15;
- cmp72$('cmp72Meaning').textContent=comparison72.view==='events'?'連続X/Y波形・帯：緑＝増加、橙＝減少 / Continuous curves & rate bands':'● 姿勢差 / Pose　▲ 波形差 / Curve（選択区間全体）';
+ cmp72$('cmp72Meaning').textContent=comparison72.view==='events'?'X 実線 / solid　Y 破線 / dashed · 薄帯＝同時変化 / overlap':'● 姿勢差 / Pose　▲ 波形差 / Curve（選択区間全体）';
  const legend=cmp72$('tl66Legend');legend.title='◆は速度が基準を継続して超えた動き始め、●は代表速度ピーク。点の横位置は時刻です。帯は同一部位のX/Y速度差をその部位の最大速度で割った値が設定基準以上の区間です。姿勢差の着色とは別です。';
 }
 function cmp72Install(){
@@ -166,7 +166,7 @@ function cmp72Install(){
  v66DrawWave=cmp72DrawWave;tl62Wave=cmp72DrawWave;
  const render=v66Render;v66Render=function(){render.apply(this,arguments);if(comparison72.ready){cmp72DrawWave();cmp72Update();}};v64Render=v66Render;window.__LiveDynamicsV64.render=v66Render;window.__LiveDynamicsV64.refresh=v66Render;window.__TimelineLiveV66.render=v66Render;
  const tick=v66Tick;v66Tick=function(){tick.apply(this,arguments);cmp72Tick();};v64Tick=v66Tick;
- cmp72$('ux70ApplyPair').addEventListener('click',()=>{cmp72FocusDifference();cmp72Update();});
+ cmp72$('ux70ApplyPair').addEventListener('click',()=>{ux70PlayFrom(0);cmp72Update();});
  const playbackStatus=()=>{cmp72Update();if(v64Live.overlay)ux70Message(state.paused?'再生位置 '+(Number(state._renderedAnimationTime)||0).toFixed(3)+' 秒。'+(v64Live.changedJointCount?'姿勢差のある部位を着色しています。':'現在の姿勢差は基準未満です。「差を確認」で着色時点に戻れます。'):'XBot / YBotを同期して再生中です。');};
  cmp72$('ux70Seek').addEventListener('input',playbackStatus);
  for(const id of ['ux70Play','ux70Restart'])cmp72$(id).addEventListener('click',()=>requestAnimationFrame(playbackStatus));
