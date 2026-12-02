@@ -274,6 +274,15 @@
       },
       "exit_code": 0,
       "sha256": "dcb8c00c5986cb80d4efa089ef22dd279f36ce8bc279bbae6d75dcd0249a1371"
+    },
+    "public-dynamics-regression": {
+      "path": "docs/evidence/v74/public-dynamics-regression.json",
+      "sha256": "f0e12ab04a0499ad5c94ed1758e63f0b4d8ceff1149828dff59c133d044e7ef3",
+      "summary": {
+        "passed": 21,
+        "failed": 0
+      },
+      "tested_at": "2026-12-02T06:36:02.665Z"
     }
   },
   "unit_tests": {
@@ -295,13 +304,13 @@
     "human motor-learning efficacy"
   ],
   "note": "v74 makes three separate body regions visibly different in each YBot B/C/D, labels all 32 joints in Japanese/English, colors and groups measured pose/curve difference parts, and labels/highlights exclusive marker destinations. The main motion dynamics view replaces isolated events with continuous X/Y curves and increase/decrease bands, with angular speed, linear speed and true vector acceleration magnitude. Selected-part waveform also offers signed speed changes. XBot, YBot A, source assets, camera/lens defaults, pose thresholds and existing numerical algorithms stay unchanged. No force or energy transfer is inferred.",
-  "generated_at_utc": "2026-12-02T06:35:07.302Z",
+  "generated_at_utc": "2026-12-02T06:41:07.038478+00:00",
   "release_validation": {
     "source_bundle": "passed",
     "inline_javascript_syntax": "passed (3 scripts)",
     "unit_tests": "60 passed, 0 failed",
     "browser_tests": "157 passed, 0 failed",
-    "public_site": "pending post-deploy verification"
+    "public_site": "passed: all source/config hashes, 21 public browser checks, native Edge bilingual part selector and facet acceleration timeline, original site unchanged"
   },
   "test_reports_scope": "Windows Edge WebGL2, desktop viewport matrix and mobile emulation. Physical HMD/GameSir and Safari were not tested.",
   "aegis_motion_revision": "aegis-punchC-as-new-B-and-alternating-AB-1.1x-v69-001",
@@ -377,5 +386,35 @@
       "YBot D"
     ],
     "force_estimation": false
+  },
+  "public_verification": {
+    "path": "docs/evidence/v74/public-verification.json",
+    "sha256": "6ec8e9fe4e8b7cf5b524aa58d5543a3f3b9c8e3b80816f28b64e4bed561fbf0b",
+    "status": "PASS",
+    "public_browser_checks": 21,
+    "original_site": "unchanged"
+  },
+  "manual_browser_verification": {
+    "browser": "connected Microsoft Edge",
+    "url": "https://compound-eye-prototype.github.io/",
+    "checked_at": "2026-12-02T06:41:07.038478+00:00",
+    "source_commit": "141378bbbd1c6afacd95e398c3b6b78607011c54",
+    "confirmed": [
+      "B three colored regions and Japanese/English part picker",
+      "C three-region peripheral tint with five automatically created views",
+      "continuous X/Y acceleration curves and signed increase/decrease bands",
+      "explicit marker display heading and unique selected button",
+      "no browser console errors"
+    ],
+    "screenshots": [
+      {
+        "path": "docs/evidence/v74/public-native-edge-bilingual-parts.png",
+        "sha256": "5c65aa5e569dc5dd3a5d2730aa468e5e19411f23fa14cd4ff3600f9401bd5654"
+      },
+      {
+        "path": "docs/evidence/v74/public-native-edge-facets-acceleration.png",
+        "sha256": "7a4750cca8fab0ef52a333938ab89f0d94686dc9ebb581892701ebc9d70cee51"
+      }
+    ]
   }
 }
