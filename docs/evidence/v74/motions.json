@@ -1,0 +1,206 @@
+{
+  "tested_at": "2026-12-02T06:18:24.572Z",
+  "baseline": "fd7be2baa847e589b00239d567c2b6c115b3ad86",
+  "url": "local",
+  "checks": [
+    {
+      "name": "all nine XBot motions and all three YBot Punch A variants remain numerically identical",
+      "status": "PASS",
+      "details": {
+        "cases": 12,
+        "poses_per_case": 18,
+        "sha256": "284b661ca2bc58845f5218d58adbf075090a98e6707d4acd70196f98f8327333"
+      }
+    },
+    {
+      "name": "Punch B: three separate local joints each exceed eleven degrees; all other local joints and bone lengths stay unchanged",
+      "status": "PASS",
+      "details": {
+        "max_deg": {
+          "3": 11.998034292891507,
+          "7": 15.997379057188812,
+          "12": 17.997051439337366
+        },
+        "other_joint_max_deg": 0.0000034150945850063755,
+        "bone_length_error": 1.0751105609940748e-7
+      }
+    },
+    {
+      "name": "Punch B: looped YBot playback retains the same localized difference",
+      "status": "PASS",
+      "details": {
+        "max_quaternion_error": 5.551115123125783e-16
+      }
+    },
+    {
+      "name": "Punch B: actual WebGL pixels color all three intended regions; central and unrelated facets stay unchanged",
+      "status": "PASS",
+      "details": {
+        "changed": [
+          3,
+          7,
+          12
+        ],
+        "pixels": [
+          0,
+          0,
+          371,
+          328,
+          0,
+          270,
+          0
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "Punch B: exported data identifies the changed motion and stays compatible with timeline analysis",
+      "status": "PASS",
+      "details": {
+        "columns": 86,
+        "joints": 32,
+        "motion": "xbot_punch1",
+        "revision": "ybot-xbot_punch1-97830ba6-ybot-bcd-three-regions-visible-20261202-002",
+        "compatible": true,
+        "changedRows": true
+      }
+    },
+    {
+      "name": "Punch C: three separate local joints each exceed eleven degrees; all other local joints and bone lengths stay unchanged",
+      "status": "PASS",
+      "details": {
+        "max_deg": {
+          "0": 11.999593844149038,
+          "15": 17.99939076622376,
+          "19": 15.99945845886569
+        },
+        "other_joint_max_deg": 0.0000034150945850063755,
+        "bone_length_error": 1.2673405230811952e-7
+      }
+    },
+    {
+      "name": "Punch C: looped YBot playback retains the same localized difference",
+      "status": "PASS",
+      "details": {
+        "max_quaternion_error": 5.551115123125783e-16
+      }
+    },
+    {
+      "name": "Punch C: actual WebGL pixels color all three intended regions; central and unrelated facets stay unchanged",
+      "status": "PASS",
+      "details": {
+        "changed": [
+          0,
+          15,
+          19
+        ],
+        "pixels": [
+          0,
+          0,
+          827,
+          0,
+          643,
+          0,
+          613
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "Punch C: exported data identifies the changed motion and stays compatible with timeline analysis",
+      "status": "PASS",
+      "details": {
+        "columns": 86,
+        "joints": 32,
+        "motion": "xbot_punch2",
+        "revision": "ybot-xbot_punch2-3c5c051b-ybot-bcd-three-regions-visible-20261202-002",
+        "compatible": true,
+        "changedRows": true
+      }
+    },
+    {
+      "name": "Punch D: three separate local joints each exceed eleven degrees; all other local joints and bone lengths stay unchanged",
+      "status": "PASS",
+      "details": {
+        "max_deg": {
+          "3": 13.991908797093302,
+          "8": 19.988441138704438,
+          "19": 17.98959702483409
+        },
+        "other_joint_max_deg": 0.0000034150945850063755,
+        "bone_length_error": 1.1673744287898913e-7
+      }
+    },
+    {
+      "name": "Punch D: looped YBot playback retains the same localized difference",
+      "status": "PASS",
+      "details": {
+        "max_quaternion_error": 2.7755575615628914e-15
+      }
+    },
+    {
+      "name": "Punch D: actual WebGL pixels color all three intended regions; central and unrelated facets stay unchanged",
+      "status": "PASS",
+      "details": {
+        "changed": [
+          3,
+          8,
+          19
+        ],
+        "pixels": [
+          0,
+          0,
+          370,
+          227,
+          0,
+          0,
+          531
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "name": "Punch D: exported data identifies the changed motion and stays compatible with timeline analysis",
+      "status": "PASS",
+      "details": {
+        "columns": 86,
+        "joints": 32,
+        "motion": "xbot_hook",
+        "revision": "ybot-xbot_hook-c4f9217-ybot-bcd-three-regions-visible-20261202-002",
+        "compatible": true,
+        "changedRows": true
+      }
+    },
+    {
+      "name": "removing B/C/D modifiers removes the difference; no tint is forced by UI or part selection",
+      "status": "PASS",
+      "details": [
+        {
+          "motion": "xbot_punch1",
+          "joints": 0,
+          "frame": false
+        },
+        {
+          "motion": "xbot_punch2",
+          "joints": 0,
+          "frame": false
+        },
+        {
+          "motion": "xbot_hook",
+          "joints": 0,
+          "frame": false
+        }
+      ]
+    },
+    {
+      "name": "no JavaScript or WebGL failures",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "passed": 15,
+    "failed": 0
+  }
+}

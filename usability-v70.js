@@ -122,7 +122,7 @@ function ux70Update(){
   const candidates=[...ux70$('tl62Motion'+side).options].map(o=>[o.value,o.textContent]);
   ux70SetOptions(ux70$('ux70Motion'+letter),candidates,motion);
   const ownAvatar=ux70$('ux70Avatar'+letter);ownAvatar.value=['xbot','ybot'].includes(avatar)?avatar:'';
-  const ybotDescription={xbot_punch1:'標準差分：右前腕の角度を最大7°変更。',xbot_punch2:'標準差分：胸・体幹の向きを最大7°変更。',xbot_hook:'標準差分：右すねの角度を最大7°変更。'};
+  const ybotDescription={xbot_punch1:'比較用差分：右上腕・左前腕・胸部の3部位、最大18°。',xbot_punch2:'比較用差分：骨盤・左右すねの3部位、最大18°。',xbot_hook:'比較用差分：胸部・右前腕・左すねの3部位、最大20°。'};
   ux70$('ux70Description'+letter).textContent=(avatar==='ybot'&&ybotDescription[motion])||UX70_DESCRIPTIONS[motion]||'この動作は詳細設定で選択されています。';
   parts.push(letter+'：'+({xbot:'X Bot',ybot:'Y Bot',aegisEmber:'AEGIS NAVY',aegisSoldier:'AEGIS SOLDIER',csv:'CSV'}[avatar]||avatar)+' / '+(MOTION_NAMES[motion]||motion));
  }

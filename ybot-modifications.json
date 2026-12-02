@@ -1,6 +1,6 @@
 {
   "schema": "compound-eye-ybot-modifications-v1",
-  "revision": "ybot-bcd-distinct-parts-20261202-001",
+  "revision": "ybot-bcd-three-regions-visible-20261202-002",
   "motions": {
     "xbot_punch": [
       {
@@ -13,39 +13,103 @@
     ],
     "xbot_punch1": [
       {
-        "joint_id": 8,
+        "joint_id": 7,
         "modification_type": "rotation_delta_deg",
-        "requested_change": 7,
-        "start_time": 0.08,
-        "end_time": 0.94,
+        "requested_change": 16,
+        "start_time": 0.06,
+        "end_time": 0.96,
+        "axis": "y"
+      },
+      {
+        "joint_id": 12,
+        "modification_type": "rotation_delta_deg",
+        "requested_change": -18,
+        "start_time": 0.06,
+        "end_time": 0.96,
+        "axis": "z"
+      },
+      {
+        "joint_id": 3,
+        "modification_type": "rotation_delta_deg",
+        "requested_change": 12,
+        "start_time": 0.06,
+        "end_time": 0.96,
         "axis": "z"
       }
     ],
     "xbot_punch2": [
       {
-        "joint_id": 3,
+        "joint_id": 0,
         "modification_type": "rotation_delta_deg",
-        "requested_change": 7,
-        "start_time": 0.06,
-        "end_time": 0.9,
+        "requested_change": 12,
+        "start_time": 0.04,
+        "end_time": 0.94,
         "axis": "y"
-      }
-    ],
-    "xbot_hook": [
-      {
-        "joint_id": 15,
-        "modification_type": "rotation_delta_deg",
-        "requested_change": 7,
-        "start_time": 0.08,
-        "end_time": 1.06,
-        "axis": "x"
       },
       {
         "joint_id": 15,
         "modification_type": "rotation_delta_deg",
-        "requested_change": 7,
-        "start_time": 1.28,
-        "end_time": 2.2,
+        "requested_change": 18,
+        "start_time": 0.04,
+        "end_time": 0.94,
+        "axis": "x"
+      },
+      {
+        "joint_id": 19,
+        "modification_type": "rotation_delta_deg",
+        "requested_change": -16,
+        "start_time": 0.04,
+        "end_time": 0.94,
+        "axis": "x"
+      }
+    ],
+    "xbot_hook": [
+      {
+        "joint_id": 3,
+        "modification_type": "rotation_delta_deg",
+        "requested_change": 14,
+        "start_time": 0.06,
+        "end_time": 1.08,
+        "axis": "y"
+      },
+      {
+        "joint_id": 8,
+        "modification_type": "rotation_delta_deg",
+        "requested_change": 20,
+        "start_time": 0.06,
+        "end_time": 1.08,
+        "axis": "z"
+      },
+      {
+        "joint_id": 19,
+        "modification_type": "rotation_delta_deg",
+        "requested_change": -18,
+        "start_time": 0.06,
+        "end_time": 1.08,
+        "axis": "x"
+      },
+      {
+        "joint_id": 3,
+        "modification_type": "rotation_delta_deg",
+        "requested_change": 14,
+        "start_time": 1.26,
+        "end_time": 2.24,
+        "axis": "y"
+      },
+      {
+        "joint_id": 8,
+        "modification_type": "rotation_delta_deg",
+        "requested_change": 20,
+        "start_time": 1.26,
+        "end_time": 2.24,
+        "axis": "z"
+      },
+      {
+        "joint_id": 19,
+        "modification_type": "rotation_delta_deg",
+        "requested_change": -18,
+        "start_time": 1.26,
+        "end_time": 2.24,
         "axis": "x"
       }
     ]
