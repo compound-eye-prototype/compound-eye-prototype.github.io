@@ -3522,6 +3522,9 @@ function cmp72Update(){
   cmp72$('cmp73DotPlace').textContent='ドット位置：'+(state.eyeCount===1||state.markerPlacement==='central'?'全身':'複眼');
   cmp72$('cmp73DotPlace').disabled=state.eyeCount===1;
  }
+ // The old labels sat directly over the chest in two-view comparisons.
+ // Keep their selection behavior while moving them clear of the colored model.
+ for(const badge of document.querySelectorAll('#screen .cameraBadge'))badge.style.setProperty('--cmp73-badge-left',String(100*(Number(badge.dataset.lensIndex)+.5)/Math.max(1,state.eyeCount))+'%');
  const metric=cmp72$('ux70Variant')?.closest('label');if(metric)metric.hidden=cmp72$('tl62MotionY').value!=='xbot_punch';
  const percent=Number(cmp72$('tl64DiffThreshold').value)||15;
  cmp72$('cmp72Meaning').textContent=comparison72.view==='events'?'◆動き始め ●速度ピーク。横＝時刻／帯＝同一部位の速度差が最大速度の'+percent+'%以上（姿勢差とは別）。':'波形：同じ部位の速度を比較。3Dの色：同時刻の姿勢差（回転5°／移動0.025以上）。';
@@ -3573,6 +3576,7 @@ function cmp72Install(){
  body.ux71-layout #cmp72WavePanel #tl62Wave svg{width:100%;height:100%;min-width:0;display:block}
  #cmp72PoseReadout{margin-left:auto;font-size:10px;color:#ecf8fc}
  #cmp73DotControl{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-size:10px}#cmp73DotControl input{margin:0;width:12px;height:12px}#cmp73DotPlace{white-space:nowrap;font-size:10px}
+ body.ux71-layout:not(.vr):not(.compact-layout):has(#ux70Root[data-comparing="true"]) #screen .cameraBadge{left:var(--cmp73-badge-left,50%)!important;top:8px!important;transform:translateX(-50%)!important;font-size:10px;padding:3px 5px;white-space:nowrap}
  body.ux71-layout #ux71Controls{max-height:min(180px,calc(100% - 258px))}
  body.ux71-layout #ux71Sidebar:has(#liveDynamicsDock[data-comparison-view=events]) #ux71Controls{max-height:min(160px,calc(100% - 300px))}
  @media(max-width:899px){body.ux71-layout #ux71Controls,body.ux71-layout #ux71Sidebar:has(#liveDynamicsDock[data-comparison-view=events]) #ux71Controls{max-height:none}body.ux71-layout #ux71Sidebar>#liveDynamicsDock{height:330px!important;flex-basis:330px}}
